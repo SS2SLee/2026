@@ -743,12 +743,13 @@ footer{text-align:center;margin-top:70px;font:500 .74rem var(--ffd);letter-spaci
     <div class="card rv r" style="--d:.2s">
       <div class="demo-head"><span>Pd NANOGAP · CAPACITIVE H₂ SENSOR</span><span class="pill" id="h2state">AIR</span></div>
       <canvas id="h2c"></canvas>
-      <div class="h2legend">
-        <span><i style="background:linear-gradient(#7aa2ff,#1d4fc4)"></i>전극으로 연결된 Pd</span>
-        <span><i style="background:linear-gradient(#d5dbe6,#a3adbf)"></i>고립된 Pd 조각</span>
-        <span><i style="background:#ff5c7a;border-radius:50%;width:8px;height:8px"></i>흡수된 H</span>
-      </div>
-      <p class="cap"><b>원리</b> — 초음파 처리로 Pd 막에 나노갭(크랙)을 만들면, 처음에는 패드와 이어진 조각만 전극으로 작동합니다. 수소를 흡수하면 Pd가 PdHₓ로 팽창하면서 <b>나노갭이 닫히고</b>, 떨어져 있던 조각들이 하나씩 붙어 전극에 연결됩니다. 연결된 만큼 유효 전극 면적(A<sub>eff</sub>)이 늘어나 <b>정전용량(C = εA<sub>eff</sub>/d)이 증가</b>합니다. 수소가 빠져나가면 갭이 다시 열립니다.</p>
+     <div class="h2legend">
+  <span><i style="background:linear-gradient(#f5f7fa,#9aa3b0)"></i>Silver 전극</span>
+  <span><i style="background:linear-gradient(#7aa2ff,#1d4fc4)"></i>전극으로 연결된 Pd</span>
+  <span><i style="background:linear-gradient(90deg,#f8e28a,#ffb66e)"></i>고립된 Pd → PdHₓ</span>
+  <span><i style="background:#e23a52;border-radius:6px;width:13px;height:7px"></i>H₂ 분자 · 흡수된 H</span>
+</div>
+<p class="cap"><b>원리</b> — 초음파 처리로 Pd 막에 나노갭(크랙)을 만들면, 처음에는 Silver 전극과 이어진 조각만 전극으로 작동합니다. 수소 분자가 Pd 표면에 닿아 흡수되면 Pd가 PdHₓ로 팽창하면서 <b>나노갭이 닫히고</b>, 떨어져 있던 조각들이 하나씩 붙어 전극에 연결됩니다. 연결된 만큼 유효 전극 면적(A<sub>eff</sub>)이 늘어나 <b>정전용량(C = εA<sub>eff</sub>/d)이 증가</b>합니다. 수소가 탈착되면 갭이 다시 열리고 Pd는 원래 상태로 돌아갑니다.</p>
     </div>
   </div>
   <div class="wrap skills">
@@ -1386,6 +1387,11 @@ const CONFIG = {
 
   'flashback':
     'https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/7a/dc/10/7adc1004-b607-913b-9773-65d9f7b535ed/8800366538498.jpg/632x632bf-60.jpg'
+      'oksaenggak':
+    'https://image.bugsm.co.kr/album/images/500/202597/20259782.jpg',
+
+  'wavegoodbye':
+    'https://image.bugsm.co.kr/album/images/500/204921/20492132.jpg',
 },
   topViews:    { value:5.8, suffix:'M+' }
 };
@@ -1521,6 +1527,32 @@ const ALBUMS = [
   {slug:'ss2s-sky',title:'SS2S Sky',kind:'EP',date:'2018.10.31',n:6,art:'sky',title_t:'하늘고래',
    desc:'공대생 싱어송라이터의 정식 데뷔작입니다.',
    tracks:['기운 내 어쿠스틱','여름이니까 (Feat. HAN, GLaNCE, 효선)','하늘고래 ★','하늘고래 (Band Ver.) (Feat. 설)','Musician (Feat. 효선)','재수생 (Nooka Hooka Remix)']},
+    {
+    slug: 'oksaenggak',
+    title: '옥생각',
+    kind: 'Feat.',
+    date: '2019.06.13',
+    art: 'flash',
+    artist: '마들렌 (feat. 상상이상이상길)',
+    title_t: '옥생각',
+    desc: "마들렌의 앨범 《(We've Been on) Yellow Wave》 수록곡에 피처링으로 참여했습니다.",
+    tracks: [
+      '옥생각 (Feat. 상상이상이상길)'
+    ]
+  },
+  {
+    slug: 'wavegoodbye',
+    title: 'wavegoodbye',
+    kind: 'Feat.',
+    date: '2022.09.26',
+    art: 'flash',
+    artist: '고즈넉 (feat. 파도, 상상이상이상길)',
+    title_t: 'wavegoodbye',
+    desc: '고즈넉의 EP 《두고 갈 것들:》 수록곡에 피처링으로 참여했습니다.',
+    tracks: [
+      'wavegoodbye (Feat. 파도, 상상이상이상길)'
+    ]
+  },
   {slug:'flashback',title:'flashback!',kind:'Feat.',date:'2026',art:'flash',artist:'winterbourne (feat. 상상이상이상길)',
    desc:'winterbourne의 2026년 싱글에 피처링으로 참여했습니다.',tracks:['flashback! (feat. 상상이상이상길)']}
 ];
@@ -1994,21 +2026,43 @@ if(matchMedia('(pointer:fine)').matches){
   const c=$('#h2c'),x=c.getContext('2d');let W=0,H=0;
   const fit=()=>{const r=c.getBoundingClientRect();W=r.width;H=r.height;c.width=W*DPR;c.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0);};
   fit();addEventListener('resize',fit);
+
   const N=7,G0=[11,9,13,10,12,9],CL=[.40,.62,.50,.82,.33,.72],R0=rng(3);
   const HD=Array.from({length:N},()=>Array.from({length:12},()=>[.12+R0()*.76,.22+R0()*.56]));
-  const st=$('#h2state'),hist=[],mols=[],sparks=[],closed=new Array(N-1).fill(false);
-  let vis=false,t=0,th=0,on=null,last=performance.now(),acc=0;
+  const K=.022;                          // H₂ 분자 1개가 흡수될 때 늘어나는 수소 함량
+  const SPAWN=14, EMIT=9;                // 초당 흡착 / 탈착 분자 수
+  const st=$('#h2state'),hist=[],mols=[],sparks=[],pops=[],closed=new Array(N-1).fill(false);
+  let vis=false,t=0,th=0,thv=0,on=null,last=performance.now(),acc=0,spawnAcc=0,emitAcc=0;
   new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)fit();}).observe(c);
+
   const rr=(X,Y,w,h,r)=>{x.beginPath();if(x.roundRect)x.roundRect(X,Y,w,h,r);else x.rect(X,Y,w,h);};
   const ss=p=>p<=0?0:p>=1?1:p*p*(3-2*p);
+  const mix=(a,b,u)=>`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*u)).join(',')})`;
+  const YEL=[[248,226,138],[214,174,52]], ORG=[[255,182,110],[226,112,38]];
+
+  /* H₂ 분자: 두 원자가 맞붙은 형태 */
+  function drawH2(px,py,a,alpha){
+    const d=2.6,r=3.3,dx=Math.cos(a)*d,dy=Math.sin(a)*d;
+    x.globalAlpha=alpha;
+    x.fillStyle='#e23a52';
+    x.beginPath();x.arc(px-dx,py-dy,r,0,6.28);x.arc(px+dx,py+dy,r,0,6.28);x.fill();
+    x.fillStyle='rgba(255,255,255,.55)';
+    x.beginPath();x.arc(px-dx-1,py-dy-1.1,1,0,6.28);x.arc(px+dx-1,py+dy-1.1,1,0,6.28);x.fill();
+    x.globalAlpha=1;
+  }
+
   function frame(now){
     requestAnimationFrame(frame);
     const dt=Math.min(.05,(now-last)/1000);last=now;if(!vis||!W)return;t+=dt;
     const isOn=(t%12)<6;if(isOn!==on){on=isOn;st.textContent=on?'H₂ ON':'AIR';st.classList.toggle('on',on);}
-    th+=((on?1:0)-th)*Math.min(1,dt*(on?.6:.5));
-    const dw=W*.6,pad0=dw*.04,xs=dw*.17,xe=dw*.97,base=H*.86,elH=16,dieH=24,dieTop=base-elH-dieH,pdH=20+5*th,pdTop=dieTop-pdH;
+
+    /* 표시값은 실제 흡수량(th)을 부드럽게 따라감 */
+    thv+=(th-thv)*Math.min(1,dt*5);
+
+    /* geometry */
+    const dw=W*.6,pad0=dw*.04,xs=dw*.17,xe=dw*.97,base=H*.86,elH=16,dieH=24,dieTop=base-elH-dieH,pdH=20+5*thv,pdTop=dieTop-pdH;
     const sumG=G0.reduce((a,b)=>a+b,0),sw=(xe-xs-sumG)/N;
-    const gap=G0.map((g,i)=>g*(1-ss((th-(CL[i]-.26))/.26)));
+    const gap=G0.map((g,i)=>g*(1-ss((thv-(CL[i]-.26))/.26)));
     const segs=[];let cum=0;
     for(let i=0;i<N;i++){
       const cx=xs+sw*(i+.5)+cum;if(i<N-1)cum+=G0[i];
@@ -2016,9 +2070,17 @@ if(matchMedia('(pointer:fine)').matches){
     }
     segs[0].conn=true;for(let i=1;i<N;i++)segs[i].conn=segs[i-1].conn&&gap[i-1]<.6;
     gap.forEach((g,i)=>{const cl=g<.6;if(cl&&!closed[i])sparks.push({x:(segs[i].r+segs[i+1].l)/2,y:pdTop+pdH/2,life:1});closed[i]=cl;});
-    if(on&&Math.random()<dt*12)mols.push({x:xs+Math.random()*(xe-xs),y:-8,vx:(Math.random()-.5)*14,vy:50+Math.random()*50,a:Math.random()*6.28,up:false});
-    if(!on&&th>.06&&Math.random()<dt*10*th)mols.push({x:xs+Math.random()*(xe-xs),y:pdTop-4,vx:(Math.random()-.5)*14,vy:-(40+Math.random()*40),a:Math.random()*6.28,up:true});
+
+    /* 흡착: 위에서 떨어지는 H₂ */
+    if(on&&th<1){spawnAcc+=dt*SPAWN;while(spawnAcc>=1){spawnAcc--;
+      mols.push({x:xs+6+Math.random()*(xe-xs-12),y:-8,vx:(Math.random()-.5)*10,vy:120+Math.random()*60,a:Math.random()*6.28,va:(Math.random()-.5)*4,up:false});}}
+    /* 탈착: Pd 표면에서 H₂가 빠져나감 (나갈 때마다 수소 함량 감소) */
+    if(!on&&th>K*.5){emitAcc+=dt*EMIT;while(emitAcc>=1&&th>K*.5){emitAcc--;th=Math.max(0,th-K);
+      mols.push({x:xs+6+Math.random()*(xe-xs-12),y:pdTop-5,vx:(Math.random()-.5)*12,vy:-(55+Math.random()*45),a:Math.random()*6.28,va:(Math.random()-.5)*4,up:true});}}
+
     x.clearRect(0,0,W,H);
+
+    /* bottom electrode + dielectric */
     let g=x.createLinearGradient(0,base-elH,0,base);g.addColorStop(0,'#9aa6bd');g.addColorStop(1,'#5d6a85');
     x.fillStyle=g;rr(pad0,base-elH,xe-pad0,elH,3);x.fill();
     x.fillStyle='rgba(255,255,255,.92)';x.font='600 9px "Space Grotesk",sans-serif';x.textAlign='center';x.fillText('BOTTOM ELECTRODE',(pad0+xe)/2,base-4.5);
@@ -2027,31 +2089,54 @@ if(matchMedia('(pointer:fine)').matches){
     x.setLineDash([3,3]);x.lineWidth=1.2;x.strokeStyle='rgba(29,79,196,.6)';
     segs.forEach(s=>{if(!s.conn)return;for(let k=1;k<=3;k++){const X=s.l+(s.r-s.l)*k/4;x.beginPath();x.moveTo(X,dieTop+2);x.lineTo(X,base-elH-2);x.stroke();}});
     x.setLineDash([]);
-    g=x.createLinearGradient(0,pdTop,0,dieTop);g.addColorStop(0,'#f6d27a');g.addColorStop(1,'#c99a2e');
+
+    /* Silver 전극 + C‑meter 배선 */
+    g=x.createLinearGradient(0,pdTop-6,0,dieTop);g.addColorStop(0,'#f7f9fc');g.addColorStop(.45,'#d3d9e1');g.addColorStop(1,'#98a1ae');
     x.fillStyle=g;rr(pad0,pdTop-6,xs-pad0,dieTop-pdTop+6,4);x.fill();
-    x.fillStyle='#6b4e10';x.textAlign='center';x.font='700 9px "Space Grotesk",sans-serif';x.fillText('PAD',(pad0+xs)/2,dieTop-8);
-    x.strokeStyle='#c99a2e';x.lineWidth=2;x.beginPath();x.moveTo((pad0+xs)/2,pdTop-6);x.lineTo((pad0+xs)/2,26);x.stroke();
+    x.strokeStyle='rgba(80,90,105,.35)';x.lineWidth=1;x.stroke();
+    x.fillStyle='#4a5260';x.textAlign='center';x.font='700 9px "Space Grotesk",sans-serif';x.fillText('Silver',(pad0+xs)/2,dieTop-8);
+    x.strokeStyle='#a7afbb';x.lineWidth=2;x.beginPath();x.moveTo((pad0+xs)/2,pdTop-6);x.lineTo((pad0+xs)/2,26);x.stroke();
     x.fillStyle='#0b2a6f';x.font='700 10px "Space Grotesk",sans-serif';x.fillText('C‑meter',(pad0+xs)/2,18);
+
+    /* Pd 조각: 연결됨 = 파랑, 고립 = 노랑 → (PdHₓ) 주황 */
+    const isoTop=mix(YEL[0],ORG[0],thv),isoBot=mix(YEL[1],ORG[1],thv);
     segs.forEach((s,i)=>{
       g=x.createLinearGradient(0,pdTop,0,dieTop);
-      if(s.conn){g.addColorStop(0,'#7aa2ff');g.addColorStop(1,'#1d4fc4');}else{g.addColorStop(0,'#d5dbe6');g.addColorStop(1,'#a3adbf');}
+      if(s.conn){g.addColorStop(0,'#7aa2ff');g.addColorStop(1,'#1d4fc4');}
+      else{g.addColorStop(0,isoTop);g.addColorStop(1,isoBot);}
       x.fillStyle=g;rr(s.l,pdTop,s.r-s.l,pdH,3);x.fill();
-      const n=Math.floor(th*HD[i].length);x.fillStyle='rgba(255,92,122,.95)';
+      const n=Math.floor(thv*HD[i].length);x.fillStyle='#d6243f';
       for(let k=0;k<n;k++){const [u,v]=HD[i][k];x.beginPath();x.arc(s.l+(s.r-s.l)*u,pdTop+pdH*v,1.6,0,6.28);x.fill();}
     });
+
+    /* gap markers */
     x.strokeStyle='#ff2a4d';x.lineWidth=1.3;
     gap.forEach((gp,i)=>{if(gp<1.5)return;const X=(segs[i].r+segs[i+1].l)/2;x.globalAlpha=Math.min(1,gp/6);x.beginPath();x.moveTo(X,pdTop-11);x.lineTo(X,pdTop-3);x.stroke();});
     if(gap[0]>2){x.fillStyle='#ff2a4d';x.font='700 10px "Space Grotesk",sans-serif';x.textAlign='center';x.globalAlpha=Math.min(1,gap[0]/6);x.fillText('nanogap',(segs[0].r+segs[1].l)/2,pdTop-15);}
     x.globalAlpha=1;
+
+    /* gap closing sparks */
     for(let i=sparks.length-1;i>=0;i--){const s=sparks[i];s.life-=dt*1.5;if(s.life<=0){sparks.splice(i,1);continue;}
       x.strokeStyle=`rgba(255,190,40,${s.life})`;x.lineWidth=2;x.beginPath();x.arc(s.x,s.y,(1-s.life)*18+3,0,6.28);x.stroke();}
-    for(let i=mols.length-1;i>=0;i--){const m=mols[i];m.x+=m.vx*dt;m.y+=m.vy*dt;m.a+=dt*3;
-      if((!m.up&&m.y>pdTop-4)||(m.up&&m.y<-10)){mols.splice(i,1);continue;}
-      const ox=Math.cos(m.a)*4.5,oy=Math.sin(m.a)*4.5;x.fillStyle=m.up?'rgba(90,169,255,.5)':'#3b82f6';
-      x.beginPath();x.arc(m.x-ox,m.y-oy,3.4,0,6.28);x.moveTo(m.x+ox+3.4,m.y+oy);x.arc(m.x+ox,m.y+oy,3.4,0,6.28);x.fill();}
+
+    /* molecules — 표면에 닿는 순간 흡수 → th 증가 */
+    for(let i=mols.length-1;i>=0;i--){
+      const m=mols[i];m.x+=m.vx*dt;m.y+=m.vy*dt;m.a+=m.va*dt;
+      if(!m.up&&m.y>=pdTop-3){th=Math.min(1,th+K);pops.push({x:m.x,y:pdTop-1,life:1});mols.splice(i,1);continue;}
+      if(m.up&&m.y<-10){mols.splice(i,1);continue;}
+      drawH2(m.x,m.y,m.a,m.up?.6:1);
+    }
+    /* 흡착 순간 작은 링 */
+    for(let i=pops.length-1;i>=0;i--){const p=pops[i];p.life-=dt*3;if(p.life<=0){pops.splice(i,1);continue;}
+      x.strokeStyle=`rgba(226,58,82,${p.life*.8})`;x.lineWidth=1.2;x.beginPath();x.arc(p.x,p.y,(1-p.life)*7+2,Math.PI,0);x.stroke();}
+
+    /* header */
     x.textAlign='left';x.font='700 11px "Space Grotesk",sans-serif';
-    x.fillStyle='#3b82f6';x.fillText('H₂',dw*.24,18);
-    x.fillStyle='#0b2a6f';x.fillText(th>.5?'Pd → PdHₓ · gaps closing':'Pd · gaps open',dw*.24+26,18);
+    x.fillStyle='#e23a52';x.fillText('H₂',dw*.24,18);
+    x.fillStyle='#0b2a6f';
+    x.fillText(on?(thv>.08?'Pd → PdHₓ · gaps closing':'H₂ adsorbing…'):(thv>.05?'PdHₓ → Pd · gaps reopening':'Pd · gaps open'),dw*.24+26,18);
+
+    /* ΔC/C₀ plot */
     const A=segs.reduce((s0,s)=>s0+(s.conn?s.r-s.l:0),0),A0=sw,Amax=xe-xs,val=Math.max(0,(A-A0)/(Amax-A0));
     const px0=dw+26,px1=W-12,py0=38,py1=H-30,NN=Math.max(10,Math.floor((px1-px0)/2));
     acc+=dt;if(acc>1/30){acc=0;hist.push(val);while(hist.length>NN)hist.shift();}
