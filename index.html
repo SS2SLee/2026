@@ -165,19 +165,13 @@ main{position:relative;z-index:1}
 .chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:.82rem}
 .chip b{color:var(--accent);font-family:var(--ffd)}
 .hero-cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
-.orbits{position:relative;width:min(430px,78vw);aspect-ratio:1;margin:auto;perspective:900px;transform-style:preserve-3d}
-.orbit{position:absolute;inset:0;border-radius:50%;border:1px solid currentColor;transform-style:preserve-3d;opacity:.6}
-.orbit i{position:absolute;top:-5px;left:calc(50% - 5px);width:10px;height:10px;border-radius:50%;background:currentColor}
-.o1{color:#5b8cff;animation:o1 22s linear infinite}
-.o2{color:#ff5c7a;animation:o2 28s linear infinite}
-.o3{color:#5ec8ff;animation:o3 18s linear infinite}
-@keyframes o1{from{transform:rotateX(72deg) rotateY(12deg) rotateZ(0)}to{transform:rotateX(72deg) rotateY(12deg) rotateZ(360deg)}}
-@keyframes o2{from{transform:rotateX(66deg) rotateY(-52deg) rotateZ(0)}to{transform:rotateX(66deg) rotateY(-52deg) rotateZ(-360deg)}}
-@keyframes o3{from{transform:rotateX(76deg) rotateY(58deg) rotateZ(0)}to{transform:rotateX(76deg) rotateY(58deg) rotateZ(360deg)}}
-.core{position:absolute;inset:21%;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 0 0 10px rgba(255,255,255,.03),0 30px 90px -20px rgba(91,140,255,.5)}
-.core img{width:100%;height:100%;object-fit:cover}
-.olabel{position:absolute;font:600 .66rem var(--ffd);letter-spacing:.2em;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
-.l1{top:6%;left:2%;color:#8fb0ff}.l2{top:46%;right:-4%;color:#ff6b84}.l3{bottom:6%;left:12%;color:#7fe0ff}
+.orbits{position:relative;width:min(440px,80vw);aspect-ratio:1;margin:auto}
+.orbits svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.orbits svg.front{z-index:2}
+.orbits .core{position:absolute;left:50%;top:50%;width:56%;height:56%;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;z-index:1;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 0 0 10px rgba(255,255,255,.03),0 30px 90px -20px rgba(91,140,255,.5)}
+.orbits .core img{width:100%;height:100%;object-fit:cover}
+.olabel{position:absolute;z-index:3;transform:translate(-50%,-50%);font:600 .66rem var(--ffd);letter-spacing:.2em;padding:5px 10px;border-radius:999px;background:rgba(10,12,22,.85);border:1px solid rgba(255,255,255,.16)}
+.l1{left:8.5%;top:28%;color:#8fb0ff}.l2{left:91.5%;top:28%;color:#ff6b84}.l3{left:50%;top:97%;color:#7fe0ff}
 .ph{position:relative;background:#141824}
 .ph.noimg::after{content:'SL';position:absolute;inset:0;display:grid;place-items:center;font:700 3rem var(--ffd);color:#fff;background:linear-gradient(135deg,#1d4fc4,#a31f34 60%,#5ec8ff)}
 .scroll-hint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);font:500 .66rem var(--ffd);letter-spacing:.34em;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:10px}
@@ -589,6 +583,8 @@ footer{text-align:center;margin-top:70px;font:500 .74rem var(--ffd);letter-spaci
   .facts{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  .vgh{font:800 .78rem 'M PLUS Rounded 1c',var(--ff);color:#fff;letter-spacing:.1em;margin:8px 4px 2px;text-shadow:0 1px 8px rgba(0,60,130,.5)}
+.vph{width:120px;aspect-ratio:16/9;border-radius:10px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#ff5f8f,#4fb6ff)}
 </style>
 </head>
 <body data-theme="hero" class="locked">
@@ -665,11 +661,24 @@ footer{text-align:center;margin-top:70px;font:500 .74rem var(--ffd);letter-spaci
         <a class="btn" href="#music">음악 듣기 ♪</a>
       </div>
     </div>
-    <div class="orbits rv z" style="--d:.3s">
-      <div class="orbit o1"><i></i></div><div class="orbit o2"><i></i></div><div class="orbit o3"><i></i></div>
-      <div class="core ph"><img data-img="photo" alt="Sangkil Lee"></div>
-      <span class="olabel l1">YONSEI</span><span class="olabel l2">MIT</span><span class="olabel l3">SS2S</span>
-    </div>
+<div class="orbits rv z" style="--d:.3s">
+  <svg class="back" viewBox="0 0 400 400">
+    <g transform="translate(200 200)" fill="none" stroke-width="1.2">
+      <g transform="rotate(28)"><path id="op1" d="M188 0 A188 56 0 1 1 -188 0 A188 56 0 1 1 188 0" stroke="#5b8cff" opacity=".55"/><circle r="5" fill="#8fb0ff"><animateMotion dur="16s" repeatCount="indefinite"><mpath href="#op1"/></animateMotion></circle></g>
+      <g transform="rotate(-28)"><path id="op2" d="M188 0 A188 56 0 1 0 -188 0 A188 56 0 1 0 188 0" stroke="#ff5c7a" opacity=".55"/><circle r="5" fill="#ff6b84"><animateMotion dur="20s" repeatCount="indefinite"><mpath href="#op2"/></animateMotion></circle></g>
+      <g transform="rotate(90)"><path id="op3" d="M188 0 A188 56 0 1 1 -188 0 A188 56 0 1 1 188 0" stroke="#5ec8ff" opacity=".55"/><circle r="5" fill="#7fe0ff"><animateMotion dur="13s" begin="-4s" repeatCount="indefinite"><mpath href="#op3"/></animateMotion></circle></g>
+    </g>
+  </svg>
+  <div class="core ph"><img data-img="photo" alt="Sangkil Lee"></div>
+  <svg class="front" viewBox="0 0 400 400">
+    <g transform="translate(200 200)" fill="none" stroke-width="1.2" opacity=".7">
+      <path transform="rotate(28)"  d="M-188 0 A188 56 0 0 0 188 0" stroke="#5b8cff"/>
+      <path transform="rotate(-28)" d="M-188 0 A188 56 0 0 0 188 0" stroke="#ff5c7a"/>
+      <path transform="rotate(90)"  d="M-188 0 A188 56 0 0 0 188 0" stroke="#5ec8ff"/>
+    </g>
+  </svg>
+  <span class="olabel l1">YONSEI</span><span class="olabel l2">MIT</span><span class="olabel l3">SS2S</span>
+</div>
   </div>
   <div class="scroll-hint">SCROLL<i></i></div>
 </section>
@@ -957,9 +966,9 @@ footer{text-align:center;margin-top:70px;font:500 .74rem var(--ffd);letter-spaci
       <div class="vlist rv r" id="vlist"></div>
     </div>
     <div class="vstats">
-      <div class="glass rv"><b id="topViews">0</b><span>최고 조회수 · K‑pop 매시업</span></div>
-      <div class="glass rv" style="--d:.1s"><b data-count="414" data-suffix="K+">0</b><span>〈이차방정식〉 Official Audio</span></div>
-      <div class="glass rv" style="--d:.2s"><b data-count="338" data-suffix="K">0</b><span>YouTube 구독자</span></div>
+<div class="glass rv"><b id="topViews">0</b><span>최고 조회수 · 뉴진스 OMG 씹덕 풀버전</span></div>
+<div class="glass rv" style="--d:.1s"><b data-count="5.2" data-suffix="M">0</b><span>Kill This Nxde (Full Ver.)</span></div>
+<div class="glass rv" style="--d:.2s"><b data-count="338" data-suffix="K">0</b><span>YouTube 구독자</span></div>
     </div>
   </div>
 </section>
@@ -1093,12 +1102,14 @@ footer{text-align:center;margin-top:70px;font:500 .74rem var(--ffd);letter-spaci
 /* ================= CONFIG ================= */
 const CONFIG = {
   photo:       'https://bioelectronics.mit.edu/data/members/images/sangkil-lee.png',
-  artistPhoto: 'https://upload.wikimedia.org/wikipedia/commons/5/57/Ss2slee.png',
+  aboutPhoto:  ['img/about.jpg','https://upload.wikimedia.org/wikipedia/commons/5/57/Ss2slee.png'],
+  artistPhoto: ['img/stage.jpg','https://i.ytimg.com/vi/hYKvZiEh3Bs/maxresdefault.jpg','https://i.ytimg.com/vi/hYKvZiEh3Bs/hqdefault.jpg'],
   bgmFile:     'bgm.mp3',
   bgmYouTube:  'hYKvZiEh3Bs',
   bgmTitle:    '여름이니까',
   coverDir:    'covers/',
-  topViews:    { value:5, suffix:'M+' }
+  covers:      {},   // 예: { 'iron-mind':'https://...' } 이미지 주소를 직접 넣을 때
+  topViews:    { value:5.8, suffix:'M+' }
 };
 const IS_FILE = location.protocol === 'file:';
 if (IS_FILE) document.documentElement.classList.add('is-file');
@@ -1237,13 +1248,20 @@ const ALBUMS = [
 ];
 
 const VIDEOS = [
-  {id:'wOG6XQPThzI',t:'After LIKE × LOVE DIVE × ELEVEN',v:'500만 회+',tag:'K‑POP MASHUP'},
-  {id:'hYKvZiEh3Bs',t:'[M/V] 여름이니까 (2021)',v:'23.5만 회+',tag:'OFFICIAL M/V'},
-  {id:'YtYCg3EfdNE',t:'이차방정식 (Official Audio)',v:'41.4만 회+',tag:'OFFICIAL AUDIO'},
-  {id:'TpVToEVztec',t:'UNFORGIVEN × ANTIFRAGILE × FEARLESS',v:'56.9만 회+',tag:'K‑POP MASHUP'},
-  {id:'RWr1lXzfmYo',t:'아이언 마인드 (Official Audio)',v:'6.1만 회+',tag:'OFFICIAL AUDIO'},
-  {id:'_VNB7EzgOIQ',t:"암거나 (I'm Gonna) (Official Audio)",v:'4.7만 회+',tag:'OFFICIAL AUDIO'},
-  {id:'1wl_rrkMm4w',t:'꿈의 항해 (Dream Sailor)',v:'4.3만 회+',tag:'OFFICIAL AUDIO'}
+  {id:'2ogtxpm_Bmg',t:'뉴진스 OMG 씹덕 풀버전',v:'589만 회',tag:'#1 · K‑POP REMIX'},
+  {id:'19GmRz38DrU',t:'Kill This Nxde (Full Ver.)',v:'520만 회',tag:'#2 · MASHUP'},
+  {id:'8ay4v3xOB3A',t:'뉴진스 역대 발매곡 슈퍼리믹스 (Full Ver.)',v:'393만 회',tag:'#3 · SUPER REMIX'},
+  {id:null,q:'SS2S Lee 웨이백홈 슈퍼리믹스 SUPER REMIX Vol.3',t:'웨이백홈 슈퍼리믹스 SUPER REMIX Vol.3',v:'295만 회',tag:'#4 · SUPER REMIX'},
+  {id:null,q:'SS2S Lee 양산형 발라드 킹받아서 그냥 다 섞음',t:'양산형 발라드 킹받아서 그냥 다 섞음 (리믹스)',v:'266만 회',tag:'#5 · REMIX'},
+  {id:'jObbWTUAspI',t:'FADED × ALONE × Way Back Home',v:'254만 회',tag:'#6 · MASHUP'},
+  {id:'6IrxUWiD8Ds',t:'씹덕 Super Shy',v:'237만 회',tag:'#7 · K‑POP REMIX'},
+  {id:'wOG6XQPThzI',t:'After LIKE × LOVE DIVE × ELEVEN',v:'229만 회',tag:'#8 · MASHUP'},
+  {id:'0miz6LAGtno',t:'Kill This "nxde"',v:'198만 회',tag:'#9 · SHORT'},
+  {id:'hYKvZiEh3Bs',t:'[M/V] 여름이니까 (2021)',v:'23.5만 회+',tag:'OFFICIAL M/V',off:1},
+  {id:'YtYCg3EfdNE',t:'이차방정식 (Official Audio)',v:'41.4만 회+',tag:'OFFICIAL AUDIO',off:1},
+  {id:'RWr1lXzfmYo',t:'아이언 마인드 (Official Audio)',v:'6.1만 회+',tag:'OFFICIAL AUDIO',off:1},
+  {id:'_VNB7EzgOIQ',t:"암거나 (I'm Gonna) (Official Audio)",v:'4.7만 회+',tag:'OFFICIAL AUDIO',off:1},
+  {id:'1wl_rrkMm4w',t:'꿈의 항해 (Dream Sailor)',v:'4.3만 회+',tag:'OFFICIAL AUDIO',off:1}
 ];
 
 const ROLES = ['재료공학자','자성 나노시스템 연구자','MIT 박사과정생','과학 싱어송라이터','동기부여 강연자','체스 플레이어 ♞'];
@@ -1255,7 +1273,7 @@ const DPR = Math.min(window.devicePixelRatio || 1, 2);
 const rng = seed => { let s = seed % 233280; return () => ((s = (s * 9301 + 49297) % 233280) / 233280); };
 function toast(msg,ms=5200){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),ms);}
 history.scrollRestoration='manual';
-$$('img[data-img]').forEach(img=>{img.onerror=()=>{img.parentElement.classList.add('noimg');img.remove();};img.src=CONFIG[img.dataset.img];});
+$$('img[data-img]').forEach(img=>{const L=[].concat(CONFIG[img.dataset.img]);let k=0;img.onerror=()=>{if(++k<L.length)img.src=L[k];else{img.parentElement.classList.add('noimg');img.remove();}};img.src=L[0];});
 
 /* ================= RENDER ================= */
 $('#stats').innerHTML = STATS.map((s,i)=>`<div class="stat rv" style="--d:${i*.07}s"><b data-count="${s.n}" data-suffix="${s.s||''}">0</b><span>${s.l}</span></div>`).join('');
@@ -1306,7 +1324,7 @@ window.nextSrc = img => {
   else img.remove();
 };
 function coverHTML(a){
-  const srcs=[CONFIG.coverDir+a.slug+'.jpg',a.alt,(a.ytc&&a.yt)?YT_IMG(a.yt):null].filter(Boolean);
+ const srcs=[CONFIG.covers[a.slug],...['webp','jpg','png'].map(e=>CONFIG.coverDir+a.slug+'.'+e),a.alt,(a.ytc&&a.yt)?YT_IMG(a.yt):null].filter(Boolean);
   return `<div class="cover art-${a.art}"><span class="ctitle">${a.title}</span><img alt="" data-srcs='${JSON.stringify(srcs)}' src="${srcs[0]}" onerror="nextSrc(this)"></div>`;
 }
 const VINYL={iron:'#2de',quad:'#e2474b',dream:'#a35bd8',sail:'#e8774a',summer:'#4fb6ff',space:'#6c7cff',earth:'#e8d9a0',life:'#5ed39a',chem:'#c44',phys:'#22b8ff',terra:'#c9b89a',sky:'#69b9f5',flash:'#ff7ad9'};
@@ -1341,19 +1359,24 @@ $('#mclose').onclick=closeModal;
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
 
 /* videos */
+const thumb=(v,q='hqdefault')=>`https://i.ytimg.com/vi/${v.id}/${q}.jpg`;
+const ytUrl=v=>v.id?`https://youtu.be/${v.id}`:`https://www.youtube.com/results?search_query=${encodeURIComponent(v.q)}`;
 function loadVideo(v,play){
   const p=$('#player');
-  p.innerHTML=`<div class="lite" style="background-image:url(${YT_IMG(v.id)})"><button class="playbtn" aria-label="재생">▶</button><div class="ltitle"><span>${v.tag}</span><b>${v.t}</b></div></div>
-    <a class="ytlink" href="https://youtu.be/${v.id}" target="_blank" rel="noopener">YouTube ↗</a>`;
+  const bg=v.id?`background-image:url(${thumb(v)})`:'background:linear-gradient(135deg,#ff5f8f,#4fb6ff)';
+  p.innerHTML=`<div class="lite" style="${bg}"><button class="playbtn" aria-label="재생">▶</button><div class="ltitle"><span>${v.tag}</span><b>${v.t}</b></div></div>
+    <a class="ytlink" href="${ytUrl(v)}" target="_blank" rel="noopener">YouTube ↗</a>`;
   const go=()=>{
-    if(IS_FILE){window.open('https://youtu.be/'+v.id,'_blank','noopener');return;}
+    if(IS_FILE||!v.id){window.open(ytUrl(v),'_blank','noopener');return;}
     p.querySelector('.lite').outerHTML=`<iframe src="https://www.youtube.com/embed/${v.id}?autoplay=1&rel=0&playsinline=1&origin=${encodeURIComponent(location.origin)}" title="${v.t.replace(/"/g,'&quot;')}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
     bgm.pause();
   };
   p.querySelector('.lite').onclick=go;
   if(play) go();
 }
-$('#vlist').innerHTML=VIDEOS.map((v,i)=>`<button class="vitem ${i?'':'on'}" data-i="${i}"><img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="" loading="lazy"><div><b>${v.t}</b><small>▶ ${v.v}</small></div></button>`).join('');
+$('#vlist').innerHTML='<p class="vgh">🔥 인기 영상 TOP 9</p>'+VIDEOS.map((v,i)=>
+  (v.off&&!(VIDEOS[i-1]||{}).off?'<p class="vgh">💿 공식 음원</p>':'')+
+  `<button class="vitem ${i?'':'on'}" data-i="${i}">${v.id?`<img src="${thumb(v,'mqdefault')}" alt="" loading="lazy">`:'<span class="vph">▶</span>'}<div><b>${v.t}</b><small>▶ ${v.v}</small></div></button>`).join('');
 $$('.vitem').forEach(el=>el.addEventListener('click',()=>{$$('.vitem').forEach(x=>x.classList.toggle('on',x===el));loadVideo(VIDEOS[+el.dataset.i],true);}));
 loadVideo(VIDEOS[0],false);
 
