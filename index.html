@@ -267,7 +267,7 @@ main{position:relative;z-index:1}
 .ptop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .jbadge{font:700 .7rem var(--ffd);padding:4px 10px;border-radius:6px;color:#fff;background:var(--jc)}
 .py{font:700 .74rem var(--ffd);color:var(--muted)}
-.role-b{font:700 .66rem var(--ffd);padding:3px 8px;border-radius:6px;letter-spacing:.06em}
+.role-b{font:700 .66rem var(--ffd);padding:3px 8px;border-radius:6px;letter-spacing:.06em;white-space:nowrap}
 .role-b.first{background:#ffefe0;color:#d35400}
 .role-b.co{background:#e9f0ff;color:#1d4fc4}
 .role-b.aw{background:#fff7d6;color:#a77a00}
@@ -1083,6 +1083,247 @@ footer{text-align:center;margin-top:70px;font:500 .74rem var(--ffd);letter-spaci
       <a class="ct rv" style="--cc:#1ed760;--d:.3s" href="https://open.spotify.com/artist/6nyooQxC5ckB1A1MCR5x5N" target="_blank" rel="noopener"><small>SPOTIFY</small><b>SS2S Lee 상상이상이상길</b></a>
       <a class="ct rv" style="--cc:#a6ce39;--d:.35s" href="https://orcid.org/0009-0000-1465-1128" target="_blank" rel="noopener"><small>ORCID</small><b>0009‑0000‑1465‑1128</b></a>
     </div>
+    <!-- 방명록 시작 -->
+<style>
+  .gb {
+    margin-top: 60px;
+    padding: 28px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--card);
+  }
+  .gb h3 { margin: 14px 0; font-size: 1.7rem; }
+  .gb-note { color: var(--muted); font-size: .85rem; }
+  .gb form { display: grid; gap: 14px; margin: 24px 0; }
+  .gb label { display: grid; gap: 7px; }
+  .gb input, .gb textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgba(0,0,0,.22);
+    color: var(--fg);
+    font: inherit;
+  }
+  .gb textarea { min-height: 120px; resize: vertical; }
+  .gb input:focus-visible, .gb textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .gb button:disabled { opacity: .5; cursor: default; }
+  .gb-list { display: grid; gap: 12px; margin: 20px 0; }
+  .gb-entry {
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .gb-entry time {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: .75rem;
+  }
+  .gb-entry p {
+    margin-top: 10px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 600px) {
+    .gb { padding: 20px; }
+  }
+</style>
+
+<div class="gb" id="guestbook" aria-labelledby="gb-title">
+  <div class="eyebrow">Guestbook</div>
+  <h3 id="gb-title">방문해줘서 고마워요.</h3>
+  <p class="gb-note">
+    연구 이야기든, 음악 감상이든, 짧은 인사든 좋아요.
+  </p>
+
+  <form id="gb-form">
+    <label>
+      닉네임
+      <input id="gb-name" maxlength="30"
+             autocomplete="nickname" required>
+    </label>
+    <label>
+      남기고 싶은 말
+      <textarea id="gb-message" maxlength="500" required></textarea>
+    </label>
+    <p class="gb-note">
+      최대 500자 · 모두에게 공개돼요. 개인정보는 적지 말아주세요.
+    </p>
+    <button class="btn primary" id="gb-submit" type="submit" disabled>
+      글 남기기 ↗
+    </button>
+  </form>
+
+  <p id="gb-status" class="gb-note" role="status" aria-live="polite">
+    방명록을 연결하는 중이에요.
+  </p>
+  <div class="gb-list" id="gb-list"></div>
+  <button class="btn" id="gb-refresh" type="button" disabled>
+    새로고침
+  </button>
+  <button class="btn" id="gb-more" type="button" hidden>
+    이전 글 더 보기
+  </button>
+</div>
+
+<script type="module">
+  // 아래 두 값을 본인의 Supabase 프로젝트 값으로 바꾸세요.
+  const PROJECT_URL = 'https://exqukekjrlnfudaxxhkt.supabase.co';
+  const PUBLIC_KEY = 'sb_publishable_2MGuExxZH9zzDTJ-1pdgYw_Ch4DmeJt';
+
+  const el = id => document.getElementById(id);
+  const form = el('gb-form');
+  const submit = el('gb-submit');
+  const refresh = el('gb-refresh');
+  const more = el('gb-more');
+  const list = el('gb-list');
+  const status = text => { el('gb-status').textContent = text; };
+
+  let db;
+  let cursor = null;
+  let loading = false;
+  let posting = false;
+
+  // 기존 페이지의 키보드 단축키와 충돌 방지
+  el('guestbook').addEventListener('keydown', event => {
+    if (event.key !== 'Escape') event.stopPropagation();
+  });
+
+  async function load(reset = false) {
+    if (loading) return;
+    loading = true;
+    refresh.disabled = true;
+    more.disabled = true;
+    status('글을 불러오는 중이에요.');
+
+    try {
+      let query = db.from('guestbook_entries')
+        .select('id,nickname,message,created_at')
+        .order('id', { ascending: false })
+        .limit(21);
+
+      if (!reset && cursor !== null) {
+        query = query.lt('id', cursor);
+      }
+
+      const { data, error } = await query;
+      if (error) throw error;
+
+      if (reset) {
+        list.replaceChildren();
+        cursor = null;
+      }
+
+      const rows = data.slice(0, 20);
+
+      for (const row of rows) {
+        const article = document.createElement('article');
+        article.className = 'gb-entry';
+
+        const name = document.createElement('strong');
+        const time = document.createElement('time');
+        const message = document.createElement('p');
+
+        // 방문자가 쓴 내용을 HTML로 실행하지 않고 글자로 표시
+        name.textContent = row.nickname;
+        message.textContent = row.message;
+        time.dateTime = row.created_at;
+        time.textContent = new Date(row.created_at)
+          .toLocaleString('ko-KR');
+
+        article.append(name, time, message);
+        list.append(article);
+      }
+
+      if (rows.length) cursor = rows[rows.length - 1].id;
+      more.hidden = data.length <= 20;
+
+      status(list.children.length
+        ? '남겨주신 인사들이에요.'
+        : '첫 번째 인사를 남겨주세요!');
+    } catch {
+      status('불러오지 못했어요. 잠시 후 새로고침을 눌러주세요.');
+    } finally {
+      loading = false;
+      refresh.disabled = false;
+      more.disabled = false;
+    }
+  }
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!db || posting) return;
+
+    const nickname = el('gb-name').value.trim();
+    const message = el('gb-message').value.trim();
+
+    if (!nickname || !message) {
+      status('닉네임과 내용을 입력해주세요.');
+      return;
+    }
+
+    posting = true;
+    submit.disabled = true;
+    status('저장 중이에요.');
+
+    try {
+      const session = await db.auth.getSession();
+      if (session.error) throw session.error;
+
+      if (!session.data.session) {
+        const result = await db.auth.signInAnonymously();
+        if (result.error) throw result.error;
+      }
+
+      const { error } = await db.rpc('post_guestbook', {
+        p_nickname: nickname,
+        p_message: message
+      });
+      if (error) throw error;
+
+      el('gb-message').value = '';
+
+      while (loading) {
+        await new Promise(resolve => setTimeout(resolve, 100));
+      }
+      await load(true);
+      status('인사가 저장됐어요. 고마워요!');
+    } catch (error) {
+      status(error.message?.includes('GB_WAIT')
+        ? '글은 1분 간격으로 남길 수 있어요.'
+        : '저장 완료를 확인하지 못했어요. 새로고침으로 등록 여부를 확인해주세요.');
+    } finally {
+      posting = false;
+      submit.disabled = false;
+    }
+  });
+
+  refresh.addEventListener('click', () => load(true));
+  more.addEventListener('click', () => load());
+
+  try {
+    if (!PROJECT_URL.startsWith('https://')) {
+      throw new Error('설정 필요');
+    }
+
+    const { createClient } =
+      await import('https://esm.sh/@supabase/supabase-js@2');
+
+    db = createClient(PROJECT_URL, PUBLIC_KEY, {
+      auth: { storageKey: 'ss2s-guestbook-session' }
+    });
+
+    submit.disabled = false;
+    await load(true);
+  } catch {
+    status('방명록 연결 설정을 확인해주세요.');
+  }
+</script>
+<!-- 방명록 끝 -->
     <footer>© 2026 SANGKIL LEE · SS2S LEE — MATERIALS · NEURO · MUSIC</footer>
   </div>
 </section>
