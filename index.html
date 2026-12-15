@@ -6,6 +6,9 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Sangkil Lee · 상상이상이상길 — Portfolio</title>
 <meta name="description" content="Sangkil Lee — MIT DMSE Ph.D. student, materials scientist & science singer-songwriter SS2S Lee">
+<link rel="alternate" hreflang="ko" href="https://ss2slee.github.io/2026/">
+<link rel="alternate" hreflang="en" href="https://ss2slee.github.io/2026/en/">
+<link rel="alternate" hreflang="x-default" href="https://ss2slee.github.io/2026/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Orbitron:wght@500;700;900&family=Noto+Serif+KR:wght@400;600;900&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
@@ -87,6 +90,9 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .btn.primary{background:var(--accent);border-color:transparent;color:#fff;box-shadow:0 12px 30px -10px var(--accent)}
 #gate .btn{color:#eef2ff;border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.05)}
 #gate .btn.primary{background:linear-gradient(90deg,#1d4fc4,#ff2a4d);border:0}
+.gate-lang{font:600 .82rem var(--ffd);letter-spacing:.14em;color:#b9c8ee;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:9px 18px;opacity:0;animation:fadein .8s 1.9s forwards;transition:.3s}
+.gate-lang:hover{color:#fff;border-color:rgba(255,255,255,.55);transform:translateY(-2px)}
+.lang-m{display:none;font:700 .76rem var(--ffd);letter-spacing:.12em;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--navbg) 55%,transparent)}
 
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px 4vw;color:var(--fg);transition:background .6s,padding .4s,color .6s}
 body.scrolled .nav{background:color-mix(in srgb,var(--navbg) 78%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:12px 4vw}
@@ -562,6 +568,7 @@ footer{text-align:center;margin-top:70px;font:500 .74rem var(--ffd);letter-spaci
 @media (max-width:980px){
   .hero-grid,.about-grid,.ch-grid,.pub-grid,.amf-grid,.music-grid,.vid-grid,.lc-grid,.bgut,.stage-grid,.hon-grid,.honors-strip,.im-grid{grid-template-columns:1fr}
   .links,.dots,.vtext{display:none}
+  .lang-m{display:inline-flex}
   .stats{grid-template-columns:repeat(3,1fr)}
   .skills,.contacts,.metas,.pat-grid{grid-template-columns:1fr 1fr}
   .vlist{height:auto;max-height:440px}
@@ -604,6 +611,7 @@ footer{text-align:center;margin-top:70px;font:500 .74rem var(--ffd);letter-spaci
     <button class="btn" id="enterQuiet">조용히 입장</button>
   </div>
   <div class="gate-note">BGM · 상상이상이상길 〈여름이니까〉<br>키보드 ↑ ↓ 로 섹션 이동 · Enter로 입장</div>
+  <a class="gate-lang" href="en/" hreflang="en" lang="en">English version →</a>
 </div>
 
 <div id="bg">
@@ -636,6 +644,7 @@ footer{text-align:center;margin-top:70px;font:500 .74rem var(--ffd);letter-spaci
     <a href="#connect" data-k="connect">Contact</a>
     <a href="en/" hreflang="en" lang="en">EN</a>
   </nav>
+  <a class="lang-m" href="en/" hreflang="en" lang="en">EN</a>
 </header>
 <div class="dots" id="dots"></div>
 <button class="bgm" id="bgmBtn" aria-label="배경음악 켜기/끄기"><span class="eq"><i></i><i></i><i></i><i></i></span><span id="bgmLbl">BGM OFF</span></button>

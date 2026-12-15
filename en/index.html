@@ -6,6 +6,9 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Sangkil Lee · SS2S Lee — Portfolio</title>
 <meta name="description" content="Sangkil Lee — MIT DMSE Ph.D. student, materials scientist & science singer-songwriter SS2S Lee">
+<link rel="alternate" hreflang="ko" href="https://ss2slee.github.io/2026/">
+<link rel="alternate" hreflang="en" href="https://ss2slee.github.io/2026/en/">
+<link rel="alternate" hreflang="x-default" href="https://ss2slee.github.io/2026/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Orbitron:wght@500;700;900&family=Noto+Serif+KR:wght@400;600;900&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
@@ -87,6 +90,9 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .btn.primary{background:var(--accent);border-color:transparent;color:#fff;box-shadow:0 12px 30px -10px var(--accent)}
 #gate .btn{color:#eef2ff;border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.05)}
 #gate .btn.primary{background:linear-gradient(90deg,#1d4fc4,#ff2a4d);border:0}
+.gate-lang{font:600 .82rem var(--ffd);letter-spacing:.14em;color:#b9c8ee;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:9px 18px;opacity:0;animation:fadein .8s 1.9s forwards;transition:.3s}
+.gate-lang:hover{color:#fff;border-color:rgba(255,255,255,.55);transform:translateY(-2px)}
+.lang-m{display:none;font:700 .76rem var(--ffd);letter-spacing:.12em;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--navbg) 55%,transparent)}
 
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px 4vw;color:var(--fg);transition:background .6s,padding .4s,color .6s}
 body.scrolled .nav{background:color-mix(in srgb,var(--navbg) 78%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:12px 4vw}
@@ -562,6 +568,7 @@ footer{text-align:center;margin-top:70px;font:500 .74rem var(--ffd);letter-spaci
 @media (max-width:980px){
   .hero-grid,.about-grid,.ch-grid,.pub-grid,.amf-grid,.music-grid,.vid-grid,.lc-grid,.bgut,.stage-grid,.hon-grid,.honors-strip,.im-grid{grid-template-columns:1fr}
   .links,.dots,.vtext{display:none}
+  .lang-m{display:inline-flex}
   .stats{grid-template-columns:repeat(3,1fr)}
   .skills,.contacts,.metas,.pat-grid{grid-template-columns:1fr 1fr}
   .vlist{height:auto;max-height:440px}
@@ -603,7 +610,8 @@ footer{text-align:center;margin-top:70px;font:500 .74rem var(--ffd);letter-spaci
     <button class="btn primary" id="enterSound">🎧 Enter with sound</button>
     <button class="btn" id="enterQuiet">Enter quietly</button>
   </div>
-  <div class="gate-note">BGM · SS2S Lee, “Because It’s Summer (여름이니까)”<br>Use ↑ ↓ to move between sections · Press Enter to enter</div>
+  <div class="gate-note">BGM · SS2S Lee, “Cuz It’s Summer (여름이니까)”<br>Use ↑ ↓ to move between sections · Press Enter to enter</div>
+  <a class="gate-lang" href="../" hreflang="ko" lang="ko">한국어 버전 →</a>
 </div>
 
 <div id="bg">
@@ -636,6 +644,7 @@ footer{text-align:center;margin-top:70px;font:500 .74rem var(--ffd);letter-spaci
     <a href="#connect" data-k="connect">Contact</a>
     <a href="../" hreflang="ko" lang="ko">한국어</a>
   </nav>
+  <a class="lang-m" href="../" hreflang="ko" lang="ko">한국어</a>
 </header>
 <div class="dots" id="dots"></div>
 <button class="bgm" id="bgmBtn" aria-label="Toggle background music"><span class="eq"><i></i><i></i><i></i><i></i></span><span id="bgmLbl">BGM OFF</span></button>
@@ -905,7 +914,7 @@ footer{text-align:center;margin-top:70px;font:500 .74rem var(--ffd);letter-spaci
       <h2 class="jp-title" data-split>SS2S Lee</h2>
       <div class="jp-sub rv">SCIENCE SINGER‑SONGWRITER · PRODUCER</div>
       <div class="glass mbio rv" style="margin-top:26px;--d:.2s">
-        <p><span class="sagan">“The goal: a 21st-century Carl Sagan.”</span>He writes witty songs that weave scientific concepts subtly into their lyrics, and his performances cross the boundary between lecture and concert. His distinctive musical path has made him a <b>musician with over 300,000 YouTube subscribers</b>. His signature songs are “Quadratic Equation (이차방정식)” and “Iron Mind (아이언 마인드).”</p>
+        <p><span class="sagan">“The goal: a 21st-century Carl Sagan.”</span>He writes witty songs that weave scientific concepts subtly into their lyrics, and his performances cross the boundary between lecture and concert. His distinctive musical path has made him a <b>musician with over 300,000 YouTube subscribers</b>. His signature songs are “MATH LOVE (이차방정식)” and “Iron Mind (아이언 마인드).”</p>
         <div class="quote">“Professor and singer — are the two dreams incompatible?”<small>— The power of motivation: the story of pursuing both</small></div>
         <div class="ctags">
           <span class="p">🏆 Popularity Award, 6th National University Song Festival</span>
@@ -1024,9 +1033,9 @@ footer{text-align:center;margin-top:70px;font:500 .74rem var(--ffd);letter-spaci
     </div>
 
     <div class="metas">
-      <div class="glass meta-c rv"><div class="mi">📐</div><small>MATH · POP ROCK</small><h5>Quadratic Equation (이차방정식)</h5><p>Pop rock full of wordplay built from mathematical terms</p><q>Like a positive discriminant, my heart beats twice over</q></div>
-      <div class="glass meta-c rv" style="--d:.1s"><div class="mi">🌳</div><small>LIFE · TROPICAL HOUSE</small><h5>Giant Tree</h5><p>Rising above an “inert” past, likened to the life of a plant</p></div>
-      <div class="glass meta-c rv" style="--d:.2s"><div class="mi">🌍</div><small>EARTH</small><h5>Moon Halo (달무리)</h5><p>The final chapter of the SS2Science project, a metaphor from earth science</p></div>
+      <div class="glass meta-c rv"><div class="mi">📐</div><small>MATH · POP ROCK</small><h5>MATH LOVE (이차방정식)</h5><p>Pop rock full of wordplay built from mathematical terms</p><q>Like a positive discriminant, my heart beats twice over</q></div>
+      <div class="glass meta-c rv" style="--d:.1s"><div class="mi">🌳</div><small>LIFE · TROPICAL HOUSE</small><h5>Giant Tree</h5><p>Rising above an “Inert” past, likened to the life of a plant</p></div>
+      <div class="glass meta-c rv" style="--d:.2s"><div class="mi">🌍</div><small>EARTH</small><h5>Lunar Halo (달무리)</h5><p>The final chapter of the SS2Science project, a metaphor from earth science</p></div>
       <div class="glass meta-c rv" style="--d:.3s"><div class="mi">🧪</div><small>PHYSICS · CHEMISTRY · LIFE · EARTH</small><h5>SS2Science Project</h5><p>A four-single series finding metaphors in physics, chemistry, life science, and earth science → the EP <i>SS2Science</i></p></div>
     </div>
   </div>
@@ -1053,7 +1062,7 @@ footer{text-align:center;margin-top:70px;font:500 .74rem var(--ffd);letter-spaci
           </div>
           <div class="prog-list">
             <span><b>① Beatbox performance (3 min)</b> — a stage that began with high-school festival beatboxing</span>
-            <span><b>② Three original songs (12 min)</b> — Quadratic Equation · Iron Mind · Because It’s Summer</span>
+            <span><b>② Three original songs (12 min)</b> — MATH LOVE · Iron Mind · Cuz It’s Summer</span>
             <span><b>③ Motivational talk (40 min)</b> — professor and singer: the story of pursuing two dreams together</span>
           </div>
         </div>
@@ -1347,7 +1356,7 @@ const CONFIG = {
   artistPhoto: ['../img/stage.jpg','https://i.ytimg.com/vi/hYKvZiEh3Bs/maxresdefault.jpg','https://i.ytimg.com/vi/hYKvZiEh3Bs/hqdefault.jpg'],
   bgmFile:     '../bgm.mp3',
   bgmYouTube:  'hYKvZiEh3Bs',
-  bgmTitle:    'Because It’s Summer',
+  bgmTitle:    'Cuz It’s Summer',
   coverDir:    '../covers/',
   covers: {
   'iron-mind':
@@ -1410,11 +1419,11 @@ const TIMELINE = [
   {d:'1997.06.14',c:'life',t:'Born',x:'Sangkil Lee begins a story beyond imagination'},
   {d:'2015.12',c:'life',t:'Graduates first in class from Sindo High School',x:'Sindo Grand Award · Made his name beatboxing at school festivals'},
   {d:'2017.03',c:'yonsei',t:'Enters Yonsei University, Materials Science & Engineering',x:'High Honors in his first semester, Highest Honors (top 1%) in his second'},
-  {d:'2018.10.31',c:'music',t:'Debuts with 1st EP <i>SS2S Sky</i>',x:'Official debut nine years after starting music · Title track “Sky Whale (하늘고래)”'},
+  {d:'2018.10.31',c:'music',t:'Debuts with 1st EP <i>SS2S Sky</i>',x:'Official debut nine years after starting music · Title track “Dream Whale (하늘고래)”'},
   {d:'2019',c:'music',t:'SS2Science Project & EP <i>SS2Science</i>',x:'“Terraforming” → the Physics · Chemistry · Life · Earth single series → EP released in November · Selected as a Kwanjeong undergraduate scholar'},
-  {d:'2021',c:'life',t:'KATUSA Service · University Song Festival Popularity Award',x:'U.S. Army Achievement Medal · Popularity Award at the 6th National University Song Festival for “Because It’s Summer (2021)”'},
-  {d:'2022',c:'music',t:'“Dream Sailor” · EP <i>Dreamwave (꿈결파)</i>',x:'2022.02.05 · 2022.08.11 (title track “I’m Gonna (암거나)”) · Interviewed by Math Donga magazine'},
-  {d:'2023.03–06',c:'music',t:'“Quadratic Equation” · “Iron Mind”',x:'National Top 10 at the 1st Science Music Competition, Fame Rap (“Iron Mind”)'},
+  {d:'2021',c:'life',t:'KATUSA Service · University Song Festival Popularity Award',x:'U.S. Army Achievement Medal · Popularity Award at the 6th National University Song Festival for “Cuz It’s Summer”'},
+  {d:'2022',c:'music',t:'“Dream Sailor” · EP <i>DREAM WAVE (꿈결파)</i>',x:'2022.02.05 · 2022.08.11 (title track “I’m Gonna (암거나)”) · Interviewed by Math Donga magazine'},
+  {d:'2023.03–06',c:'music',t:'“MATH LOVE” · “Iron Mind”',x:'National Top 10 at the 1st Science Music Competition, Fame Rap (“Iron Mind”)'},
   {d:'2023.08',c:'yonsei',t:'Graduates first in class from Yonsei MSE',x:'Begins master’s at Yonsei · Best Poster Award, Korean Institute of Metals and Materials'},
   {d:'2023.11',c:'stage',t:'Invited TEDxYonsei Talk',x:'A story of two dreams: science and music'},
   {d:'2024',c:'yonsei',t:'Presidential Science Scholarship · Co-first author, Adv. Mater.',x:'Kwanjeong graduate scholarship · Y2Y scholarship · Five academic awards at conferences in Korea and abroad · Selected for Fulbright (declined)'},
@@ -1474,7 +1483,7 @@ const SCHOLAR = [
 ];
 const OTHER = [
   {d:'2023.04',t:'1st Science Music Competition (Fame Rap)',o:'Korea Foundation for the Advancement of Science and Creativity · Korea Science Festival',n:'National Top 10 · “Iron Mind”',m:'s'},
-  {d:'2021',t:'Popularity Award, 6th National University Song Festival',o:'“Because It’s Summer (2021) (여름이니까)”',m:'s'},
+  {d:'2021',t:'Popularity Award, 6th National University Song Festival',o:'“Cuz It’s Summer (여름이니까)”',m:'s'},
   {d:'2021.06',t:'The Army Achievement Medal',o:'3-69 Armor Battalion · 3rd Infantry Division · U.S. Army',n:'Exemplary KATUSA commendation',m:'b'},
   {d:'2015.12',t:'Sindo Grand Award (Valedictorian)',o:'Sindo High School',m:'b'}
 ];
@@ -1499,46 +1508,46 @@ const STAGE = [
 const ALBUMS = [
   {slug:'iron-mind',title:'Iron Mind (아이언 마인드)',kind:'Single',date:'2023.06.03',n:2,art:'iron',yt:'RWr1lXzfmYo',ytc:true,title_t:'Iron Mind (아이언 마인드)',
    desc:'A hip-hop track that turns iron into a metaphor for life’s lessons. National Top 10 at the 1st Science Music Competition, Fame Rap.',tracks:['Iron Mind (아이언 마인드) ★','Iron Mind (Instrumental)']},
-  {slug:'quadratic',title:'Quadratic Equation (이차방정식)',kind:'Single',date:'2023.03.14',n:2,art:'quad',yt:'YtYCg3EfdNE',title_t:'Quadratic Equation (이차방정식)',
+  {slug:'quadratic',title:'MATH LOVE (이차방정식)',kind:'Single',date:'2023.03.14',n:2,art:'quad',yt:'YtYCg3EfdNE',title_t:'MATH LOVE (이차방정식)',
    alt:'https://image.bugsm.co.kr/album/images/500/205522/20552242.jpg',
-   desc:'Pop rock full of wordplay built from mathematical terms. The official audio on YouTube has over 410,000 views.',tracks:['Quadratic Equation (이차방정식) ★','Quadratic Equation (Inst.)']},
-  {slug:'dreamwave',title:'Dreamwave (꿈결파)',kind:'EP',date:'2022.08.11',n:8,art:'dream',yt:'_VNB7EzgOIQ',ytc:true,title_t:'I’m Gonna (암거나)',
-   desc:'His third EP, featuring the title track “I’m Gonna (암거나),” “Wave (파동),” “Dream Sailor (꿈의 항해),” and three remixes of “Because It’s Summer (여름이니까).”',
-   tracks:['Wave (파동)','I’m Gonna (암거나) ★','Our Summer (우리의 여름이니까) (Feat. Julie)','Because It’s Summer (Dream Ver.)','Because It’s Summer (A Cappella)','Dream Sailor (꿈의 항해)','I’m Gonna (Inst.)','Our Summer (Inst.)']},
+   desc:'Pop rock full of wordplay built from mathematical terms. The official audio on YouTube has over 410,000 views.',tracks:['MATH LOVE (이차방정식) ★','MATH LOVE (Instrumental)']},
+  {slug:'dreamwave',title:'DREAM WAVE (꿈결파)',kind:'EP',date:'2022.08.11',n:8,art:'dream',yt:'_VNB7EzgOIQ',ytc:true,title_t:'I’m Gonna (암거나)',
+   desc:'His third EP, featuring the title track “I’m Gonna (암거나),” “WAVE (파동),” “Dream Sailor (꿈의 항해),” and three remixes of “Cuz It’s Summer (여름이니까).”',
+   tracks:['WAVE (파동)','I’m Gonna (암거나) ★','Cuz It’s Our Summer (우리의 여름이니까) (feat. JULIE)','Cuz It’s Summer (Dream Version)','Cuz It’s Summer (Acapella Version)','Dream Sailor (꿈의 항해)','I’m Gonna (Instrumental)','Cuz It’s Our Summer (Instrumental)']},
   {slug:'dream-sailor',title:'Dream Sailor (꿈의 항해)',kind:'Single',date:'2022.02.05',n:1,art:'sail',yt:'1wl_rrkMm4w',ytc:true,title_t:'Dream Sailor (꿈의 항해)',
-   desc:'A song about sailing toward a dream, later included on the EP <i>Dreamwave (꿈결파)</i>.',tracks:['Dream Sailor (꿈의 항해) ★']},
-  {slug:'summer-2021',title:'Because It’s Summer (2021) (여름이니까)',kind:'Single',date:'2021.08.05',n:1,art:'summer',yt:'hYKvZiEh3Bs',title_t:'Because It’s Summer (2021)',
-   desc:'His entry to the 6th National University Song Festival, where it won the Popularity Award. He composed, wrote, arranged, recorded, mixed, mastered, and created the artwork himself.',tracks:['Because It’s Summer (2021) ★']},
-  {slug:'ss2science',title:'SS2Science',kind:'EP',date:'2019.11.07',n:8,art:'space',title_t:'Punch Plane (펀치플레인) (Feat. ILLS)',
+   desc:'A song about sailing toward a dream, later included on the EP <i>DREAM WAVE (꿈결파)</i>.',tracks:['Dream Sailor (꿈의 항해) ★']},
+  {slug:'summer-2021',title:'Cuz It’s Summer (여름이니까)',kind:'Single',date:'2021.08.05',n:1,art:'summer',yt:'hYKvZiEh3Bs',title_t:'Cuz It’s Summer (여름이니까)',
+   desc:'His entry to the 6th National University Song Festival, where it won the Popularity Award. He composed, wrote, arranged, recorded, mixed, mastered, and created the artwork himself.',tracks:['Cuz It’s Summer (여름이니까) ★']},
+  {slug:'ss2science',title:'SS2Science',kind:'EP',date:'2019.11.07',n:8,art:'space',title_t:'Punchplane (펀치플레인) (feat. ILLS)',
    alt:'https://i.scdn.co/image/ab67616d0000e1a3afde7fad6267a5dd2e6e8eae',
    spotify:'https://open.spotify.com/album/6mJUfGfdkB23oGsa42wvY4',embed:'https://open.spotify.com/embed/album/6mJUfGfdkB23oGsa42wvY4',
    desc:"An EP collecting the SS2Science project, which finds metaphors in physics, chemistry, life science, and earth science.",
-   tracks:['Terraforming (테라포밍)','Punch Plane (펀치플레인) (Feat. ILLS) ★','Love Circuit (Feat. Hyoseon)','inert','Giant Tree','When Night Comes (밤이 오면)','Terraforming (Rock Ver.)','Terrafunk (테라펑크) (Epilogue)']},
-  {slug:'earth',title:'Earth (지)',kind:'Single',proj:true,date:'2019.09.05',n:2,art:'earth',title_t:'Moon Halo (달무리)',
-   desc:'The fourth single of the SS2Science project, [Earth].',tracks:['Moon Halo (달무리) ★'],more:1},
-  {slug:'life',title:'Life (생)',kind:'Single',proj:true,date:'2019.07.11',n:2,art:'life',title_t:'Giant Tree',
-   desc:"Rising above an “inert” past, likened to the life of a plant.",tracks:['Photoblastic Jam','Giant Tree ★']},
-  {slug:'chemistry',title:'Chemistry (화)',kind:'Single',proj:true,date:'2019.05.09',n:2,art:'chem',title_t:'inert',
-   desc:'The second single of the SS2Science project, [Chemistry].',tracks:['inert ★'],more:1},
-  {slug:'physics',title:'Physics (물)',kind:'Single',proj:true,date:'2019.03.07',n:2,art:'phys',title_t:'Love Circuit (Feat. Hyoseon)',
+   tracks:['Terraforming (테라포밍)','Punchplane (펀치플레인) (feat. ILLS) ★','Love Circuit (feat. Hyosun)','Inert (화)','Giant Tree (생)','Night Comes (밤이 오면)','Terraforming (Rock Version)','Terrafunk (테라펑크) (Epilogue)']},
+  {slug:'earth',title:'Earth Science (지)',kind:'Single',proj:true,date:'2019.09.05',n:2,art:'earth',title_t:'Lunar Halo (달무리)',
+   desc:'The fourth single of the SS2Science project, [Earth Science].',tracks:['Night Comes (밤이 오면)','Lunar Halo (달무리) ★']},
+  {slug:'life',title:'Giant Tree (생)',kind:'Single',proj:true,date:'2019.07.11',n:2,art:'life',title_t:'Giant Tree (생)',
+   desc:"Rising above an “Inert” past, likened to the life of a plant.",tracks:['Photoblastic Jam','Giant Tree (생) ★']},
+  {slug:'chemistry',title:'Inert (화)',kind:'Single',proj:true,date:'2019.05.09',n:2,art:'chem',title_t:'Inert (화)',
+   desc:'The second single of the SS2Science project, [Chemistry].',tracks:['Inert (화) ★','Inert (Instrumental)']},
+  {slug:'physics',title:'Love Circuit (물)',kind:'Single',proj:true,date:'2019.03.07',n:2,art:'phys',title_t:'Love Circuit (feat. Hyosun)',
    spotify:'https://open.spotify.com/track/25E39rsIXqntHqn7s1aZ22',embed:'https://open.spotify.com/embed/track/25E39rsIXqntHqn7s1aZ22',
-   desc:'The first single of the SS2Science project, expressing fluttering feelings through the principles of electric circuits.',tracks:['Love Circuit (Feat. Hyoseon) ★'],more:1},
+   desc:'The first single of the SS2Science project, expressing fluttering feelings through the principles of electric circuits.',tracks:['Love Circuit (feat. Hyosun) ★','Love Circuit (Inst.)']},
   {slug:'terraforming',title:'Terraforming (테라포밍)',kind:'Single',date:'2019.01.04',n:2,art:'terra',title_t:'Terraforming (테라포밍)',
-   desc:'His first single after the debut EP.',tracks:['Terraforming (테라포밍) ★'],more:1},
-  {slug:'ss2s-sky',title:'SS2S Sky',kind:'EP',date:'2018.10.31',n:6,art:'sky',title_t:'Sky Whale (하늘고래)',
+   desc:'His first single after the debut EP.',tracks:['Terraforming (테라포밍) ★','Terraforming (Instrumental)']},
+  {slug:'ss2s-sky',title:'SS2S Sky',kind:'EP',date:'2018.10.31',n:6,art:'sky',title_t:'Dream Whale (하늘고래)',
    desc:'The official debut of the engineering-student singer-songwriter.',
-   tracks:['Cheer Up (Acoustic) (기운 내 어쿠스틱)','Because It’s Summer (Feat. HAN, GLaNCE, Hyoseon)','Sky Whale (하늘고래) ★','Sky Whale (Band Ver.) (Feat. Seol)','Musician (Feat. Hyoseon)','Repeat Student (재수생) (Nooka Hooka Remix)']},
+   tracks:['Acoustic 66 (기운 내 어쿠스틱)','SS2Summer (여름이니까) (feat. HAN, GLaNCE, Hyosun)','Dream Whale (하늘고래) ★','Dream Whale (하늘고래) (feat. Seol) [Band Version]','Musician (feat. Hyosun)','Rechallenger (재수생) (Nooka Hooka Remix)']},
     {
     slug: 'oksaenggak',
-    title: 'Ok Saenggak (옥생각)',
+    title: 'Dearth (옥생각)',
     kind: 'Feat.',
     date: '2019.06.13',
     art: 'flash',
     artist: 'Madeleine (feat. SS2S Lee)',
-    title_t: 'Ok Saenggak (옥생각)',
-    desc: "Featured on a track from Madeleine’s album <i>(We’ve Been on) Yellow Wave</i>.",
+    title_t: 'Dearth (옥생각)',
+    desc: "Featured on a track from Madeleine’s album <i>(We’ve Been On) Yellow Wave</i>.",
     tracks: [
-      'Ok Saenggak (옥생각) (Feat. SS2S Lee)'
+      'Dearth (옥생각) (feat. SS2S Lee)'
     ]
   },
   {
@@ -1547,11 +1556,11 @@ const ALBUMS = [
     kind: 'Feat.',
     date: '2022.09.26',
     art: 'flash',
-    artist: 'Gojeunyeok (feat. Pado, SS2S Lee)',
+    artist: 'gozeuneok: (feat. Wave, SS2S Lee)',
     title_t: 'wavegoodbye',
-    desc: 'Featured on a track from Gojeunyeok’s EP <i>Things to Leave Behind (두고 갈 것들:)</i>.',
+    desc: 'Featured on a track from gozeuneok:’s EP <i>Things to be Left Behind: (두고 갈 것들:)</i>.',
     tracks: [
-      'wavegoodbye (Feat. Pado, SS2S Lee)'
+      'wavegoodbye (feat. Wave, SS2S Lee)'
     ]
   },
   {slug:'flashback',title:'flashback!',kind:'Feat.',date:'2026',art:'flash',artist:'winterbourne (feat. SS2S Lee)',
@@ -1568,8 +1577,8 @@ const VIDEOS = [
   {id:'6IrxUWiD8Ds',t:'Super Shy Remix',v:'2.37M views',tag:'#7 · K-POP REMIX'},
   {id:'wOG6XQPThzI',t:'After LIKE × LOVE DIVE × ELEVEN',v:'2.29M views',tag:'#8 · MASHUP'},
   {id:'0miz6LAGtno',t:'Kill This "nxde"',v:'1.98M views',tag:'#9 · SHORT'},
-  {id:'hYKvZiEh3Bs',t:'[M/V] Because It’s Summer (2021)',v:'235K+ views',tag:'OFFICIAL M/V',off:1},
-  {id:'YtYCg3EfdNE',t:'Quadratic Equation (이차방정식) (Official Audio)',v:'414K+ views',tag:'OFFICIAL AUDIO',off:1},
+  {id:'hYKvZiEh3Bs',t:'[M/V] Cuz It’s Summer (여름이니까)',v:'235K+ views',tag:'OFFICIAL M/V',off:1},
+  {id:'YtYCg3EfdNE',t:'MATH LOVE (이차방정식) (Official Audio)',v:'414K+ views',tag:'OFFICIAL AUDIO',off:1},
   {id:'RWr1lXzfmYo',t:'Iron Mind (아이언 마인드) (Official Audio)',v:'61K+ views',tag:'OFFICIAL AUDIO',off:1},
   {id:'_VNB7EzgOIQ',t:"I’m Gonna (암거나) (Official Audio)",v:'47K+ views',tag:'OFFICIAL AUDIO',off:1},
   {id:'1wl_rrkMm4w',t:'Dream Sailor (꿈의 항해)',v:'43K+ views',tag:'OFFICIAL AUDIO',off:1}
