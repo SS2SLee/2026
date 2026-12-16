@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sangkil &amp; Daeun's Italy Trip — Venice Protocol</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--cream:#faf3e7;--paper:#fffaf0;--teal:#0e5a63;--teal2:#12808c;--gold:#c9962e;--gold2:#e8c877;--ink:#26323a;--muted:#6b7a80;--sunset:#d96f32;--food:#b04a5a;--book:#7a5aa0}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:var(--cream);color:var(--ink)}
+header{background:linear-gradient(135deg,#0a4049,#12808c 60%,#1a9a8c);color:#fff;padding:22px 18px 16px;position:relative;overflow:hidden}
+header:after{content:"✦ ✦ ✦";position:absolute;right:16px;top:14px;color:var(--gold2);letter-spacing:6px;opacity:.8}
+h1{font-family:Georgia,"Noto Serif KR",serif;font-size:clamp(22px,4vw,34px);margin:0 0 4px}
+.sub{opacity:.92;font-size:14px}.route{margin-top:10px;font-size:13px;color:var(--gold2);font-weight:600}
+.tabs{display:flex;gap:8px;padding:12px 14px 4px;flex-wrap:wrap}
+.tab{border:2px solid var(--teal);background:var(--paper);color:var(--teal);border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;font-size:15px}
+.tab.active{background:var(--teal);color:#fff;border-color:var(--gold)}
+.layout{display:grid;grid-template-columns:1fr;gap:0}
+#mapwrap{position:sticky;top:0;z-index:500}
+#map{height:46vh;min-height:320px;width:100%;background:#dcebe8}
+.mapbar{display:flex;gap:8px;padding:8px 14px;background:var(--paper);border-bottom:1px solid #eadfc8;flex-wrap:wrap}
+.mapbar button{border:1.5px solid var(--gold);background:#fff;color:var(--teal);border-radius:999px;padding:7px 14px;font-weight:700;cursor:pointer}
+.panel{padding:14px;max-width:760px;margin:0 auto;width:100%}
+.dayhead h2{font-family:Georgia,"Noto Serif KR",serif;font-size:clamp(24px,5vw,36px);margin:4px 0 2px;color:var(--teal)}
+.dayhead .dsub{color:var(--muted);margin-bottom:12px}
+.strip{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.strip span{background:#e3f0ee;border:1px solid #bcd8d3;color:var(--teal);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600}
+.sunset{background:linear-gradient(90deg,#fde8d8,#fbd9a8);border:1.5px solid var(--sunset);color:#8a3d12;border-radius:14px;padding:11px 14px;font-weight:700;margin:10px 0 14px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 16px}
+.chip{border:1.5px solid #cdbfa3;background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:600;color:var(--muted)}
+.chip.active{background:var(--gold);border-color:var(--gold);color:#fff}
+.card{background:var(--paper);border:1.5px solid #eadfc8;border-left:6px solid var(--teal2);border-radius:16px;padding:14px 16px;margin:0 0 12px;cursor:pointer;transition:box-shadow .2s,border-color .2s;scroll-margin-top:52vh}
+.card:hover{box-shadow:0 4px 18px rgba(14,90,99,.15)}
+.card.hl{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold2)}
+.card .top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--teal);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:none;align-self:center}
+.time{font-weight:800;color:var(--gold);font-size:17px;font-variant-numeric:tabular-nums}
+.card h3{margin:0;font-size:18px}
+.summary{color:#42525a;margin:6px 0 4px;line-height:1.5}
+.place{color:var(--muted);font-size:13px}
+.badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.badge{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;color:#fff}
+.b-move{background:var(--teal2)}.b-food{background:var(--food)}.b-sunset{background:var(--sunset)}.b-book{background:var(--book)}
+details{margin-top:10px;border-top:1px dashed #d9cba8;padding-top:8px}
+summary{cursor:pointer;color:var(--teal);font-weight:700;font-size:14px}
+.proto{white-space:pre-wrap;line-height:1.65;font-size:14.5px;color:#37474f;background:#fdf6e3;border-radius:10px;padding:12px;margin-top:8px}
+.gmap{display:inline-block;margin-top:10px;color:var(--teal);font-weight:700;text-decoration:none}
+.pin{background:var(--teal);color:#fff;border:2.5px solid #fff;border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.pin.sunset{background:var(--sunset)}.pin.food{background:var(--food)}
+footer{padding:22px;text-align:center;color:var(--muted);font-size:13px}
+@media(min-width:960px){.layout{grid-template-columns:52% 48%}#mapwrap{top:0;height:100vh}#map{height:calc(100vh - 52px)}.panel{max-height:100vh;overflow-y:auto}.card{scroll-margin-top:20px}}
+</style></head><body>
+<header><h1>Sangkil &amp; Daeun's Italy Trip</h1><div class="sub">Daily Protocol · Venice 12/24 – 12/26 · 크리스마스 베네치아 🎄</div><div class="route">Boston → Venezia → Firenze → Pisa → Roma → Sorrento → Amalfi → Napoli → Boston</div></header>
+<nav class="tabs" id="tabs"></nav>
+<div class="layout">
+<div id="mapwrap"><div id="map"></div><div class="mapbar"><button id="fitBtn">🗺️ 전체 동선 보기</button><button id="veniceBtn">🏝️ 본섬으로</button></div></div>
+<main class="panel" id="panel"></main>
+</div>
+<footer>프로토콜 원문 기반 · 현장에서는 전광판과 예약 답변이 우선 · made by Sangkil Lee</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const DATA={"day1": {"label": "12/24 목", "title": "크리스마스 이브", "sub": "Venice 1일차 · 도착과 첫 노을", "transport": ["✈️ BA0592", "🚌 ATVO 공항버스", "🚌 ACTV 2번 버스", "🚶 도보", "⛴️ 2번 배 (주데카 경유)", "🚌 2번 버스 귀환"], "sunset": "🌇 일몰 16:31 · 리알토 다리 강변 (Riva del Vin)", "items": [["06:15", "런던 환승", "히드로에서 베니스행으로 환승, 게이트 확인", "Heathrow T5", 51.47, -0.4543, ["move"], "보라색 Flight Connections → 환승 보안검색 → 전광판에서 Venezia행 게이트 확인. 환승 시간 2시간 10분 (06:15–08:25). 공항 매점에서 영국 자석 사기. B·C 게이트가 뜨면 매점보다 게이트 이동 먼저. 08:25 출발, 2시간 15분 비행 (이탈리아는 영국보다 1시간 빠름)."], ["11:40", "베니스 도착", "마르코 폴로 공항 도착, 입국·수하물·세관", "Venezia Marco Polo Airport (VCE)", 45.5053, 12.3519, ["move"], "입국 심사 → 수하물 찾기 → 세관 통과. 짐 찾는 동안 버스표 사기."], ["12:50", "호텔로 이동", "ATVO 공항버스로 Mestre 직행 약 20분", "Hotel Plaza · Mestre", 45.4825, 12.2317, ["move"], "ATVO Venice Airport Bus Express → Mestre FS 직행 약 20분. 도착층 Exit D → 두 번째 차로 왼쪽 4번. 3번 Venezia행은 본섬으로 가니 주의. 창구에서 “Due per Mestre FS, solo andata.” 편도 2장 약 €24. 겨울 시간표 TO MESTRE FS: 12:15 / 12:50 / 13:08 / 13:23 / 13:38. Mestre FS 하차 → 역 맞은편 Hotel Plaza까지 도보 3~5분."], ["13:30", "짐 보관 · 본섬 이동", "호텔에 짐 맡기고 2번 버스로 Piazzale Roma", "Piazzale Roma", 45.4383, 12.3183, ["move"], "체크인 전이면 짐 맡기고 보관증 사진 찍기. 여권·귀중품은 챙기기. 공항에서 ACTV 72시간권 2장 먼저 수령 (ACTV 3 days + Rolling Venice, 각 €33). 첫 검표부터 72시간 유효, 매번 검표. ATVO·기차·곤돌라는 별도. Hotel Plaza 앞 Mestre FS에서 ACTV 2번 Venezia (Piazzale Roma) 방향, 약 15~25분. 13:45~14:00 탑승 목표. 하차 후 Ponte della Costituzione 건너 Santa Lucia역 앞까지 도보 5~10분. 15시가 넘었으면 간식 한 곳만 들르고 리알토로."], ["14:15", "산책 · 간식", "구글리에 다리 거쳐 Strada Nova 간식 투어", "Ponte delle Guglie · Strada Nova", 45.4436, 12.3263, ["food"], "역을 등지고 왼쪽으로 Lista di Spagna → Campo San Geremia → Ponte delle Guglie (약 10분). 배고프면 Trattoria Bar Pontini (대구요리). Rio Terà San Leonardo → Strada Nova 방향. Frito Inn에서 Fried squid & shrimp. Bacaro에서 Cicchetti, Baccalà mantecato 3–5유로. Suso 젤라또."], ["15:30", "리알토 다리 · 노을", "Per Rialto 표지 따라 걸어 다리 건너 노을 보기", "Ponte di Rialto", 45.438, 12.3359, ["sunset"], "Strada Nova → Campo Santi Apostoli → 노란 Per Rialto 표지 따라 20분. Ponte di Rialto 건너 San Polo 쪽으로, 다리 위에서 대운하 양쪽 구경. Campo dell’Erberia → Campo della Pescaria → Ruga dei Oresi. 생선시장은 보통 14시에 끝남, 늦으면 Riva del Vin으로. 16:15 강변에서 다리와 배가 한 화면에. 일몰 16:31 → 16:40 다리 다시 건너기."], ["16:40", "크리스마스 조명 따라 산마르코로", "도보 15~20분, 시계탑 아치 통과하면 광장", "Campo San Bartolomeo", 45.4368, 12.3375, ["move"], "Campo San Bartolomeo → Campo San Salvador → Ponte dei Bareteri. Per San Marco 표지 → Merceria dell’Orologio → 시계탑 아치 통과하면 바로 광장."], ["17:05", "산마르코 광장 야경", "트리와 크리스마스이브 조명, 탄식의 다리", "Piazza San Marco", 45.434, 12.3385, ["sunset"], "17:05~17:45. 아치 통과 후 뒤돌아 시계탑 사진 → 대성당 외관과 종탑 → 두 기둥 사이로 바다 보기. 광장 회랑과 트리 조명 구경 후 17:45까지 탄식의 다리에서 돌아서 식당으로. Ponte della Paglia에서 탄식의 다리 찍기."], ["18:00", "저녁 · Al Grill", "숯불 스테이크, 2인 예약 완료", "Al Grill · San Marco", 45.4335, 12.3335, ["food", "book"], "18:00~19:30, 2인 예약 진행 완료. 광장에서 약 5~10분 도보, Teatro La Fenice 인근. Picanha 또는 Ribeye + 채소 사이드, 원하면 문어구이 공유. 중량별 가격 메뉴는 주문 전 총액 확인. 식사 종료 19:25~19:30 목표 → S. Zaccaria B까지 도보 10~15분."], ["19:40", "주데카 야경 보며 귀환", "2번 배로 주데카 경유 Piazzale Roma까지", "S. Zaccaria → Zattere", 45.4305, 12.327, ["move"], "19:40~20:45. S. Marco–S. Zaccaria B에서 2번 Giudecca 경유 P.le Roma 방향. San Giorgio → Redentore → Zattere → Tronchetto → P.le Roma F 약 40~45분. 2번이 안 맞으면 1번으로 Ferrovia 하차. 결항 시 도보 약 40~50분."], ["21:00", "Mestre 귀환 · 내일 준비", "2번 버스로 호텔, 간식과 시간표 저장", "Hotel Plaza · Mestre", 45.4825, 12.2317, ["move"], "21:00~21:30 귀환 목표. Piazzale Roma에서 2번 버스 V.le Don Sturzo 방향, Mestre FS 하차 → Hotel Plaza 도보 3~5분. 자기 전에 10분: 25일은 가게가 닫힐 수 있으니 물·아침·점심 간식 사두기, 동전 챙기기. ACTV 시간표를 25/12/2026으로 설정해 12번·14번과 2번 버스 화면 저장."]]}, "day2": {"label": "12/25 금", "title": "크리스마스", "sub": "Venice 2일차 · 부라노와 리도", "transport": ["🚌 2번 버스", "🚶 Guglie→F.te Nove", "⛴️ 12번 → Burano", "⛴️ 14번 → Lido", "⛴️ 14번 → Zaccaria", "⛴️ 1번 대운하", "🚌 2번 버스 귀환"], "sunset": "🌇 일몰 16:32 · 리도 선착장 Riviera S.M. Elisabetta (석호 쪽)", "items": [["07:45", "Hotel Plaza 출발", "오늘 배는 12 → 14 → 14 → 1번", "Hotel Plaza · Mestre", 45.4825, 12.2317, ["move"], "부라노에서 리도로 바로 가기. 귀환은 산차카리아·아르세날레 야경 → 1번 배 대운하 야경 → San Stae에서 La Vida 저녁 → Piazzale Roma에서 2번 버스. 장갑·방풍 외투·보조배터리 챙기기. 운항 공지와 조수 예보 확인, 성탄절 변경 공지나 전광판이 다르면 현장 시각 우선. 07:50 Mestre FS에서 2번 버스 Venezia 방향. 오늘 추가 교통비 €0. 리도 노을을 보려면 부라노에서 13:30 배가 가장 좋음, 늦어도 14:30."], ["08:00", "Piazzale Roma → Santa Lucia", "버스 약 15~25분, 08:25까지 도착 목표", "Santa Lucia", 45.441, 12.321, ["move"], "Piazzale Roma에서 Ponte della Costituzione 건너 Santa Lucia역 앞까지 5~10분. Lista di Spagna → Guglie 다리로."], ["08:35", "Guglie → Fondamente Nove 도보", "Campo dei Mori 거쳐 약 35~45분", "Fondamente Nove A", 45.4455, 12.342, ["move"], "08:35까지 Santa Lucia 앞에 도착하면 Guglie → Campo dei Mori → Madonna dell’Orto → F.te Nove. 08:40이 넘었으면 Fondamente Nove A까지 바로 걷기. 09:25까지 못 닿으면 10:10 배로 변경."], ["09:40", "12번 배 → 부라노", "중간에 내리지 않고 Burano B 하차", "Burano B", 45.4855, 12.4175, ["move"], "09:20 Fondamente Nove A에서 12번 줄 서기. 전광판 12 / BURANO 경유 확인, 불분명하면 “Ferma a Burano?” 09:40 출발 → 10:19 Burano B. 만석이면 10:10 → 10:49. 운항 중단 시 복귀가 불확실하면 섬 생략하고 본섬 코스로."], ["10:20", "부라노 도착 · 돌아갈 배 확인", "14번 13:30이 Lido를 지나는지 확인, 알람 설정", "Burano 선착장", 45.4855, 12.4175, ["move"], "내린 자리에서 B 부교의 14번 13:30이 Lido S.M.E.를 지나는지 확인하고 전광판 사진 찍기. 13:00 알람. C 부교 12번은 본섬 복귀 대안."], ["10:25", "색색의 집 운하 산책", "Tre Ponti와 Casa di Bepi Suà", "Tre Ponti · Burano", 45.485, 12.416, ["sunset"], "10:25~11:10. 선착장 → Via San Mauro → Tre Ponti. 첫 운하에서 집 색과 물에 비친 색이 한 화면에 들어오게 세로로 한 장. Tre Ponti 중앙에서 운하가 갈라지는 모습. Via Baldassarre Galuppi → Casa di Bepi Suà, Corte del Pistor 골목으로."], ["11:10", "Piazza Galuppi", "기운 종탑, 레이스 박물관 외관, 물가 한 바퀴", "Piazza Baldassarre Galuppi", 45.4848, 12.4185, ["sunset"], "11:10~12:00. San Martino 성당과 레이스 박물관 외관. 종탑 기울기는 광장 반대편에서 건물 모서리와 나란히 찍기. 시간 남으면 Fondamenta di Terranova 물가 한 바퀴. 늦었거나 비 오면 Tre Ponti와 광장만."], ["12:00", "점심", "광장 근처, 닫혀 있으면 챙겨 온 간식", "Piazza Galuppi ↔ Via Galuppi", 45.4845, 12.4178, ["food"], "12:00~13:00. 가게가 닫혀 있으면 챙겨 온 간식으로 먼저 먹기. 13:30 배를 타려면 12:50에 “Il conto, per favore.” 화장실은 배 타기 전에."], ["13:30", "14번 배 → 리도", "Burano B → Lido S.M.E. 약 51분", "Lido S.M.E. C", 45.4235, 12.3755, ["move"], "13:00 선착장으로, 13:15까지 부교 도착. 맑으면 B의 14번, 바람 세면 C의 12번으로 본섬 복귀. 13:30 → 14:21 Lido S.M.E. C. “Per il Lido, senza cambiare?” 놓치면 14:30 → 15:21, 15:30 배부터는 해변 생략하고 선착장 노을."], ["14:25", "리도 해변 산책", "Gran Viale 따라 Blue Moon까지 15~20분", "Blue Moon · Lido", 45.417, 12.383, ["sunset"], "14:25~16:00. 선착장 → Gran Viale Santa Maria Elisabetta → Blue Moon까지 직진. 겨울엔 시설이 닫혀 있을 수 있으니 열린 공공 진입로만. 해변에서 파도 따라 20~30분 걷기."], ["16:15", "석호 쪽 노을", "일몰 16:32, 베니스 실루엣과 배", "Riviera S.M. Elisabetta · Lido", 45.423, 12.3745, ["sunset"], "16:15~17:10. 아드리아해 해변은 동쪽, 해는 남서쪽. 선착장으로 돌아와 Riviera Santa Maria Elisabetta 물가에서 베니스 실루엣과 배 찍기. 17:21 14번 → 17:35 S. Zaccaria A. 춥거나 비 오면 16:51 배."], ["17:35", "Castello 야경 → 대운하 1번 배", "Arsenale까지 걷고 1번으로 San Stae", "Arsenale A", 45.4345, 12.3505, ["move"], "17:35~18:15 산차카리아 → Ponte della Pietà → Arsenale 입구까지 물가 산책, 건너편 San Giorgio Maggiore. 1번 Arsenale A 18:20 → San Stae 19:01. 추우면 산차카리아에서 바로 배 타기."], ["19:30", "저녁 · Ristorante La Vida", "2인 예약 완료, 먹물 파스타와 티라미수", "La Vida · San Giacomo dell’Orio", 45.4405, 12.3275, ["food", "book"], "San Stae 하차 → Campo San Giacomo dell’Orio까지 도보 5~10분, 19:20 도착 목표. 메뉴 추천: Bis di saor, 먹물 파스타, 문어구이, 티라미수. 20:45~21:00 마무리 → Piazzale Roma 도보 15~25분 → 2번 버스 → Hotel Plaza 21:30~22:00 목표."]]}, "day3": {"label": "12/26 토", "title": "산마르코와 곤돌라", "sub": "도르소두로에서 마지막 노을", "transport": ["🚌 2번 버스", "⛴️ 1번 대운하 → Vallaresso", "🚶 도보", "🛶 곤돌라 30분", "⛴️ 1번 → Salute", "🚌 2번 버스 귀환"], "sunset": "🌇 일몰 16:33 · 자테레 (Zattere) 물가, 주데카섬 왼편", "items": [["06:50", "Hotel Plaza 출발", "2번 버스 → Ferrovia에서 1번 배로 산마르코", "Ferrovia E", 45.4413, 12.3225, ["move"], "72시간권·입장 QR 챙기기, 큰 가방은 호텔에. 체크아웃은 내일. Mestre FS에서 2번 버스, 07:25까지 Piazzale Roma 도착 목표. Ponte della Costituzione 건너 Ferrovia E까지 도보 5~10분. 1번 Lido 방향 07:48 → 08:29 S. Marco Vallaresso B. Vallaresso → 두칼레 입구 약 10분."], ["09:00", "두칼레 궁전", "탄식의 다리까지 90분 코스", "Palazzo Ducale", 45.4337, 12.3404, ["book"], "09:00~10:30. 08:45 Porta del Frumento에서 시간 지정 줄 확인. 중정 → 거인의 계단 → 황금계단 → Sala del Maggior Consiglio, 틴토레토 〈천국〉. 09:50 Prigioni 표지 따라 탄식의 다리와 감옥으로, 출구까지 35~40분 남기기. 예약 순서 메모: 궁전 09:00 → 성당 10:45 → 종탑 11:30 목표, 시간대가 안 맞으면 프로토콜의 대안 순서 적용."], ["10:45", "산마르코 대성당", "본당만 짧게, 금빛 모자이크", "Basilica di San Marco", 45.4345, 12.3397, ["book"], "10:45~11:10. 바닥 대리석 무늬 → 중앙 돔 금빛 모자이크 → 제단 방향. 본당 최대 20분, 박물관·로지아·황금 제단화 생략. 미사로 중단되면 재개 시각 확인, 매진이면 광장 회랑과 시계탑 보고 종탑으로."], ["11:30", "산마르코 종탑", "엘리베이터로 올라가 광장과 바다 한 바퀴", "Campanile di San Marco", 45.434, 12.339, ["book"], "11:30~12:05. 광장과 대성당 돔을 내려다보고 바다 쪽으로 한 바퀴. 오후에 갈 Salute 하얀 돔과 Punta della Dogana를 위에서 찾아보기. 안개로 지붕도 안 보이면 현장 구매 생략."], ["12:15", "점심 → 아쿠아 알타 서점", "책 곤돌라와 뒤뜰 책 계단", "Libreria Acqua Alta", 45.4378, 12.3425, ["food"], "12:15~13:10 점심 (Campo Santa Maria Formosa 방면), 13:00쯤 계산 요청. 13:15~13:40 Libreria Acqua Alta, 광장에서 3~5분. 책을 실은 곤돌라와 뒤뜰 책 계단. 줄이 길면 광장으로 복귀."], ["13:40", "산마르코 물가로", "Molo 곤돌라 승강장 대기 확인", "Molo · San Marco", 45.4333, 12.3388, ["move"], "서점 → Campo Santa Maria Formosa → Ponte della Canonica → Molo 15~20분. 14:00 승강장에서 대기 시간과 원점 복귀 확인. “Quanto dobbiamo aspettare?” 14:40까지 못 탈 것 같으면 노을 우선 여부 결정. 주간 30분 한 척 €90, 총액 확인 “Novanta euro in totale per due, giusto?”"], ["14:15", "곤돌라", "작은 운하를 돌고 제자리로 복귀 30분", "Molo 곤돌라 승강장", 45.4333, 12.3388, ["book"], "14:15~14:45. “Possiamo fare i canali piccoli e tornare qui?” 운항 중단 시 광장 서쪽 회랑 구경 후 15시 무렵 살루테로. 하선 후 Giardini Reali → Vallaresso A 5~10분, 1번 배 15:05 → 15:08 Salute 한 정거장."], ["15:20", "살루테 성당 → 푼타 델라 도가나", "팔각형 돔 아래, 섬 끝자락 사진", "Santa Maria della Salute", 45.4309, 12.3346, ["sunset"], "Salute 겨울 오후 15:00~17:30, 중앙 공간 무료. 돔 아래 팔각형 구조와 채광 보기, 15:45까지 계단으로 나오기. 성당 → Punta della Dogana → Zattere ai Saloni. 끝에서 산마르코와 산 조르조 섬을 양쪽에 두고 사진."], ["16:15", "자테레 노을 → 곤돌라 조선소", "일몰 16:33, Squero di San Trovaso 외관", "Zattere · Squero di San Trovaso", 45.4298, 12.3285, ["sunset"], "주데카섬을 왼편에 두고 서쪽으로 걷기, 16:33 일몰 전후 배 실루엣 찍기. Gesuati → Fondamenta dei Nani로 꺾어 운하 건너 Squero di San Trovaso 외관 보기 (물가에서만). 조선소 사진이 중요하면 도가나에서 16시쯤 바로 Gesuati로."], ["17:30", "아카데미아 다리 야경", "하얀 돔 쪽 야경, 골목 산책하며 저녁으로", "Ponte dell’Accademia", 45.4317, 12.3287, ["sunset"], "Toletta → Ponte delle Maravegie → 아카데미아 다리에서 Salute 돔 쪽 야경. 18:00부터 Campo San Barnaba → Santa Margherita → San Pantalon → Tolentini → San Simeon Piccolo로 운하 야경 산책."], ["19:30", "저녁 · Mare Magno", "2인 예약 확정, 수제 파스타와 티라미수", "Mare Magno · Santa Croce", 45.4415, 12.3205, ["food", "book"], "19:30 2인 예약 확정, 19:20 도착 목표. 당일 칠판 메뉴에서 수제 파스타 2종과 티라미수 공유. 식사 후 Piazzale Roma 방향 도보 10~15분 → 2번 버스 → Mestre FS → 호텔 21:30~22:00 목표. 내일 06:40 체크아웃, 피렌체행 기차. 짐 싸고 기차표 저장."]]}};
+const TAG={move:["🚶 이동","b-move"],food:["🍽️ 식사","b-food"],sunset:["🌇 노을·풍경","b-sunset"],book:["🎟️ 예약","b-book"]};
+let curDay="day1",curFilter="all",markers=[],line=null;
+const map=L.map("map",{scrollWheelZoom:true}).setView([45.44,12.335],13);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+const tabsEl=document.getElementById("tabs"),panel=document.getElementById("panel");
+Object.entries(DATA).forEach(([k,d])=>{const b=document.createElement("button");b.className="tab"+(k===curDay?" active":"");b.textContent=d.label+" · "+d.title;b.onclick=()=>{curDay=k;curFilter="all";document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));b.classList.add("active");render()};tabsEl.appendChild(b)});
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function visible(it){return curFilter==="all"||it[6].includes(curFilter)}
+function render(){
+ const d=DATA[curDay];
+ let h=`<div class="dayhead"><h2>${d.label} · ${d.title}</h2><div class="dsub">${d.sub}</div></div>`;
+ h+=`<div class="strip">${d.transport.map(t=>`<span>${t}</span>`).join("")}</div>`;
+ h+=`<div class="sunset">${d.sunset}</div>`;
+ h+=`<div class="chips">${[["all","전체"],["move","이동"],["food","식사"],["sunset","노을"],["book","예약"]].map(([k,l])=>`<button class="chip${curFilter===k?" active":""}" data-f="${k}">${l}</button>`).join("")}</div>`;
+ d.items.forEach((it,i)=>{if(!visible(it))return;
+  h+=`<article class="card" id="card-${i}" data-i="${i}"><div class="top"><span class="num">${i+1}</span><span class="time">${it[0]}</span><h3>${it[1]}</h3></div><p class="summary">${it[2]}</p><div class="place">📍 ${it[3]}</div><div class="badges">${it[6].map(t=>`<span class="badge ${TAG[t][1]}">${TAG[t][0]}</span>`).join("")}</div><details><summary>프로토콜 원문 읽기</summary><div class="proto">${esc(it[7])}</div></details><a class="gmap" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(it[3]+" Venezia")}">Google Maps에서 열기 ↗</a></article>`});
+ panel.innerHTML=h;
+ panel.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{curFilter=c.dataset.f;render()});
+ panel.querySelectorAll(".card").forEach(c=>c.addEventListener("click",e=>{if(e.target.closest("details")||e.target.closest("a"))return;select(+c.dataset.i,true)}));
+ drawMap();
+}
+function drawMap(){
+ markers.forEach(m=>map.removeLayer(m));markers=[];if(line)map.removeLayer(line);
+ const d=DATA[curDay],pts=[];
+ d.items.forEach((it,i)=>{if(!visible(it))return;pts.push([it[4],it[5]]);
+  const cls=it[6].includes("sunset")?"pin sunset":it[6].includes("food")?"pin food":"pin";
+  const m=L.marker([it[4],it[5]],{icon:L.divIcon({className:"",html:`<div class="${cls}">${i+1}</div>`,iconSize:[30,30],iconAnchor:[15,15]})}).addTo(map)
+   .bindPopup(`<b>${i+1}. ${it[0]} ${it[1]}</b><br>${it[3]}`);
+  m.on("click",()=>select(i,false));markers.push(m)});
+ if(pts.length>1)line=L.polyline(pts,{color:"#c9962e",weight:3.5,dashArray:"7 7",opacity:.9}).addTo(map);
+ if(pts.length)map.fitBounds(L.latLngBounds(pts).pad(0.12));
+}
+function select(i,fly){
+ const it=DATA[curDay].items[i];
+ document.querySelectorAll(".card").forEach(c=>c.classList.remove("hl"));
+ const card=document.getElementById("card-"+i);
+ if(card){card.classList.add("hl");card.scrollIntoView({behavior:"smooth",block:"center"})}
+ if(fly)map.flyTo([it[4],it[5]],Math.max(map.getZoom(),15),{duration:.8});
+ const idx=DATA[curDay].items.slice(0,i+1).filter(visible).length-1;
+ if(markers[idx])setTimeout(()=>markers[idx].openPopup(),fly?850:0);
+}
+document.getElementById("fitBtn").onclick=drawMap;
+document.getElementById("veniceBtn").onclick=()=>map.flyTo([45.438,12.335],14);
+render();
+</script></body></html>
