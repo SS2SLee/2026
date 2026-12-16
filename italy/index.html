@@ -16,8 +16,6 @@ h1{font-family:Georgia,"Noto Serif KR",serif;font-size:clamp(22px,4vw,34px);marg
 .layout{display:grid;grid-template-columns:1fr;gap:0}
 #mapwrap{position:sticky;top:0;z-index:500}
 #map{height:46vh;min-height:320px;width:100%;background:#dcebe8}
-.mapbar{display:flex;gap:8px;padding:8px 14px;background:var(--paper);border-bottom:1px solid #eadfc8;flex-wrap:wrap}
-.mapbar button{border:1.5px solid var(--gold);background:#fff;color:var(--teal);border-radius:999px;padding:7px 14px;font-weight:700;cursor:pointer}
 .panel{padding:14px;max-width:760px;margin:0 auto;width:100%}
 .dayhead h2{font-family:Georgia,"Noto Serif KR",serif;font-size:clamp(24px,5vw,36px);margin:4px 0 2px;color:var(--teal)}
 .dayhead .dsub{color:var(--muted);margin-bottom:12px}
@@ -46,11 +44,8 @@ summary{cursor:pointer;color:var(--teal);font-weight:700;font-size:14px}
 .pin{background:var(--teal);color:#fff;border:2.5px solid #fff;border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .pin.sunset{background:var(--sunset)}.pin.food{background:var(--food)}
 footer{padding:22px;text-align:center;color:var(--muted);font-size:13px}
-@media(min-width:960px){.layout{grid-template-columns:52% 48%}#mapwrap{top:0;height:100vh}#map{height:calc(100vh - 52px)}.panel{max-height:100vh;overflow-y:auto}.card{scroll-margin-top:20px}}
+@media(min-width:960px){.layout{grid-template-columns:52% 48%}#mapwrap{top:0;height:100vh}#map{height:100vh}.panel{max-height:100vh;overflow-y:auto}.card{scroll-margin-top:20px}}
 
-.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);font-weight:600;align-items:center}
-.legend i{display:inline-block;width:26px;height:0;vertical-align:middle;margin-right:5px}
-.lg-walk{border-top:4px solid #0e7a6d;border-radius:2px}.lg-boat{border-top:4px dotted #1a6fb5}.lg-bus{border-top:4px dashed #c9962e}.lg-gondola{border-top:4px solid #7a5aa0}.lg-flight{border-top:3px dashed #9aa7ad}
 .btnrow{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
 .abtn{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:8px 14px;font-weight:800;font-size:13.5px;cursor:pointer;text-decoration:none;border:2px solid var(--teal);background:var(--teal);color:#fff;font-family:inherit}
 .abtn.time{background:var(--gold);border-color:var(--gold);color:#3d2c05}
@@ -86,7 +81,6 @@ body[data-city="florence"] .strip span{background:#f7e3d3;border-color:#e3b894;c
 body[data-city="florence"] .num{background:#b3542e}
 body[data-city="florence"] .pin{background:#b3542e}body[data-city="florence"] .pin.sunset{background:var(--sunset)}body[data-city="florence"] .pin.food{background:var(--food)}
 body[data-city="florence"] .lbtn{border-color:#e3b894;background:#fdf0e4;color:#a34a24}
-.lg-train{border-top:4px dashed #8a4b2a}.lg-tram{border-top:4px dashed #7a5aa0}
 
 .tab.rome{border-color:#9a6b1f;color:#8a5f18}.tab.rome.active{background:#9a6b1f;color:#fff;border-color:var(--gold)}
 body[data-city="rome"] .dayhead h2{color:#8a5f18}
@@ -94,7 +88,6 @@ body[data-city="rome"] .strip span{background:#f3e5c3;border-color:#d9bd7a;color
 body[data-city="rome"] .num{background:#9a6b1f}
 body[data-city="rome"] .pin{background:#9a6b1f}body[data-city="rome"] .pin.sunset{background:var(--sunset)}body[data-city="rome"] .pin.food{background:var(--food)}
 body[data-city="rome"] .lbtn{border-color:#d9bd7a;background:#fdf6e0;color:#8a5f18}
-.lg-metro{border-top:4px dashed #1a6fb5}.lg-taxi{border-top:4px dashed #555}
 .arrow-icon{color:#e23b2e;font-size:20px;font-weight:900;text-shadow:0 0 3px #fff,0 0 3px #fff;line-height:1;text-align:center}
 .card.hl{border-color:#e23b2e;box-shadow:0 6px 22px rgba(226,59,46,.25)}
 
@@ -122,7 +115,7 @@ body[data-city="south"] .lbtn{border-color:#a8d8de;background:#eaf6f7;color:#146
 <header><h1>Sangkil &amp; Daeun's Italy Trip</h1><div class="sub">Daily Protocol · Venice 12/24 – 12/26 · Firenze 12/27 – 12/29 · Roma 12/30 – 1/3 · Sud 1/4 – 1/7</div><div class="route">Boston → Venezia → Firenze → Pisa → Roma → Sorrento → Amalfi → Napoli → Boston</div><button class="vaultbtn" id="vaultbtn" style="display:none" aria-hidden="true">🎫 티켓 금고</button></header>
 <nav class="tabs" id="tabs"></nav>
 <div class="layout">
-<div id="mapwrap"><div id="map"></div><div class="mapbar"><button id="fitBtn">🗺️ 전체 동선 보기</button><button id="veniceBtn">🏝️ 중심지로</button><span class="legend"><span><i class="lg-walk"></i>도보</span><span><i class="lg-boat"></i>수상버스</span><span><i class="lg-bus"></i>버스</span><span><i class="lg-gondola"></i>곤돌라</span><span><i class="lg-train"></i>기차</span><span><i class="lg-tram"></i>트램</span><span><i class="lg-metro"></i>지하철</span><span><i class="lg-taxi"></i>택시</span></span></div></div>
+<div id="mapwrap"><div id="map"></div></div>
 <main class="panel" id="panel"></main>
 </div>
 <div id="modal" role="dialog" aria-modal="true"><div class="mbox"><div class="mhead"><h3 id="mtitle"></h3><button id="mclose" aria-label="닫기">✕</button></div><div class="mbody" id="mbody"></div><div class="mfoot" id="mfoot"></div></div></div>
@@ -308,7 +301,5 @@ function select(i,fly,source){
  const idx=DATA[curDay].items.slice(0,i+1).filter(visible).length-1;
  if(markers[idx])setTimeout(()=>markers[idx].openPopup(),fly?850:0);
 }
-document.getElementById("fitBtn").onclick=()=>{clearSelection();drawMap()};
-document.getElementById("veniceBtn").onclick=()=>{const c=DATA[curDay].city;if(c==="florence")map.flyTo([43.771,11.253],14);else if(c==="rome")map.flyTo([41.893,12.478],14);else map.flyTo([45.438,12.335],14)};
 render();
 </script></body></html>
