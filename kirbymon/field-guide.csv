@@ -1,0 +1,240 @@
+No.,Family,Species,Type,Ability,Habitat,Range,Level min,Level max,Clear % of regular encounters,Sun % of regular encounters,Rain % of regular encounters,Sandstorm % of regular encounters,Snow % of regular encounters,Move 1,Move 2,Move 3,Move 4,Alternate move 4
+1,1,Spriglet,Grass,Overgrow,Woodland,Primary,1,15,9.95851,14.31554,9.06944,9.95851,9.34761,Vine Whip,Absorb,Razor Leaf (Lv. 8+ 35%),,
+1,1,Spriglet,Grass,Overgrow,Meadow,Secondary,1,15,3.28874,5.69331,2.35205,3.28874,2.93023,Vine Whip,Absorb,Razor Leaf (Lv. 8+ 35%),,
+2,2,Dewfin,Water,Torrent,Wetlands,Primary,1,15,11.23793,9.21526,14.86298,9.05233,11.23793,Water Gun,Aqua Jet,Bubble Beam (Lv. 8+ 35%),,
+2,2,Dewfin,Water,Torrent,Meadow,Secondary,1,15,3.28874,2.27732,5.88012,3.28874,2.93023,Water Gun,Aqua Jet,Bubble Beam (Lv. 8+ 35%),,
+3,3,Emberlyn,Fire,Blaze,Volcanic,Primary,1,15,8.39344,10.57851,8.39344,6.13174,8.39344,Ember,Flame Wheel,Fire Fang (Lv. 8+ 35%),,
+3,3,Emberlyn,Fire,Blaze,Highlands,Secondary,1,15,4.23140,9.62406,4.23140,2.73692,3.89354,Ember,Flame Wheel,Fire Fang (Lv. 8+ 35%),,
+4,4,Flintusk,Rock,Sturdy,Highlands,Primary,1,17,10.07477,9.16577,10.07477,16.29121,9.27032,Rock Throw,Smack Down,Rock Tomb (Lv. 8+ 35%),,
+4,4,Flintusk,Rock,Sturdy,Desert,Secondary,1,17,2.91145,2.13270,2.91145,4.18692,2.91145,Rock Throw,Smack Down,Rock Tomb (Lv. 8+ 35%),,
+5,5,Zapnut,Electric,Static,Meadow,Primary,1,13,7.83034,5.42220,14.00029,7.83034,6.97674,Thunder Shock,Spark,Shock Wave (Lv. 8+ 35%),,
+5,5,Zapnut,Electric,Static,Woodland,Secondary,1,13,4.18257,2.40501,9.52291,4.18257,3.92600,Thunder Shock,Spark,Shock Wave (Lv. 8+ 35%),,
+6,6,Lunamoth,Bug,Technician,Woodland,Primary,1,9,9.12863,13.12258,8.31365,9.12863,8.56865,Struggle Bug,Bug Bite,Silver Wind (Lv. 8+ 35%),,
+6,6,Lunamoth,Bug,Technician,Ruins,Secondary,1,9,3.65127,8.40860,3.65127,2.57651,3.23218,Struggle Bug,Bug Bite,Silver Wind (Lv. 8+ 35%),,
+7,7,Skydot,Flying,Keen Eye,Meadow,Primary,1,12,6.52529,4.51850,4.66676,6.52529,5.81395,Gust,Peck,Wing Attack (Lv. 8+ 35%),,
+7,7,Skydot,Flying,Keen Eye,Highlands,Secondary,1,12,5.28926,4.81203,5.28926,3.42115,4.86692,Gust,Peck,Wing Attack (Lv. 8+ 35%),,
+8,8,Velvettle,Fairy,Cute Charm,Meadow,Primary,1,14,5.22023,3.61480,3.73341,5.22023,11.62791,Fairy Wind,Disarming Voice,Draining Kiss (Lv. 8+ 35%),,
+8,8,Velvettle,Fairy,Cute Charm,Woodland,Secondary,1,14,2.78838,1.60334,2.53944,2.78838,6.54333,Fairy Wind,Disarming Voice,Draining Kiss (Lv. 8+ 35%),,
+9,9,Puffstep,Normal,Adaptability,Meadow,Primary,1,16,10.44046,7.22960,7.46682,10.44046,9.30233,Tackle,Quick Attack,Headbutt (Lv. 8+ 35%),,
+10,10,Rushpaw,Fighting,Iron Fist,Meadow,Primary,1,15,5.87276,4.06665,4.20009,5.87276,5.23256,Mach Punch,Low Kick,Force Palm (Lv. 8+ 35%),,
+10,10,Rushpaw,Fighting,Iron Fist,Highlands,Secondary,1,15,4.76033,4.33083,4.76033,3.07904,4.38023,Mach Punch,Low Kick,Force Palm (Lv. 8+ 35%),,
+11,11,Solbud,Grass,Chlorophyll,Meadow,Primary,1,15,6.52529,11.29624,4.66676,6.52529,5.81395,Absorb,Magical Leaf,Mega Drain (Lv. 8+ 35%),,
+11,11,Solbud,Grass,Chlorophyll,Desert,Secondary,1,15,3.63932,6.66468,3.63932,2.09346,3.63932,Absorb,Magical Leaf,Mega Drain (Lv. 8+ 35%),,
+12,12,Shadeling,Ghost,Levitate,Ruins,Primary,1,18,5.53223,5.09612,5.53223,3.90380,4.89725,Astonish,Shadow Sneak,Hex (Lv. 8+ 35%),,
+12,12,Shadeling,Ghost,Levitate,Woodland,Secondary,1,18,2.43983,1.40292,2.22201,2.43983,2.29017,Astonish,Shadow Sneak,Hex (Lv. 8+ 35%),,
+13,13,Dusklynx,Dark,Strong Jaw,Woodland,Primary,1,16,6.63900,3.81748,6.04629,6.63900,6.23174,Bite,Snarl,Thief (Lv. 8+ 35%),,
+13,13,Dusklynx,Dark,Strong Jaw,Ruins,Secondary,1,16,2.65547,2.44614,2.65547,1.87382,2.35068,Bite,Snarl,Thief (Lv. 8+ 35%),,
+14,14,Sporesting,Poison,Poison Point,Woodland,Primary,1,12,7.46888,4.29466,6.80208,7.46888,7.01071,Poison Sting,Acid,Poison Fang (Lv. 8+ 35%),,
+14,14,Sporesting,Poison,Poison Point,Wetlands,Secondary,1,12,3.53995,2.90281,1.87274,2.85149,3.53995,Poison Sting,Acid,Poison Fang (Lv. 8+ 35%),,
+15,15,Willowisp,Psychic,Synchronize,Woodland,Primary,1,14,5.80913,3.34029,5.29051,5.80913,5.45278,Confusion,Psybeam,Psyshock (Lv. 8+ 35%),,
+15,15,Willowisp,Psychic,Synchronize,Ruins,Secondary,1,14,2.32354,2.14037,2.32354,1.63960,2.05684,Confusion,Psybeam,Psyshock (Lv. 8+ 35%),,
+16,16,Rillskip,Water,Swift Swim,Wetlands,Primary,1,13,13.11092,10.75114,17.34015,10.56106,13.11092,Water Gun,Aqua Jet,Bubble Beam (Lv. 8+ 35%),,
+17,17,Frostip,Ice,Ice Body,Snowfield,Primary,1,16,10.33987,10.33987,8.74958,10.33987,13.84426,Ice Shard,Powder Snow,Icy Wind (Lv. 8+ 35%),,
+18,18,Stormeel,Electric,Volt Absorb,Wetlands,Primary,1,18,6.55546,5.37557,8.67007,5.28053,6.55546,Thunder Shock,Nuzzle,Spark (Lv. 8+ 35%),,
+19,19,Lilypadge,Grass,Rain Dish,Wetlands,Primary,1,13,9.36494,19.19846,4.95433,7.54361,9.36494,Absorb,Razor Leaf,Mega Drain (Lv. 8+ 35%),,
+20,20,Marshkin,Ground,Water Absorb,Wetlands,Primary,1,16,10.30143,8.44732,5.44976,20.74493,10.30143,Mud-Slap,Mud Shot,Bulldoze (Lv. 8+ 35%),,
+21,21,Cairnox,Ground,Sand Rush,Desert,Primary,1,17,6.93203,5.07785,6.93203,9.96885,6.93203,Mud-Slap,Mud Shot,Bulldoze (Lv. 8+ 35%),,
+21,21,Cairnox,Ground,Sand Rush,Highlands,Secondary,1,17,4.23140,3.84962,4.23140,6.84231,3.89354,Mud-Slap,Mud Shot,Bulldoze (Lv. 8+ 35%),,
+22,22,Tinspire,Steel,Battle Armor,Ruins,Primary,1,15,6.32255,5.82414,6.32255,11.15371,5.59685,Metal Claw,Bullet Punch,Smart Strike (Lv. 8+ 35%),,
+22,22,Tinspire,Steel,Battle Armor,Highlands,Secondary,1,15,4.23140,3.84962,4.23140,6.84231,3.89354,Metal Claw,Bullet Punch,Smart Strike (Lv. 8+ 35%),,
+23,23,Wyrmlit,Dragon,Inner Focus,Highlands,Primary,1,21,3.77804,3.43716,3.77804,2.44368,3.47637,Twister,Dragon Breath,Dragon Claw (Lv. 8+ 35%),,
+23,23,Wyrmlit,Dragon,Inner Focus,Ruins,Secondary,1,21,0.99580,0.91730,0.99580,0.70268,0.88150,Twister,Dragon Breath,Dragon Claw (Lv. 8+ 35%),,
+24,24,Rimehorn,Ice,Thick Fat,Snowfield,Primary,1,17,6.03159,6.03159,5.10392,6.03159,8.07582,Ice Shard,Powder Snow,Icy Wind (Lv. 8+ 35%),,
+24,24,Rimehorn,Ice,Thick Fat,Highlands,Secondary,1,17,3.70248,3.36842,3.70248,2.39481,8.51711,Ice Shard,Powder Snow,Icy Wind (Lv. 8+ 35%),,
+25,25,Sootling,Fire,Blaze,Volcanic,Primary,1,15,14.68852,18.51240,14.68852,10.73054,14.68852,Ember,Flame Charge,Flame Wheel (Lv. 8+ 35%),,
+26,26,Lavagill,Fire,Blaze,Volcanic,Primary,1,18,9.44262,11.90083,9.44262,6.89820,9.44262,Ember,Incinerate,Fire Spin (Lv. 8+ 35%),,
+27,27,Pumice,Rock,Sturdy,Volcanic,Primary,1,16,9.44262,4.76033,9.44262,17.24551,9.44262,Rock Throw,Smack Down,Rock Tomb (Lv. 8+ 35%),,
+27,27,Pumice,Rock,Sturdy,Highlands,Secondary,1,16,4.76033,4.33083,4.76033,7.69759,4.38023,Rock Throw,Smack Down,Rock Tomb (Lv. 8+ 35%),,
+28,28,Scorplet,Poison,Poison Point,Volcanic,Primary,1,14,6.29508,3.17355,6.29508,4.59880,6.29508,Acid,Poison Sting,Venoshock (Lv. 8+ 35%),,
+28,28,Scorplet,Poison,Poison Point,Desert,Secondary,1,14,2.18359,1.59952,2.18359,1.25607,2.18359,Acid,Poison Sting,Venoshock (Lv. 8+ 35%),,
+29,29,Glimcoal,Steel,Battle Armor,Volcanic,Primary,1,19,6.29508,3.17355,6.29508,11.49701,6.29508,Metal Claw,Bullet Punch,Flash Cannon (Lv. 8+ 35%),,
+29,29,Glimcoal,Steel,Battle Armor,Ruins,Secondary,1,19,1.99160,1.83460,1.99160,3.51342,1.76301,Metal Claw,Bullet Punch,Flash Cannon (Lv. 8+ 35%),,
+30,30,Torchtick,Bug,Technician,Volcanic,Primary,1,11,9.44262,11.90083,9.44262,6.89820,9.44262,Struggle Bug,Bug Bite,Silver Wind (Lv. 8+ 35%),,
+30,30,Torchtick,Bug,Technician,Desert,Secondary,1,11,3.27539,5.99821,3.27539,1.88411,3.27539,Struggle Bug,Bug Bite,Silver Wind (Lv. 8+ 35%),,
+31,31,Duneling,Ground,Sand Rush,Desert,Primary,1,13,12.99756,9.52098,12.99756,18.69159,12.99756,Mud-Slap,Mud Shot,Bulldoze (Lv. 8+ 35%),,
+32,32,Needlepod,Grass,Chlorophyll,Desert,Primary,1,15,8.66504,15.86829,8.66504,4.98442,8.66504,Absorb,Vine Whip,Needle Arm (Lv. 8+ 35%),,
+33,33,Miragelet,Psychic,Synchronize,Desert,Primary,1,19,4.33252,3.17366,4.33252,2.49221,4.33252,Confusion,Psybeam,Psyshock (Lv. 8+ 35%),,
+33,33,Miragelet,Psychic,Synchronize,Ruins,Secondary,1,19,1.65967,1.52884,1.65967,1.17114,1.46917,Confusion,Psybeam,Psyshock (Lv. 8+ 35%),,
+34,34,Dustbill,Flying,Keen Eye,Desert,Primary,1,14,10.39805,7.61678,10.39805,5.98131,10.39805,Peck,Gust,Wing Attack (Lv. 8+ 35%),,
+34,34,Dustbill,Flying,Keen Eye,Highlands,Secondary,1,14,6.34711,5.77444,6.34711,4.10538,5.84030,Peck,Gust,Wing Attack (Lv. 8+ 35%),,
+35,35,Crumble,Rock,Sturdy,Desert,Primary,1,16,8.66504,6.34732,8.66504,12.46106,8.66504,Rock Throw,Smack Down,Rock Tomb (Lv. 8+ 35%),,
+36,36,Motespook,Ghost,Levitate,Ruins,Primary,1,15,7.90319,7.28017,7.90319,5.57686,6.99606,Astonish,Shadow Sneak,Hex (Lv. 8+ 35%),,
+37,37,Glyphlet,Psychic,Synchronize,Ruins,Primary,1,18,9.48382,8.73621,9.48382,6.69223,8.39528,Confusion,Psybeam,Psyshock (Lv. 8+ 35%),,
+38,38,Chimeling,Steel,Battle Armor,Ruins,Primary,1,16,9.48382,8.73621,9.48382,16.73057,8.39528,Metal Claw,Bullet Punch,Mirror Shot (Lv. 8+ 35%),,
+39,39,Waxkit,Dark,Strong Jaw,Ruins,Primary,1,13,6.32255,5.82414,6.32255,4.46148,5.59685,Bite,Snarl,Assurance (Lv. 8+ 35%),,
+40,40,Bellpetal,Fairy,Cute Charm,Ruins,Primary,1,16,5.53223,5.09612,5.53223,3.90380,12.24311,Fairy Wind,Disarming Voice,Draining Kiss (Lv. 8+ 35%),,
+40,40,Bellpetal,Fairy,Cute Charm,Snowfield,Secondary,1,16,2.53327,2.53327,2.14365,2.53327,3.39184,Fairy Wind,Disarming Voice,Draining Kiss (Lv. 8+ 35%),,
+41,41,Snowpea,Ice,Ice Body,Snowfield,Primary,1,12,12.92484,12.92484,10.93698,12.92484,17.30533,Powder Snow,Ice Shard,Icy Wind (Lv. 8+ 35%),,
+42,42,Tundram,Normal,Thick Fat,Snowfield,Primary,1,17,10.33987,10.33987,8.74958,10.33987,5.53771,Tackle,Quick Attack,Headbutt (Lv. 8+ 35%),,
+43,43,Pinepip,Flying,Keen Eye,Snowfield,Primary,1,16,7.75490,7.75490,6.56219,7.75490,4.15328,Peck,Gust,Wing Attack (Lv. 8+ 35%),,
+43,43,Pinepip,Flying,Keen Eye,Woodland,Secondary,1,16,3.13693,1.80376,2.85687,3.13693,2.94450,Peck,Gust,Wing Attack (Lv. 8+ 35%),,
+44,44,Auroray,Fairy,Cute Charm,Snowfield,Primary,1,18,5.16993,5.16993,4.37479,5.16993,6.92213,Fairy Wind,Disarming Voice,Draining Kiss (Lv. 8+ 35%),,
+45,45,Slipfin,Water,Swift Swim,Snowfield,Primary,1,14,7.75490,7.75490,16.40547,7.75490,4.15328,Water Gun,Aqua Jet,Water Pulse (Lv. 8+ 35%),,
+45,45,Slipfin,Water,Swift Swim,Wetlands,Secondary,1,14,3.53995,2.90281,4.68184,2.85149,3.53995,Water Gun,Aqua Jet,Water Pulse (Lv. 8+ 35%),,
+46,46,Cliffcub,Fighting,Iron Fist,Highlands,Primary,1,15,12.59347,11.45721,12.59347,8.14560,11.58791,Mach Punch,Low Kick,Force Palm (Lv. 8+ 35%),,
+47,47,Raincoil,Dragon,Inner Focus,Wetlands,Primary,1,22,2.80948,2.30382,1.48630,2.26308,2.80948,Twister,Dragon Breath,Dragon Claw (Lv. 8+ 35%),,
+47,47,Raincoil,Dragon,Inner Focus,Snowfield,Secondary,1,22,1.08569,1.08569,0.91871,1.08569,0.58146,Twister,Dragon Breath,Dragon Claw (Lv. 8+ 35%),,
+48,48,Mossbit,Grass,Overgrow,Woodland,Primary,1,12,12.44813,17.89442,11.33680,12.44813,11.68452,Vine Whip,Absorb,Mega Drain (Lv. 8+ 35%),,
+49,49,Flickit,Bug,Technician,Meadow,Primary,1,10,9.13540,15.81474,6.53347,9.13540,8.13953,Struggle Bug,Bug Bite,Silver Wind (Lv. 8+ 35%),,
+50,50,Drizzle,Water,Torrent,Meadow,Primary,1,17,5.87276,4.06665,10.50022,5.87276,5.23256,Water Gun,Aqua Jet,Bubble Beam (Lv. 8+ 35%),,
+50,50,Drizzle,Water,Torrent,Wetlands,Secondary,1,17,3.53995,2.90281,4.68184,2.85149,3.53995,Water Gun,Aqua Jet,Bubble Beam (Lv. 8+ 35%),,
+51,1,Briaroot,Grass,Overgrow,Woodland,Primary,16,35,4.66805,6.71041,4.25130,4.66805,4.38169,Vine Whip,Absorb,Razor Leaf,Bite (45%),
+51,1,Briaroot,Grass,Overgrow,Meadow,Secondary,16,35,1.54160,2.66874,1.10252,1.54160,1.37355,Vine Whip,Absorb,Razor Leaf,Bite (45%),
+52,2,Rippletail,Water,Torrent,Wetlands,Primary,16,35,5.26778,4.31965,6.96702,4.24328,5.26778,Water Gun,Aqua Jet,Bubble Beam,Icy Wind (45%),
+52,2,Rippletail,Water,Torrent,Meadow,Secondary,16,35,1.54160,1.06750,2.75631,1.54160,1.37355,Water Gun,Aqua Jet,Bubble Beam,Icy Wind (45%),
+53,3,Cindervale,Fire,Blaze,Volcanic,Primary,16,35,3.93443,4.95868,3.93443,2.87425,3.93443,Ember,Flame Wheel,Fire Fang,Bite (45%),
+53,3,Cindervale,Fire,Blaze,Highlands,Secondary,16,35,1.98347,4.51128,1.98347,1.28293,1.82510,Ember,Flame Wheel,Fire Fang,Bite (45%),
+54,4,Shalejaw,Rock,Sturdy,Highlands,Primary,18,36,4.72255,4.29646,4.72255,7.63650,4.34546,Rock Throw,Smack Down,Rock Tomb,Bulldoze (45%),
+54,4,Shalejaw,Rock,Sturdy,Desert,Secondary,18,36,1.36474,0.99970,1.36474,1.96262,1.36474,Rock Throw,Smack Down,Rock Tomb,Bulldoze (45%),
+55,5,Sparkernel,Electric,Static,Meadow,Primary,14,33,3.67047,2.54165,6.56264,3.67047,3.27035,Thunder Shock,Spark,Shock Wave,Quick Attack (45%),
+55,5,Sparkernel,Electric,Static,Woodland,Secondary,14,33,1.96058,1.12735,4.46386,1.96058,1.84031,Thunder Shock,Spark,Shock Wave,Quick Attack (45%),
+56,6,Silkwing,Bug,Technician,Woodland,Primary,10,25,4.27905,6.15121,3.89702,4.27905,4.01655,Struggle Bug,Bug Bite,Silver Wind,Gust (45%),
+56,6,Silkwing,Bug,Technician,Ruins,Secondary,10,25,1.71153,3.94153,1.71153,1.20774,1.51509,Struggle Bug,Bug Bite,Silver Wind,Gust (45%),
+57,7,Windbill,Flying,Keen Eye,Meadow,Primary,13,32,3.05873,2.11805,2.18755,3.05873,2.72529,Gust,Peck,Wing Attack,Quick Attack (45%),
+57,7,Windbill,Flying,Keen Eye,Highlands,Secondary,13,32,2.47934,2.25564,2.47934,1.60367,2.28137,Gust,Peck,Wing Attack,Quick Attack (45%),
+58,8,Lacebell,Fairy,Cute Charm,Meadow,Primary,15,34,2.44698,1.69444,1.75004,2.44698,5.45058,Fairy Wind,Disarming Voice,Draining Kiss,Magical Leaf (45%),
+58,8,Lacebell,Fairy,Cute Charm,Woodland,Secondary,15,34,1.30705,0.75157,1.19036,1.30705,3.06719,Fairy Wind,Disarming Voice,Draining Kiss,Magical Leaf (45%),
+59,9,Plumefoot,Normal,Adaptability,Meadow,Primary,17,33,4.89396,3.38887,3.50007,4.89396,4.36047,Tackle,Quick Attack,Headbutt,Double Kick (45%),
+60,10,Sparclaw,Fighting,Iron Fist,Meadow,Primary,16,31,2.75285,1.90624,1.96879,2.75285,2.45276,Mach Punch,Low Kick,Force Palm,Fire Punch (45%),
+60,10,Sparclaw,Fighting,Iron Fist,Highlands,Secondary,16,31,2.23140,2.03008,2.23140,1.44330,2.05323,Mach Punch,Low Kick,Force Palm,Fire Punch (45%),
+61,11,Glowleaf,Grass,Chlorophyll,Meadow,Primary,16,33,3.05873,5.29511,2.18755,3.05873,2.72529,Absorb,Magical Leaf,Mega Drain,Fairy Wind (45%),
+61,11,Glowleaf,Grass,Chlorophyll,Desert,Secondary,16,33,1.70593,3.12407,1.70593,0.98131,1.70593,Absorb,Magical Leaf,Mega Drain,Fairy Wind (45%),
+62,12,Hushveil,Ghost,Levitate,Ruins,Primary,19,39,2.59323,2.38881,2.59323,1.82991,2.29558,Astonish,Shadow Sneak,Hex,Psybeam (45%),
+62,12,Hushveil,Ghost,Levitate,Woodland,Secondary,19,39,1.14367,0.65762,1.04157,1.14367,1.07352,Astonish,Shadow Sneak,Hex,Psybeam (45%),
+63,13,Veilfang,Dark,Strong Jaw,Woodland,Primary,17,38,3.11203,1.78944,2.83420,3.11203,2.92113,Bite,Snarl,Thief,Ice Fang (45%),
+63,13,Veilfang,Dark,Strong Jaw,Ruins,Secondary,17,38,1.24475,1.14663,1.24475,0.87835,1.10188,Bite,Snarl,Thief,Ice Fang (45%),
+64,14,Bristoxin,Poison,Poison Point,Woodland,Primary,13,32,3.50104,2.01312,3.18847,3.50104,3.28627,Poison Sting,Acid,Poison Fang,Bug Bite (45%),
+64,14,Bristoxin,Poison,Poison Point,Wetlands,Secondary,13,32,1.65935,1.36069,0.87784,1.33663,1.65935,Poison Sting,Acid,Poison Fang,Bug Bite (45%),
+65,15,Orblume,Psychic,Synchronize,Woodland,Primary,15,36,2.72303,1.56576,2.47992,2.72303,2.55599,Confusion,Psybeam,Psyshock,Disarming Voice (45%),
+65,15,Orblume,Psychic,Synchronize,Ruins,Secondary,15,36,1.08916,1.00330,1.08916,0.76856,0.96415,Confusion,Psybeam,Psyshock,Disarming Voice (45%),
+66,16,Torrentoe,Water,Swift Swim,Wetlands,Primary,14,32,6.14574,5.03960,8.12819,4.95050,6.14574,Water Gun,Aqua Jet,Bubble Beam,Mud Shot (45%),
+67,17,Hailtuft,Ice,Ice Body,Snowfield,Primary,17,34,4.84681,4.84681,4.10137,4.84681,6.48950,Ice Shard,Powder Snow,Icy Wind,Water Pulse (45%),
+68,18,Wirefin,Electric,Volt Absorb,Wetlands,Primary,19,37,3.07287,2.51980,4.06410,2.47525,3.07287,Thunder Shock,Nuzzle,Spark,Water Pulse (45%),
+69,19,Lotusail,Grass,Rain Dish,Wetlands,Primary,14,36,4.38982,8.99928,2.32234,3.53607,4.38982,Absorb,Razor Leaf,Mega Drain,Water Gun (45%),
+70,20,Mudmask,Ground,Water Absorb,Wetlands,Primary,17,32,4.82880,3.95968,2.55458,9.72419,4.82880,Mud-Slap,Mud Shot,Bulldoze,Water Pulse (45%),
+71,21,Duneplate,Ground,Sand Rush,Desert,Primary,18,35,3.24939,2.38024,3.24939,4.67290,3.24939,Mud-Slap,Mud Shot,Bulldoze,Rock Throw (45%),
+71,21,Duneplate,Ground,Sand Rush,Highlands,Secondary,18,35,1.98347,1.80451,1.98347,3.20733,1.82510,Mud-Slap,Mud Shot,Bulldoze,Rock Throw (45%),
+72,22,Ironthorn,Steel,Battle Armor,Ruins,Primary,16,37,2.96369,2.73006,2.96369,5.22830,2.62352,Metal Claw,Bullet Punch,Smart Strike,Headbutt (45%),
+72,22,Ironthorn,Steel,Battle Armor,Highlands,Secondary,16,37,1.98347,1.80451,1.98347,3.20733,1.82510,Metal Claw,Bullet Punch,Smart Strike,Headbutt (45%),
+73,23,Riftwyrm,Dragon,Inner Focus,Highlands,Primary,22,43,1.77096,1.61117,1.77096,1.14548,1.62955,Twister,Dragon Breath,Dragon Claw,Flamethrower (45%),
+73,23,Riftwyrm,Dragon,Inner Focus,Ruins,Secondary,22,43,0.46678,0.42999,0.46678,0.32938,0.41321,Twister,Dragon Breath,Dragon Claw,Flamethrower (45%),
+74,24,Bergant,Ice,Thick Fat,Snowfield,Primary,18,38,2.82731,2.82731,2.39246,2.82731,3.78554,Ice Shard,Powder Snow,Icy Wind,Stomp (45%),
+74,24,Bergant,Ice,Thick Fat,Highlands,Secondary,18,38,1.73554,1.57895,1.73554,1.12257,3.99240,Ice Shard,Powder Snow,Icy Wind,Stomp (45%),
+75,25,Coalmane,Fire,Blaze,Volcanic,Primary,16,35,6.88525,8.67769,6.88525,5.02994,6.88525,Ember,Flame Charge,Flame Wheel,Rock Tomb (45%),
+76,26,Smeltfin,Fire,Blaze,Volcanic,Primary,19,39,4.42623,5.57851,4.42623,3.23353,4.42623,Ember,Incinerate,Fire Spin,Mud Shot (45%),
+77,27,Pebblisk,Rock,Sturdy,Volcanic,Primary,17,35,4.42623,2.23140,4.42623,8.08383,4.42623,Rock Throw,Smack Down,Rock Tomb,Flame Charge (45%),
+77,27,Pebblisk,Rock,Sturdy,Highlands,Secondary,17,35,2.23140,2.03008,2.23140,3.60825,2.05323,Rock Throw,Smack Down,Rock Tomb,Flame Charge (45%),
+78,28,Barbash,Poison,Poison Point,Volcanic,Primary,15,33,2.95082,1.48760,2.95082,2.15569,2.95082,Acid,Poison Sting,Venoshock,Fire Fang (45%),
+78,28,Barbash,Poison,Poison Point,Desert,Secondary,15,33,1.02356,0.74978,1.02356,0.58879,1.02356,Acid,Poison Sting,Venoshock,Fire Fang (45%),
+79,29,Brassbell,Steel,Battle Armor,Volcanic,Primary,20,38,2.95082,1.48760,2.95082,5.38922,2.95082,Metal Claw,Bullet Punch,Flash Cannon,Ember (45%),
+79,29,Brassbell,Steel,Battle Armor,Ruins,Secondary,20,38,0.93356,0.85997,0.93356,1.64692,0.82641,Metal Claw,Bullet Punch,Flash Cannon,Ember (45%),
+80,30,Flarewing,Bug,Technician,Volcanic,Primary,12,28,4.42623,5.57851,4.42623,3.23353,4.42623,Struggle Bug,Bug Bite,Silver Wind,Flame Wheel (45%),
+80,30,Flarewing,Bug,Technician,Desert,Secondary,12,28,1.53534,2.81166,1.53534,0.88318,1.53534,Struggle Bug,Bug Bite,Silver Wind,Flame Wheel (45%),
+81,31,Sandskate,Ground,Sand Rush,Desert,Primary,14,32,6.09261,4.46296,6.09261,8.76168,6.09261,Mud-Slap,Mud Shot,Bulldoze,Bite (45%),
+82,32,Thornkite,Grass,Chlorophyll,Desert,Primary,16,35,4.06174,7.43826,4.06174,2.33645,4.06174,Absorb,Vine Whip,Needle Arm,Poison Sting (45%),
+83,33,Prismear,Psychic,Synchronize,Desert,Primary,20,41,2.03087,1.48765,2.03087,1.16822,2.03087,Confusion,Psybeam,Psyshock,Swift (45%),
+83,33,Prismear,Psychic,Synchronize,Ruins,Secondary,20,41,0.77797,0.71664,0.77797,0.54897,0.68868,Confusion,Psybeam,Psyshock,Swift (45%),
+84,34,Galecrest,Flying,Keen Eye,Desert,Primary,15,31,4.87409,3.57037,4.87409,2.80374,4.87409,Peck,Gust,Wing Attack,Rock Throw (45%),
+84,34,Galecrest,Flying,Keen Eye,Highlands,Secondary,15,31,2.97521,2.70677,2.97521,1.92440,2.73764,Peck,Gust,Wing Attack,Rock Throw (45%),
+85,35,Saltjaw,Rock,Sturdy,Desert,Primary,17,36,4.06174,2.97530,4.06174,5.84112,4.06174,Rock Throw,Smack Down,Rock Tomb,Bite (45%),
+86,36,Relicowl,Ghost,Levitate,Ruins,Primary,16,35,3.70462,3.41258,3.70462,2.61415,3.27941,Astonish,Shadow Sneak,Hex,Confusion (45%),
+87,37,Sigilor,Psychic,Synchronize,Ruins,Primary,19,38,4.44554,4.09510,4.44554,3.13698,3.93529,Confusion,Psybeam,Psyshock,Ancient Power (45%),
+88,38,Ringguard,Steel,Battle Armor,Ruins,Primary,17,35,4.44554,4.09510,4.44554,7.84245,3.93529,Metal Claw,Bullet Punch,Mirror Shot,Rock Tomb (45%),
+89,39,Hexhare,Dark,Strong Jaw,Ruins,Primary,14,35,2.96369,2.73006,2.96369,2.09132,2.62352,Bite,Snarl,Assurance,Shadow Sneak (45%),
+90,40,Wishingale,Fairy,Cute Charm,Ruins,Primary,17,37,2.59323,2.38881,2.59323,1.82991,5.73896,Fairy Wind,Disarming Voice,Draining Kiss,Icy Wind (45%),
+90,40,Wishingale,Fairy,Cute Charm,Snowfield,Secondary,17,37,1.18747,1.18747,1.00484,1.18747,1.58993,Fairy Wind,Disarming Voice,Draining Kiss,Icy Wind (45%),
+91,41,Flurrius,Ice,Ice Body,Snowfield,Primary,13,29,6.05852,6.05852,5.12671,6.05852,8.11187,Powder Snow,Ice Shard,Icy Wind,Bite (45%),
+92,42,Fluffalo,Normal,Thick Fat,Snowfield,Primary,18,37,4.84681,4.84681,4.10137,4.84681,2.59580,Tackle,Quick Attack,Headbutt,Icy Wind (45%),
+93,43,Needlejay,Flying,Keen Eye,Snowfield,Primary,17,33,3.63511,3.63511,3.07603,3.63511,1.94685,Peck,Gust,Wing Attack,Ice Shard (45%),
+93,43,Needlejay,Flying,Keen Eye,Woodland,Secondary,17,33,1.47044,0.84551,1.33916,1.47044,1.38023,Peck,Gust,Wing Attack,Ice Shard (45%),
+94,44,Glintail,Fairy,Cute Charm,Snowfield,Primary,19,41,2.42341,2.42341,2.05068,2.42341,3.24475,Fairy Wind,Disarming Voice,Draining Kiss,Psybeam (45%),
+95,45,Floetide,Water,Swift Swim,Snowfield,Primary,15,34,3.63511,3.63511,7.69006,3.63511,1.94685,Water Gun,Aqua Jet,Water Pulse,Icy Wind (45%),
+95,45,Floetide,Water,Swift Swim,Wetlands,Secondary,15,34,1.65935,1.36069,2.19461,1.33663,1.65935,Water Gun,Aqua Jet,Water Pulse,Icy Wind (45%),
+96,46,Knuckleap,Fighting,Iron Fist,Highlands,Primary,16,36,5.90319,5.37057,5.90319,3.81825,5.43183,Mach Punch,Low Kick,Force Palm,Thunder Punch (45%),
+97,47,Tempestra,Dragon,Inner Focus,Wetlands,Primary,23,44,1.31694,1.07991,0.69670,1.06082,1.31694,Twister,Dragon Breath,Dragon Claw,Water Pulse (45%),
+97,47,Tempestra,Dragon,Inner Focus,Snowfield,Secondary,23,44,0.50892,0.50892,0.43064,0.50892,0.27256,Twister,Dragon Breath,Dragon Claw,Water Pulse (45%),
+98,48,Lanternut,Grass,Overgrow,Woodland,Primary,13,31,5.83506,8.38801,5.31412,5.83506,5.47712,Vine Whip,Absorb,Mega Drain,Rock Throw (45%),
+99,49,Chirplash,Bug,Technician,Meadow,Primary,11,24,4.28222,7.41316,3.06256,4.28222,3.81541,Struggle Bug,Bug Bite,Silver Wind,Peck (45%),
+100,50,Mistpaw,Water,Torrent,Meadow,Primary,18,35,2.75285,1.90624,4.92198,2.75285,2.45276,Water Gun,Aqua Jet,Bubble Beam,Swift (45%),
+100,50,Mistpaw,Water,Torrent,Wetlands,Secondary,18,35,1.65935,1.36069,2.19461,1.33663,1.65935,Water Gun,Aqua Jet,Bubble Beam,Swift (45%),
+101,1,Canopine,Grass,Overgrow,Woodland,Primary,36,50,0.93361,1.34208,0.85026,0.93361,0.87634,Razor Leaf,Absorb,Bite,Seed Bomb (85%),Vine Whip (15%)
+101,1,Canopine,Grass,Overgrow,Meadow,Secondary,36,50,0.30832,0.53375,0.22050,0.30832,0.27471,Razor Leaf,Absorb,Bite,Seed Bomb (85%),Vine Whip (15%)
+102,2,Cascale,Water,Torrent,Wetlands,Primary,36,50,1.05356,0.86393,1.39340,0.84866,1.05356,Bubble Beam,Aqua Jet,Icy Wind,Surf (85%),Water Gun (15%)
+102,2,Cascale,Water,Torrent,Meadow,Secondary,36,50,0.30832,0.21350,0.55126,0.30832,0.27471,Bubble Beam,Aqua Jet,Icy Wind,Surf (85%),Water Gun (15%)
+103,3,Pyrelion,Fire,Blaze,Volcanic,Primary,36,50,0.78689,0.99174,0.78689,0.57485,0.78689,Fire Fang,Flame Wheel,Bite,Flamethrower (85%),Ember (15%)
+103,3,Pyrelion,Fire,Blaze,Highlands,Secondary,36,50,0.39669,0.90226,0.39669,0.25659,0.36502,Fire Fang,Flame Wheel,Bite,Flamethrower (85%),Ember (15%)
+104,4,Torgran,Rock,Sturdy,Highlands,Primary,37,50,0.94451,0.85929,0.94451,1.52730,0.86909,Rock Tomb,Smack Down,Bulldoze,Rock Slide (85%),Rock Throw (15%)
+104,4,Torgran,Rock,Sturdy,Desert,Secondary,37,50,0.27295,0.19994,0.27295,0.39252,0.27295,Rock Tomb,Smack Down,Bulldoze,Rock Slide (85%),Rock Throw (15%)
+105,5,Voltoak,Electric,Static,Meadow,Primary,34,50,0.73409,0.50833,1.31253,0.73409,0.65407,Shock Wave,Spark,Quick Attack,Thunderbolt (85%),Thunder Shock (15%)
+105,5,Voltoak,Electric,Static,Woodland,Secondary,34,50,0.39212,0.22547,0.89277,0.39212,0.36806,Shock Wave,Spark,Quick Attack,Thunderbolt (85%),Thunder Shock (15%)
+106,6,Nightloom,Bug,Technician,Woodland,Primary,26,50,0.85581,1.23024,0.77940,0.85581,0.80331,Silver Wind,Bug Bite,Gust,Bug Buzz (85%),Struggle Bug (15%)
+106,6,Nightloom,Bug,Technician,Ruins,Secondary,26,50,0.34231,0.78831,0.34231,0.24155,0.30302,Silver Wind,Bug Bite,Gust,Bug Buzz (85%),Struggle Bug (15%)
+107,7,Crestrel,Flying,Keen Eye,Meadow,Primary,33,50,0.61175,0.42361,0.43751,0.61175,0.54506,Wing Attack,Peck,Quick Attack,Air Slash (85%),Gust (15%)
+107,7,Crestrel,Flying,Keen Eye,Highlands,Secondary,33,50,0.49587,0.45113,0.49587,0.32073,0.45627,Wing Attack,Peck,Quick Attack,Air Slash (85%),Gust (15%)
+108,8,Charmora,Fairy,Cute Charm,Meadow,Primary,35,50,0.48940,0.33889,0.35001,0.48940,1.09012,Draining Kiss,Disarming Voice,Magical Leaf,Moonblast (85%),Fairy Wind (15%)
+108,8,Charmora,Fairy,Cute Charm,Woodland,Secondary,35,50,0.26141,0.15031,0.23807,0.26141,0.61344,Draining Kiss,Disarming Voice,Magical Leaf,Moonblast (85%),Fairy Wind (15%)
+109,9,Cloudhoof,Normal,Adaptability,Meadow,Primary,34,50,0.97879,0.67777,0.70001,0.97879,0.87209,Headbutt,Quick Attack,Double Kick,Body Slam (85%),Tackle (15%)
+110,10,Stridera,Fighting,Iron Fist,Meadow,Primary,32,50,0.55057,0.38125,0.39376,0.55057,0.49055,Force Palm,Low Kick,Fire Punch,Brick Break (85%),Mach Punch (15%)
+110,10,Stridera,Fighting,Iron Fist,Highlands,Secondary,32,50,0.44628,0.40602,0.44628,0.28866,0.41065,Force Palm,Low Kick,Fire Punch,Brick Break (85%),Mach Punch (15%)
+111,11,Sunorchid,Grass,Chlorophyll,Meadow,Primary,34,50,0.61175,1.05902,0.43751,0.61175,0.54506,Mega Drain,Magical Leaf,Fairy Wind,Energy Ball (85%),Absorb (15%)
+111,11,Sunorchid,Grass,Chlorophyll,Desert,Secondary,34,50,0.34119,0.62481,0.34119,0.19626,0.34119,Mega Drain,Magical Leaf,Fairy Wind,Energy Ball (85%),Absorb (15%)
+112,12,Umbrasail,Ghost,Levitate,Ruins,Primary,40,50,0.51865,0.47776,0.51865,0.36598,0.45912,Hex,Shadow Sneak,Psybeam,Shadow Ball (85%),Astonish (15%)
+112,12,Umbrasail,Ghost,Levitate,Woodland,Secondary,40,50,0.22873,0.13152,0.20831,0.22873,0.21470,Hex,Shadow Sneak,Psybeam,Shadow Ball (85%),Astonish (15%)
+113,13,Noctiger,Dark,Strong Jaw,Woodland,Primary,39,50,0.62241,0.35789,0.56684,0.62241,0.58423,Thief,Snarl,Ice Fang,Crunch (85%),Bite (15%)
+113,13,Noctiger,Dark,Strong Jaw,Ruins,Secondary,39,50,0.24895,0.22933,0.24895,0.17567,0.22038,Thief,Snarl,Ice Fang,Crunch (85%),Bite (15%)
+114,14,Nettlurk,Poison,Poison Point,Woodland,Primary,33,50,0.70021,0.40262,0.63769,0.70021,0.65725,Poison Fang,Acid,Bug Bite,Sludge Bomb (85%),Poison Sting (15%)
+114,14,Nettlurk,Poison,Poison Point,Wetlands,Secondary,33,50,0.33187,0.27214,0.17557,0.26733,0.33187,Poison Fang,Acid,Bug Bite,Sludge Bomb (85%),Poison Sting (15%)
+115,15,Dreamspire,Psychic,Synchronize,Woodland,Primary,37,50,0.54461,0.31315,0.49598,0.54461,0.51120,Psyshock,Psybeam,Disarming Voice,Psychic (85%),Confusion (15%)
+115,15,Dreamspire,Psychic,Synchronize,Ruins,Secondary,37,50,0.21783,0.20066,0.21783,0.15371,0.19283,Psyshock,Psybeam,Disarming Voice,Psychic (85%),Confusion (15%)
+116,16,Rapidsong,Water,Swift Swim,Wetlands,Primary,33,50,1.22915,1.00792,1.62564,0.99010,1.22915,Bubble Beam,Aqua Jet,Mud Shot,Liquidation (85%),Water Gun (15%)
+117,17,Polarfleece,Ice,Ice Body,Snowfield,Primary,35,50,0.96936,0.96936,0.82027,0.96936,1.29790,Icy Wind,Powder Snow,Water Pulse,Ice Beam (85%),Ice Shard (15%)
+118,18,Thunderray,Electric,Volt Absorb,Wetlands,Primary,38,50,0.61457,0.50396,0.81282,0.49505,0.61457,Spark,Nuzzle,Water Pulse,Discharge (85%),Thunder Shock (15%)
+119,19,Mirebloom,Grass,Rain Dish,Wetlands,Primary,37,50,0.87796,1.79986,0.46447,0.70721,0.87796,Mega Drain,Razor Leaf,Water Gun,Giga Drain (85%),Absorb (15%)
+120,20,Fenwalker,Ground,Water Absorb,Wetlands,Primary,33,50,0.96576,0.79194,0.51092,1.94484,0.96576,Bulldoze,Mud Shot,Water Pulse,Earth Power (85%),Mud-Slap (15%)
+121,21,Mesahelm,Ground,Sand Rush,Desert,Primary,36,50,0.64988,0.47605,0.64988,0.93458,0.64988,Bulldoze,Mud Shot,Rock Throw,Earthquake (85%),Mud-Slap (15%)
+121,21,Mesahelm,Ground,Sand Rush,Highlands,Secondary,36,50,0.39669,0.36090,0.39669,0.64147,0.36502,Bulldoze,Mud Shot,Rock Throw,Earthquake (85%),Mud-Slap (15%)
+122,22,Bastilisk,Steel,Battle Armor,Ruins,Primary,38,50,0.59274,0.54601,0.59274,1.04566,0.52470,Smart Strike,Bullet Punch,Headbutt,Iron Head (85%),Metal Claw (15%)
+122,22,Bastilisk,Steel,Battle Armor,Highlands,Secondary,38,50,0.39669,0.36090,0.39669,0.64147,0.36502,Smart Strike,Bullet Punch,Headbutt,Iron Head (85%),Metal Claw (15%)
+123,23,Astracoil,Dragon,Inner Focus,Highlands,Primary,44,50,0.35419,0.32223,0.35419,0.22910,0.32591,Dragon Claw,Dragon Breath,Flamethrower,Dragon Pulse (85%),Twister (15%)
+123,23,Astracoil,Dragon,Inner Focus,Ruins,Secondary,44,50,0.09336,0.08600,0.09336,0.06588,0.08264,Dragon Claw,Dragon Breath,Flamethrower,Dragon Pulse (85%),Twister (15%)
+124,24,Frostcrown,Ice,Thick Fat,Snowfield,Primary,39,50,0.56546,0.56546,0.47849,0.56546,0.75711,Icy Wind,Powder Snow,Stomp,Icicle Crash (85%),Ice Shard (15%)
+124,24,Frostcrown,Ice,Thick Fat,Highlands,Secondary,39,50,0.34711,0.31579,0.34711,0.22451,0.79848,Icy Wind,Powder Snow,Stomp,Icicle Crash (85%),Ice Shard (15%)
+125,25,Furnox,Fire,Blaze,Volcanic,Primary,36,50,1.37705,1.73554,1.37705,1.00599,1.37705,Flame Wheel,Flame Charge,Rock Tomb,Fire Blast (85%),Ember (15%)
+126,26,Magmarill,Fire,Blaze,Volcanic,Primary,40,50,0.88525,1.11570,0.88525,0.64671,0.88525,Fire Spin,Incinerate,Mud Shot,Lava Plume (85%),Ember (15%)
+127,27,Cragoyle,Rock,Sturdy,Volcanic,Primary,36,50,0.88525,0.44628,0.88525,1.61677,0.88525,Rock Tomb,Smack Down,Flame Charge,Power Gem (85%),Rock Throw (15%)
+127,27,Cragoyle,Rock,Sturdy,Highlands,Secondary,36,50,0.44628,0.40602,0.44628,0.72165,0.41065,Rock Tomb,Smack Down,Flame Charge,Power Gem (85%),Rock Throw (15%)
+128,28,Cindertail,Poison,Poison Point,Volcanic,Primary,34,50,0.59016,0.29752,0.59016,0.43114,0.59016,Venoshock,Poison Sting,Fire Fang,Poison Jab (85%),Acid (15%)
+128,28,Cindertail,Poison,Poison Point,Desert,Secondary,34,50,0.20471,0.14996,0.20471,0.11776,0.20471,Venoshock,Poison Sting,Fire Fang,Poison Jab (85%),Acid (15%)
+129,29,Kilnheart,Steel,Battle Armor,Volcanic,Primary,39,50,0.59016,0.29752,0.59016,1.07784,0.59016,Flash Cannon,Bullet Punch,Ember,Iron Head (85%),Metal Claw (15%)
+129,29,Kilnheart,Steel,Battle Armor,Ruins,Secondary,39,50,0.18671,0.17199,0.18671,0.32938,0.16528,Flash Cannon,Bullet Punch,Ember,Iron Head (85%),Metal Claw (15%)
+130,30,Solscarab,Bug,Technician,Volcanic,Primary,29,50,0.88525,1.11570,0.88525,0.64671,0.88525,Silver Wind,Bug Bite,Flame Wheel,X-Scissor (85%),Struggle Bug (15%)
+130,30,Solscarab,Bug,Technician,Desert,Secondary,29,50,0.30707,0.56233,0.30707,0.17664,0.30707,Silver Wind,Bug Bite,Flame Wheel,X-Scissor (85%),Struggle Bug (15%)
+131,31,Quaketail,Ground,Sand Rush,Desert,Primary,33,50,1.21852,0.89259,1.21852,1.75234,1.21852,Bulldoze,Mud Shot,Bite,Dig (85%),Mud-Slap (15%)
+132,32,Agavolt,Grass,Chlorophyll,Desert,Primary,36,50,0.81235,1.48765,0.81235,0.46729,0.81235,Needle Arm,Vine Whip,Poison Sting,Seed Bomb (85%),Absorb (15%)
+133,33,Glassphinx,Psychic,Synchronize,Desert,Primary,42,50,0.40617,0.29753,0.40617,0.23364,0.40617,Psyshock,Psybeam,Swift,Psychic (85%),Confusion (15%)
+133,33,Glassphinx,Psychic,Synchronize,Ruins,Secondary,42,50,0.15559,0.14333,0.15559,0.10979,0.13774,Psyshock,Psybeam,Swift,Psychic (85%),Confusion (15%)
+134,34,Sandraptor,Flying,Keen Eye,Desert,Primary,32,50,0.97482,0.71407,0.97482,0.56075,0.97482,Wing Attack,Gust,Rock Throw,Drill Peck (85%),Peck (15%)
+134,34,Sandraptor,Flying,Keen Eye,Highlands,Secondary,32,50,0.59504,0.54135,0.59504,0.38488,0.54753,Wing Attack,Gust,Rock Throw,Drill Peck (85%),Peck (15%)
+135,35,Obeliskit,Rock,Sturdy,Desert,Primary,37,50,0.81235,0.59506,0.81235,1.16822,0.81235,Rock Tomb,Smack Down,Bite,Rock Slide (85%),Rock Throw (15%)
+136,36,Mausoleer,Ghost,Levitate,Ruins,Primary,36,50,0.74092,0.68252,0.74092,0.52283,0.65588,Hex,Shadow Sneak,Confusion,Shadow Ball (85%),Astonish (15%)
+137,37,Codexis,Psychic,Synchronize,Ruins,Primary,39,50,0.88911,0.81902,0.88911,0.62740,0.78706,Psyshock,Psybeam,Ancient Power,Psychic (85%),Confusion (15%)
+138,38,Carillon,Steel,Battle Armor,Ruins,Primary,36,50,0.88911,0.81902,0.88911,1.56849,0.78706,Mirror Shot,Bullet Punch,Rock Tomb,Flash Cannon (85%),Metal Claw (15%)
+139,39,Covenfox,Dark,Strong Jaw,Ruins,Primary,36,50,0.59274,0.54601,0.59274,0.41826,0.52470,Assurance,Snarl,Shadow Sneak,Crunch (85%),Bite (15%)
+140,40,Serenova,Fairy,Cute Charm,Ruins,Primary,38,50,0.51865,0.47776,0.51865,0.36598,1.14779,Draining Kiss,Disarming Voice,Icy Wind,Dazzling Gleam (85%),Fairy Wind (15%)
+140,40,Serenova,Fairy,Cute Charm,Snowfield,Secondary,38,50,0.23749,0.23749,0.20097,0.23749,0.31799,Draining Kiss,Disarming Voice,Icy Wind,Dazzling Gleam (85%),Fairy Wind (15%)
+141,41,Glacionyx,Ice,Ice Body,Snowfield,Primary,30,50,1.21170,1.21170,1.02534,1.21170,1.62237,Icy Wind,Ice Shard,Bite,Ice Beam (85%),Powder Snow (15%)
+142,42,Borealox,Normal,Thick Fat,Snowfield,Primary,38,50,0.96936,0.96936,0.82027,0.96936,0.51916,Headbutt,Quick Attack,Icy Wind,Body Slam (85%),Tackle (15%)
+143,43,Firfalcon,Flying,Keen Eye,Snowfield,Primary,34,50,0.72702,0.72702,0.61521,0.72702,0.38937,Wing Attack,Gust,Ice Shard,Air Slash (85%),Peck (15%)
+143,43,Firfalcon,Flying,Keen Eye,Woodland,Secondary,34,50,0.29409,0.16910,0.26783,0.29409,0.27605,Wing Attack,Gust,Ice Shard,Air Slash (85%),Peck (15%)
+144,44,Northstar,Fairy,Cute Charm,Snowfield,Primary,42,50,0.48468,0.48468,0.41014,0.48468,0.64895,Draining Kiss,Disarming Voice,Psybeam,Moonblast (85%),Fairy Wind (15%)
+145,45,Glacifin,Water,Swift Swim,Snowfield,Primary,35,50,0.72702,0.72702,1.53801,0.72702,0.38937,Water Pulse,Aqua Jet,Icy Wind,Surf (85%),Water Gun (15%)
+145,45,Glacifin,Water,Swift Swim,Wetlands,Secondary,35,50,0.33187,0.27214,0.43892,0.26733,0.33187,Water Pulse,Aqua Jet,Icy Wind,Surf (85%),Water Gun (15%)
+146,46,Summitusk,Fighting,Iron Fist,Highlands,Primary,37,50,1.18064,1.07411,1.18064,0.76365,1.08637,Force Palm,Low Kick,Thunder Punch,Close Combat (85%),Mach Punch (15%)
+147,47,Nimbusaur,Dragon,Inner Focus,Wetlands,Primary,45,50,0.26339,0.21598,0.13934,0.21216,0.26339,Dragon Claw,Dragon Breath,Water Pulse,Dragon Pulse (85%),Twister (15%)
+147,47,Nimbusaur,Dragon,Inner Focus,Snowfield,Secondary,45,50,0.10178,0.10178,0.08613,0.10178,0.05451,Dragon Claw,Dragon Breath,Water Pulse,Dragon Pulse (85%),Twister (15%)
+148,48,Elderbark,Grass,Overgrow,Woodland,Primary,32,50,1.16701,1.67760,1.06282,1.16701,1.09542,Mega Drain,Absorb,Rock Throw,Power Whip (85%),Vine Whip (15%)
+149,49,Meadowisp,Bug,Technician,Meadow,Primary,25,50,0.85644,1.48263,0.61251,0.85644,0.76308,Silver Wind,Bug Bite,Peck,X-Scissor (85%),Struggle Bug (15%)
+150,50,Monsoona,Water,Torrent,Meadow,Primary,36,50,0.55057,0.38125,0.98440,0.55057,0.49055,Bubble Beam,Aqua Jet,Swift,Hydro Pump (85%),Water Gun (15%)
+150,50,Monsoona,Water,Torrent,Wetlands,Secondary,36,50,0.33187,0.27214,0.43892,0.26733,0.33187,Bubble Beam,Aqua Jet,Swift,Hydro Pump (85%),Water Gun (15%)
+151,51,Asterwake,Dragon,Levitate,Ruins,Primary,46,50,0.22228,0.20475,0.22228,0.15685,0.19676,Dragon Pulse,Ancient Power,Psychic,Draco Meteor,
+151,51,Asterwake,Dragon,Levitate,Snowfield,Secondary,46,50,0.10178,0.10178,0.08613,0.10178,0.05451,Dragon Pulse,Ancient Power,Psychic,Draco Meteor,

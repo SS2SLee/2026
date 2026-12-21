@@ -1,0 +1,1018 @@
+National No.,Species,Types,Ability,Habitat,Min level,Max level,Clear %,Sun %,Rain %,Sandstorm %,Snow %,Move pool
+1,Bulbasaur,Grass / Poison,Overgrow,Woodland,1,15,1.402240,1.856944,1.367775,1.378847,1.349669,Vine Whip / Cut / Sludge / Headbutt / Sludge Bomb
+1,Bulbasaur,Grass / Poison,Overgrow,Meadow,1,15,0.505195,0.956906,0.415510,0.502082,0.467967,Vine Whip / Cut / Sludge / Headbutt / Sludge Bomb
+1,Bulbasaur,Grass / Poison,Overgrow,Wetlands,1,15,0.719511,1.583018,0.365035,0.685960,0.708305,Vine Whip / Cut / Sludge / Headbutt / Sludge Bomb
+2,Ivysaur,Grass / Poison,Overgrow,Woodland,16,31,0.478036,0.633049,0.466287,0.470061,0.460115,Vine Whip / Cut / Venoshock / Headbutt / Sludge Bomb
+2,Ivysaur,Grass / Poison,Overgrow,Meadow,16,31,0.172225,0.326218,0.141651,0.171164,0.159534,Vine Whip / Cut / Venoshock / Headbutt / Sludge Bomb
+2,Ivysaur,Grass / Poison,Overgrow,Wetlands,16,31,0.245288,0.539665,0.124444,0.233850,0.241468,Vine Whip / Cut / Venoshock / Headbutt / Sludge Bomb
+3,Venusaur,Grass / Poison,Overgrow,Woodland,32,50,0.047804,0.063305,0.046629,0.047006,0.046011,Vine Whip / Cut / Venoshock / Stomping Tantrum / Petal Blizzard
+3,Venusaur,Grass / Poison,Overgrow,Meadow,32,50,0.017223,0.032622,0.014165,0.017116,0.015953,Vine Whip / Cut / Venoshock / Stomping Tantrum / Petal Blizzard
+3,Venusaur,Grass / Poison,Overgrow,Wetlands,32,50,0.024529,0.053967,0.012444,0.023385,0.024147,Vine Whip / Cut / Venoshock / Stomping Tantrum / Petal Blizzard
+4,Charmander,Fire,Blaze,Volcanic,1,15,7.605877,7.951208,7.605877,7.605877,7.605877,Ember / Scratch / Fire Fang / Slash / Flamethrower
+4,Charmander,Fire,Blaze,Highlands,1,15,0.920415,1.817389,0.879140,0.589453,0.904347,Ember / Scratch / Fire Fang / Slash / Flamethrower
+5,Charmeleon,Fire,Blaze,Volcanic,16,35,2.592913,2.710639,2.592913,2.592913,2.592913,Ember / Scratch / Fire Fang / Slash / Flamethrower
+5,Charmeleon,Fire,Blaze,Highlands,16,35,0.313778,0.619564,0.299707,0.200950,0.308300,Ember / Scratch / Fire Fang / Slash / Flamethrower
+6,Charizard,Fire / Flying,Blaze,Volcanic,36,50,0.259291,0.271064,0.259291,0.259291,0.259291,Ember / Scratch / Fire Fang / Fly / Heat Wave
+6,Charizard,Fire / Flying,Blaze,Highlands,36,50,0.031378,0.061956,0.029971,0.020095,0.030830,Ember / Scratch / Fire Fang / Fly / Heat Wave
+7,Squirtle,Water,Torrent,Wetlands,1,15,1.713122,1.507636,2.172824,1.633238,1.686441,Water Gun / Tackle / Water Pulse / Surf / Aqua Tail
+8,Wartortle,Water,Torrent,Wetlands,16,35,0.584019,0.513967,0.740736,0.556786,0.574923,Water Gun / Tackle / Water Pulse / Surf / Aqua Tail
+9,Blastoise,Water,Torrent,Wetlands,36,50,0.058402,0.051397,0.074074,0.055679,0.057492,Water Gun / Tackle / Water Pulse / Surf / Aqua Tail
+10,Caterpie,Bug,Shield Dust,Woodland,1,6,1.912145,2.532196,1.865148,1.880246,1.840458,Tackle / Electroweb / Bug Bite
+10,Caterpie,Bug,Shield Dust,Meadow,1,6,0.688902,1.304871,0.566605,0.684657,0.638137,Tackle / Electroweb / Bug Bite
+11,Metapod,Bug,Shed Skin,Woodland,7,9,0.836563,1.107836,0.816002,0.822607,0.805201,Bug Bite / Electroweb
+11,Metapod,Bug,Shed Skin,Meadow,7,9,0.301395,0.570881,0.247889,0.299537,0.279185,Bug Bite / Electroweb
+12,Butterfree,Bug / Flying,Compound Eyes,Woodland,10,50,0.095607,0.126610,0.093257,0.094012,0.092023,Gust / Tackle / Bug Bite / Giga Drain / Bug Buzz
+12,Butterfree,Bug / Flying,Compound Eyes,Meadow,10,50,0.034445,0.065244,0.028330,0.034233,0.031907,Gust / Tackle / Bug Bite / Giga Drain / Bug Buzz
+12,Butterfree,Bug / Flying,Compound Eyes,Highlands,10,50,0.062756,0.123913,0.059941,0.040190,0.061660,Gust / Tackle / Bug Bite / Giga Drain / Bug Buzz
+13,Weedle,Bug / Poison,Shield Dust,Woodland,1,6,1.912145,2.532196,1.865148,1.880246,1.840458,Bug Bite / Electroweb / Poison Sting
+13,Weedle,Bug / Poison,Shield Dust,Meadow,1,6,0.688902,1.304871,0.566605,0.684657,0.638137,Bug Bite / Electroweb / Poison Sting
+13,Weedle,Bug / Poison,Shield Dust,Wetlands,1,6,0.981152,2.158661,0.497774,0.935400,0.965871,Bug Bite / Electroweb / Poison Sting
+14,Kakuna,Bug / Poison,Shed Skin,Woodland,7,9,0.836563,1.107836,0.816002,0.822607,0.805201,Bug Bite / Electroweb
+14,Kakuna,Bug / Poison,Shed Skin,Meadow,7,9,0.301395,0.570881,0.247889,0.299537,0.279185,Bug Bite / Electroweb
+14,Kakuna,Bug / Poison,Shed Skin,Wetlands,7,9,0.429254,0.944414,0.217776,0.409237,0.422568,Bug Bite / Electroweb
+15,Beedrill,Bug / Poison,Swarm,Woodland,10,50,0.095607,0.126610,0.093257,0.094012,0.092023,Fury Cutter / Cut / Venoshock / Giga Drain / Sludge Bomb
+15,Beedrill,Bug / Poison,Swarm,Meadow,10,50,0.034445,0.065244,0.028330,0.034233,0.031907,Fury Cutter / Cut / Venoshock / Giga Drain / Sludge Bomb
+15,Beedrill,Bug / Poison,Swarm,Wetlands,10,50,0.049058,0.107933,0.024889,0.046770,0.048294,Fury Cutter / Cut / Venoshock / Giga Drain / Sludge Bomb
+16,Pidgey,Normal / Flying,Keen Eye,Meadow,1,17,1.421544,1.077037,1.169184,1.412784,1.316791,Gust / Twister / Wing Attack / Fly / Hurricane
+16,Pidgey,Normal / Flying,Keen Eye,Woodland,1,17,0.696021,0.368688,0.678914,0.684409,0.669927,Gust / Twister / Wing Attack / Fly / Hurricane
+16,Pidgey,Normal / Flying,Keen Eye,Highlands,1,17,1.087763,0.859129,1.038984,0.696627,1.068774,Gust / Twister / Wing Attack / Fly / Hurricane
+17,Pidgeotto,Normal / Flying,Keen Eye,Meadow,18,35,0.512576,0.388355,0.421581,0.509417,0.474804,Gust / Twister / Wing Attack / Fly / Hurricane
+17,Pidgeotto,Normal / Flying,Keen Eye,Woodland,18,35,0.250969,0.132940,0.244801,0.246782,0.241560,Gust / Twister / Wing Attack / Fly / Hurricane
+17,Pidgeotto,Normal / Flying,Keen Eye,Highlands,18,35,0.392222,0.309782,0.374634,0.251188,0.385375,Gust / Twister / Wing Attack / Fly / Hurricane
+18,Pidgeot,Normal / Flying,Keen Eye,Meadow,36,50,0.061509,0.046603,0.050590,0.061130,0.056977,Gust / Twister / Wing Attack / Fly / Hurricane
+18,Pidgeot,Normal / Flying,Keen Eye,Woodland,36,50,0.030116,0.015953,0.029376,0.029614,0.028987,Gust / Twister / Wing Attack / Fly / Hurricane
+18,Pidgeot,Normal / Flying,Keen Eye,Highlands,36,50,0.047067,0.037174,0.044956,0.030143,0.046245,Gust / Twister / Wing Attack / Fly / Hurricane
+19,Rattata,Normal,Run Away,Meadow,1,19,1.421544,1.077037,1.169184,1.412784,1.316791,Tackle / Cut / Headbutt / Crunch / Body Slam
+19,Rattata,Normal,Run Away,Woodland,1,19,0.696021,0.368688,0.678914,0.684409,0.669927,Tackle / Cut / Headbutt / Crunch / Body Slam
+20,Raticate,Normal,Run Away,Meadow,20,50,0.082012,0.062137,0.067453,0.081507,0.075969,Tackle / Cut / Headbutt / Crunch / Body Slam
+20,Raticate,Normal,Run Away,Woodland,20,50,0.040155,0.021270,0.039168,0.039485,0.038650,Tackle / Cut / Headbutt / Crunch / Body Slam
+21,Spearow,Normal / Flying,Keen Eye,Meadow,1,19,1.312194,0.994188,1.079247,1.304109,1.215499,Peck / Twister / Aerial Ace / Fly / Drill Peck
+21,Spearow,Normal / Flying,Keen Eye,Woodland,1,19,0.642481,0.340327,0.626690,0.631763,0.618394,Peck / Twister / Aerial Ace / Fly / Drill Peck
+21,Spearow,Normal / Flying,Keen Eye,Highlands,1,19,1.004089,0.793042,0.959062,0.643040,0.986560,Peck / Twister / Aerial Ace / Fly / Drill Peck
+22,Fearow,Normal / Flying,Keen Eye,Meadow,20,50,0.071761,0.054370,0.059021,0.071318,0.066473,Peck / Twister / Aerial Ace / Fly / Drill Peck
+22,Fearow,Normal / Flying,Keen Eye,Woodland,20,50,0.035136,0.018612,0.034272,0.034550,0.033818,Peck / Twister / Aerial Ace / Fly / Drill Peck
+22,Fearow,Normal / Flying,Keen Eye,Highlands,20,50,0.054911,0.043370,0.052449,0.035166,0.053953,Peck / Twister / Aerial Ace / Fly / Drill Peck
+23,Ekans,Poison,Intimidate,Wetlands,1,21,1.868861,1.644694,0.948142,1.781714,1.839754,Acid / Mega Drain / Venoshock / Rock Slide / Sludge Bomb
+23,Ekans,Poison,Intimidate,Woodland,1,21,0.642481,0.340327,0.626690,0.631763,0.618394,Acid / Mega Drain / Venoshock / Rock Slide / Sludge Bomb
+24,Arbok,Poison,Intimidate,Wetlands,22,50,0.102203,0.089944,0.051851,0.097437,0.100612,Acid / Mega Drain / Venoshock / Crunch / Sludge Bomb
+24,Arbok,Poison,Intimidate,Woodland,22,50,0.035136,0.018612,0.034272,0.034550,0.033818,Acid / Mega Drain / Venoshock / Crunch / Sludge Bomb
+25,Pikachu,Electric,Static,Meadow,10,35,0.563833,0.427190,1.159347,0.560359,0.522285,Thunder Shock / Quick Attack / Spark / Slam / Thunderbolt
+25,Pikachu,Electric,Static,Ruins,10,35,0.577561,0.563973,1.147653,0.451158,0.566029,Thunder Shock / Quick Attack / Spark / Slam / Thunderbolt
+26,Raichu,Electric,Static,Meadow,36,50,0.051258,0.038835,0.105395,0.050942,0.047480,Thunder Shock / Quick Attack / Spark / Slam / Thunderbolt
+26,Raichu,Electric,Static,Ruins,36,50,0.052506,0.051270,0.104332,0.041014,0.051457,Thunder Shock / Quick Attack / Spark / Slam / Thunderbolt
+27,Sandshrew,Ground,Sand Veil,Desert,1,21,5.688999,5.277393,5.153273,6.429548,5.396149,Sand Tomb / Scratch / Bulldoze / Slash / Earthquake
+27,Sandshrew,Ground,Sand Veil,Highlands,1,21,0.920415,0.726956,0.879140,1.473634,0.904347,Sand Tomb / Scratch / Bulldoze / Slash / Earthquake
+28,Sandslash,Ground,Sand Veil,Desert,22,50,0.339401,0.314844,0.307440,0.383581,0.321929,Sand Tomb / Scratch / Bulldoze / Crush Claw / Earthquake
+28,Sandslash,Ground,Sand Veil,Highlands,22,50,0.054911,0.043370,0.052449,0.087916,0.053953,Sand Tomb / Scratch / Bulldoze / Crush Claw / Earthquake
+29,Nidoran-F,Poison,Poison Point,Wetlands,1,15,1.868861,1.644694,0.948142,1.781714,1.839754,Poison Fang / Scratch / Venoshock / Crunch / Sludge Bomb
+29,Nidoran-F,Poison,Poison Point,Woodland,1,15,0.642481,0.340327,0.626690,0.631763,0.618394,Poison Fang / Scratch / Venoshock / Crunch / Sludge Bomb
+30,Nidorina,Poison,Poison Point,Wetlands,16,35,0.657021,0.578213,0.333331,0.626384,0.646788,Poison Fang / Scratch / Venoshock / Crunch / Sludge Bomb
+30,Nidorina,Poison,Poison Point,Woodland,16,35,0.225872,0.119646,0.220321,0.222104,0.217404,Poison Fang / Scratch / Venoshock / Crunch / Sludge Bomb
+31,Nidoqueen,Poison / Ground,Poison Point,Wetlands,36,50,0.073002,0.064246,0.037037,0.069598,0.071865,Sand Tomb / Scratch / Venoshock / Crunch / Earth Power
+31,Nidoqueen,Poison / Ground,Poison Point,Woodland,36,50,0.025097,0.013294,0.024480,0.024678,0.024156,Sand Tomb / Scratch / Venoshock / Crunch / Earth Power
+31,Nidoqueen,Poison / Ground,Poison Point,Desert,36,50,0.101820,0.094453,0.092232,0.046030,0.096579,Sand Tomb / Scratch / Venoshock / Crunch / Earth Power
+32,Nidoran-M,Poison,Poison Point,Wetlands,1,15,1.868861,1.644694,0.948142,1.781714,1.839754,Poison Tail / Peck / Venoshock / Horn Attack / Sludge Bomb
+32,Nidoran-M,Poison,Poison Point,Woodland,1,15,0.642481,0.340327,0.626690,0.631763,0.618394,Poison Tail / Peck / Venoshock / Horn Attack / Sludge Bomb
+33,Nidorino,Poison,Poison Point,Wetlands,16,35,0.657021,0.578213,0.333331,0.626384,0.646788,Poison Sting / Peck / Venoshock / Stomping Tantrum / Sludge Bomb
+33,Nidorino,Poison,Poison Point,Woodland,16,35,0.225872,0.119646,0.220321,0.222104,0.217404,Poison Sting / Peck / Venoshock / Stomping Tantrum / Sludge Bomb
+34,Nidoking,Poison / Ground,Poison Point,Wetlands,36,50,0.073002,0.064246,0.037037,0.069598,0.071865,Sand Tomb / Peck / Venoshock / Fire Punch / Earth Power
+34,Nidoking,Poison / Ground,Poison Point,Woodland,36,50,0.025097,0.013294,0.024480,0.024678,0.024156,Sand Tomb / Peck / Venoshock / Fire Punch / Earth Power
+34,Nidoking,Poison / Ground,Poison Point,Desert,36,50,0.101820,0.094453,0.092232,0.046030,0.096579,Sand Tomb / Peck / Venoshock / Fire Punch / Earth Power
+35,Clefairy,Fairy,Cute Charm,Meadow,10,35,0.563833,0.427190,0.463739,0.560359,1.305712,Disarming Voice / Pound / Draining Kiss / Fire Punch / Moonblast
+35,Clefairy,Fairy,Cute Charm,Woodland,10,35,0.276066,0.146234,0.269281,0.271460,0.664290,Disarming Voice / Pound / Draining Kiss / Fire Punch / Moonblast
+36,Clefable,Fairy,Cute Charm,Meadow,36,50,0.061509,0.046603,0.050590,0.061130,0.142441,Disarming Voice / Pound / Draining Kiss / Fire Punch / Moonblast
+36,Clefable,Fairy,Cute Charm,Woodland,36,50,0.030116,0.015953,0.029376,0.029614,0.072468,Disarming Voice / Pound / Draining Kiss / Fire Punch / Moonblast
+37,Vulpix,Fire,Flash Fire,Volcanic,1,19,7.605877,7.951208,7.605877,7.605877,7.605877,Ember / Quick Attack / Incinerate / Extrasensory / Flamethrower
+37,Vulpix,Fire,Flash Fire,Highlands,1,19,0.920415,1.817389,0.879140,0.589453,0.904347,Ember / Quick Attack / Incinerate / Extrasensory / Flamethrower
+38,Ninetales,Fire,Flash Fire,Volcanic,20,50,0.324114,0.338830,0.324114,0.324114,0.324114,Ember / Quick Attack / Incinerate / Extrasensory / Flamethrower
+38,Ninetales,Fire,Flash Fire,Highlands,20,50,0.039222,0.077446,0.037463,0.025119,0.038538,Ember / Quick Attack / Incinerate / Extrasensory / Flamethrower
+39,Jigglypuff,Normal / Fairy,Cute Charm,Meadow,10,35,0.615091,0.466025,0.505897,0.611301,0.569765,Pound / Water Gun / Covet / Fire Punch / Hyper Voice
+39,Jigglypuff,Normal / Fairy,Cute Charm,Woodland,10,35,0.301163,0.159528,0.293761,0.296139,0.289872,Pound / Water Gun / Covet / Fire Punch / Hyper Voice
+40,Wigglytuff,Normal / Fairy,Cute Charm,Meadow,36,50,0.071761,0.054370,0.059021,0.071318,0.066473,Pound / Water Gun / Covet / Fire Punch / Hyper Voice
+40,Wigglytuff,Normal / Fairy,Cute Charm,Woodland,36,50,0.035136,0.018612,0.034272,0.034550,0.033818,Pound / Water Gun / Covet / Fire Punch / Hyper Voice
+41,Zubat,Poison / Flying,Inner Focus,Wetlands,1,21,2.024599,1.781752,1.027153,1.930190,1.993066,Gust / Mega Drain / Venoshock / Fly / Sludge Bomb
+41,Zubat,Poison / Flying,Inner Focus,Woodland,1,21,0.696021,0.368688,0.678914,0.684409,0.669927,Gust / Mega Drain / Venoshock / Fly / Sludge Bomb
+41,Zubat,Poison / Flying,Inner Focus,Highlands,1,21,1.087763,0.859129,1.038984,0.696627,1.068774,Gust / Mega Drain / Venoshock / Fly / Sludge Bomb
+42,Golbat,Poison / Flying,Inner Focus,Wetlands,22,22,0.438014,0.385475,0.222221,0.417589,0.431192,Poison Fang / Mega Drain / Venoshock / Fly / Sludge Bomb
+42,Golbat,Poison / Flying,Inner Focus,Woodland,22,22,0.150581,0.079764,0.146880,0.148069,0.144936,Poison Fang / Mega Drain / Venoshock / Fly / Sludge Bomb
+42,Golbat,Poison / Flying,Inner Focus,Highlands,22,22,0.235333,0.185869,0.224780,0.150713,0.231225,Poison Fang / Mega Drain / Venoshock / Fly / Sludge Bomb
+43,Oddish,Grass / Poison,Chlorophyll,Woodland,1,20,1.402240,1.856944,1.367775,1.378847,1.349669,Acid / Cut / Venoshock / Giga Drain / Sludge Bomb
+43,Oddish,Grass / Poison,Chlorophyll,Meadow,1,20,0.505195,0.956906,0.415510,0.502082,0.467967,Acid / Cut / Venoshock / Giga Drain / Sludge Bomb
+43,Oddish,Grass / Poison,Chlorophyll,Wetlands,1,20,0.719511,1.583018,0.365035,0.685960,0.708305,Acid / Cut / Venoshock / Giga Drain / Sludge Bomb
+44,Gloom,Grass / Poison,Chlorophyll,Woodland,21,35,0.478036,0.633049,0.466287,0.470061,0.460115,Acid / Cut / Venoshock / Drain Punch / Petal Blizzard
+44,Gloom,Grass / Poison,Chlorophyll,Meadow,21,35,0.172225,0.326218,0.141651,0.171164,0.159534,Acid / Cut / Venoshock / Drain Punch / Petal Blizzard
+44,Gloom,Grass / Poison,Chlorophyll,Wetlands,21,35,0.245288,0.539665,0.124444,0.233850,0.241468,Acid / Cut / Venoshock / Drain Punch / Petal Blizzard
+45,Vileplume,Grass / Poison,Chlorophyll,Woodland,36,50,0.059755,0.079131,0.058286,0.058758,0.057514,Acid / Cut / Venoshock / Drain Punch / Petal Blizzard
+45,Vileplume,Grass / Poison,Chlorophyll,Meadow,36,50,0.021528,0.040777,0.017706,0.021396,0.019942,Acid / Cut / Venoshock / Drain Punch / Petal Blizzard
+45,Vileplume,Grass / Poison,Chlorophyll,Wetlands,36,50,0.030661,0.067458,0.015555,0.029231,0.030183,Acid / Cut / Venoshock / Drain Punch / Petal Blizzard
+46,Paras,Bug / Grass,Effect Spore,Woodland,1,23,1.529716,2.025757,1.492119,1.504196,1.472367,Fury Cutter / Cut / Giga Drain / Slash / Energy Ball
+46,Paras,Bug / Grass,Effect Spore,Meadow,1,23,0.551122,1.043897,0.453284,0.547726,0.510510,Fury Cutter / Cut / Giga Drain / Slash / Energy Ball
+47,Parasect,Bug / Grass,Effect Spore,Woodland,24,50,0.095607,0.126610,0.093257,0.094012,0.092023,Fury Cutter / Cut / Giga Drain / Slash / Energy Ball
+47,Parasect,Bug / Grass,Effect Spore,Meadow,24,50,0.034445,0.065244,0.028330,0.034233,0.031907,Fury Cutter / Cut / Giga Drain / Slash / Energy Ball
+48,Venonat,Bug / Poison,Compound Eyes,Woodland,1,30,1.402240,1.856944,1.367775,1.378847,1.349669,Acid Spray / Tackle / Venoshock / Zen Headbutt / Bug Buzz
+48,Venonat,Bug / Poison,Compound Eyes,Meadow,1,30,0.505195,0.956906,0.415510,0.502082,0.467967,Acid Spray / Tackle / Venoshock / Zen Headbutt / Bug Buzz
+48,Venonat,Bug / Poison,Compound Eyes,Wetlands,1,30,0.719511,1.583018,0.365035,0.685960,0.708305,Acid Spray / Tackle / Venoshock / Zen Headbutt / Bug Buzz
+49,Venomoth,Bug / Poison,Shield Dust,Woodland,31,50,0.083656,0.110784,0.081600,0.082261,0.080520,Acid Spray / Gust / Venoshock / Air Slash / Bug Buzz
+49,Venomoth,Bug / Poison,Shield Dust,Meadow,31,50,0.030139,0.057088,0.024789,0.029954,0.027918,Acid Spray / Gust / Venoshock / Air Slash / Bug Buzz
+49,Venomoth,Bug / Poison,Shield Dust,Wetlands,31,50,0.042925,0.094441,0.021778,0.040924,0.042257,Acid Spray / Gust / Venoshock / Air Slash / Bug Buzz
+50,Diglett,Ground,Sand Veil,Desert,1,25,6.206181,5.757156,5.621753,7.014052,5.886708,Sand Tomb / Scratch / Bulldoze / Slash / Earthquake
+50,Diglett,Ground,Sand Veil,Highlands,1,25,1.004089,0.793042,0.959062,1.607600,0.986560,Sand Tomb / Scratch / Bulldoze / Slash / Earthquake
+51,Dugtrio,Ground,Sand Veil,Desert,26,50,0.339401,0.314844,0.307440,0.383581,0.321929,Sand Tomb / Scratch / Bulldoze / Tri Attack / Earthquake
+51,Dugtrio,Ground,Sand Veil,Highlands,26,50,0.054911,0.043370,0.052449,0.087916,0.053953,Sand Tomb / Scratch / Bulldoze / Tri Attack / Earthquake
+52,Meowth,Normal,Pickup,Meadow,1,27,1.312194,0.994188,1.079247,1.304109,1.215499,Pay Day / Cut / Slash / Night Slash / Hyper Voice
+52,Meowth,Normal,Pickup,Woodland,1,27,0.642481,0.340327,0.626690,0.631763,0.618394,Pay Day / Cut / Slash / Night Slash / Hyper Voice
+53,Persian,Normal,Limber,Meadow,28,50,0.071761,0.054370,0.059021,0.071318,0.066473,Pay Day / Cut / Swift / Night Slash / Hyper Voice
+53,Persian,Normal,Limber,Woodland,28,50,0.035136,0.018612,0.034272,0.034550,0.033818,Pay Day / Cut / Swift / Night Slash / Hyper Voice
+54,Psyduck,Water,Damp,Wetlands,1,32,1.713122,1.507636,2.172824,1.633238,1.686441,Water Gun / Scratch / Water Pulse / Surf / Aqua Tail
+55,Golduck,Water,Damp,Wetlands,33,50,0.073002,0.064246,0.092592,0.069598,0.071865,Water Gun / Scratch / Water Pulse / Surf / Aqua Tail
+56,Mankey,Fighting,Vital Spirit,Highlands,1,27,2.191464,1.730846,2.093191,1.403461,2.153207,Rock Smash / Scratch / Low Sweep / Stomping Tantrum / Cross Chop
+56,Mankey,Fighting,Vital Spirit,Meadow,1,27,0.505195,0.382762,0.415510,0.502082,0.467967,Rock Smash / Scratch / Low Sweep / Stomping Tantrum / Cross Chop
+57,Primeape,Fighting,Vital Spirit,Highlands,28,50,0.112064,0.088509,0.107038,0.071768,0.110107,Rock Smash / Scratch / Low Sweep / Stomping Tantrum / Cross Chop
+57,Primeape,Fighting,Vital Spirit,Meadow,28,50,0.025834,0.019573,0.021248,0.025675,0.023930,Rock Smash / Scratch / Low Sweep / Stomping Tantrum / Cross Chop
+58,Growlithe,Fire,Intimidate,Volcanic,1,19,6.914434,7.228371,6.914434,6.914434,6.914434,Ember / Rock Smash / Fire Fang / Crunch / Heat Wave
+58,Growlithe,Fire,Intimidate,Highlands,1,19,0.836741,1.652172,0.799218,0.535867,0.822133,Ember / Rock Smash / Fire Fang / Crunch / Heat Wave
+59,Arcanine,Fire,Intimidate,Volcanic,20,50,0.194468,0.203298,0.194468,0.194468,0.194468,Ember / Rock Smash / Fire Fang / Crunch / Flamethrower
+59,Arcanine,Fire,Intimidate,Highlands,20,50,0.023533,0.046467,0.022478,0.015071,0.023123,Ember / Rock Smash / Fire Fang / Crunch / Flamethrower
+60,Poliwag,Water,Water Absorb,Wetlands,1,24,1.713122,1.507636,2.172824,1.633238,1.686441,Water Gun / Pound / Bubble Beam / Body Slam / Surf
+61,Poliwhirl,Water,Water Absorb,Wetlands,25,35,0.657021,0.578213,0.833328,0.626384,0.646788,Water Gun / Pound / Bubble Beam / Ice Punch / Surf
+62,Poliwrath,Water / Fighting,Water Absorb,Wetlands,36,50,0.073002,0.064246,0.092592,0.069598,0.071865,Water Gun / Pound / Bubble Beam / Surf / Dynamic Punch
+62,Poliwrath,Water / Fighting,Water Absorb,Highlands,36,50,0.039222,0.030978,0.093658,0.025119,0.038538,Water Gun / Pound / Bubble Beam / Surf / Dynamic Punch
+63,Abra,Psychic,Synchronize,Ruins,1,15,2.933641,2.864625,2.331739,2.291595,2.875070,Confusion / Charge Beam / Zen Headbutt / Fire Punch / Psychic
+63,Abra,Psychic,Synchronize,Meadow,1,15,0.505195,0.382762,0.415510,0.502082,0.467967,Confusion / Charge Beam / Zen Headbutt / Fire Punch / Psychic
+64,Kadabra,Psychic,Synchronize,Ruins,16,35,1.000105,0.976577,0.794911,0.781226,0.980138,Confusion / Charge Beam / Psybeam / Fire Punch / Psychic
+64,Kadabra,Psychic,Synchronize,Meadow,16,35,0.172225,0.130487,0.141651,0.171164,0.159534,Confusion / Charge Beam / Psybeam / Fire Punch / Psychic
+65,Alakazam,Psychic,Synchronize,Ruins,36,50,0.125013,0.122072,0.099364,0.097653,0.122517,Confusion / Charge Beam / Psybeam / Fire Punch / Psychic
+65,Alakazam,Psychic,Synchronize,Meadow,36,50,0.021528,0.016311,0.017706,0.021396,0.019942,Confusion / Charge Beam / Psybeam / Fire Punch / Psychic
+66,Machop,Fighting,Guts,Highlands,1,27,2.191464,1.730846,2.093191,1.403461,2.153207,Rock Smash / Payback / Low Sweep / Strength / Dynamic Punch
+66,Machop,Fighting,Guts,Meadow,1,27,0.505195,0.382762,0.415510,0.502082,0.467967,Rock Smash / Payback / Low Sweep / Strength / Dynamic Punch
+67,Machoke,Fighting,Guts,Highlands,28,35,0.747090,0.590061,0.713588,0.478452,0.734048,Rock Smash / Payback / Low Sweep / Strength / Dynamic Punch
+67,Machoke,Fighting,Guts,Meadow,28,35,0.172225,0.130487,0.141651,0.171164,0.159534,Rock Smash / Payback / Low Sweep / Strength / Dynamic Punch
+68,Machamp,Fighting,Guts,Highlands,36,50,0.093386,0.073758,0.089198,0.059807,0.091756,Rock Smash / Payback / Low Sweep / Strength / Dynamic Punch
+68,Machamp,Fighting,Guts,Meadow,36,50,0.021528,0.016311,0.017706,0.021396,0.019942,Rock Smash / Payback / Low Sweep / Strength / Dynamic Punch
+69,Bellsprout,Grass / Poison,Chlorophyll,Woodland,1,20,1.402240,1.856944,1.367775,1.378847,1.349669,Acid / Cut / Venoshock / Slam / Sludge Wave
+69,Bellsprout,Grass / Poison,Chlorophyll,Meadow,1,20,0.505195,0.956906,0.415510,0.502082,0.467967,Acid / Cut / Venoshock / Slam / Sludge Wave
+69,Bellsprout,Grass / Poison,Chlorophyll,Wetlands,1,20,0.719511,1.583018,0.365035,0.685960,0.708305,Acid / Cut / Venoshock / Slam / Sludge Wave
+70,Weepinbell,Grass / Poison,Chlorophyll,Woodland,21,35,0.478036,0.633049,0.466287,0.470061,0.460115,Acid / Cut / Venoshock / Slam / Sludge Wave
+70,Weepinbell,Grass / Poison,Chlorophyll,Meadow,21,35,0.172225,0.326218,0.141651,0.171164,0.159534,Acid / Cut / Venoshock / Slam / Sludge Wave
+70,Weepinbell,Grass / Poison,Chlorophyll,Wetlands,21,35,0.245288,0.539665,0.124444,0.233850,0.241468,Acid / Cut / Venoshock / Slam / Sludge Wave
+71,Victreebel,Grass / Poison,Chlorophyll,Woodland,36,50,0.059755,0.079131,0.058286,0.058758,0.057514,Vine Whip / Cut / Venoshock / Headbutt / Leaf Blade
+71,Victreebel,Grass / Poison,Chlorophyll,Meadow,36,50,0.021528,0.040777,0.017706,0.021396,0.019942,Vine Whip / Cut / Venoshock / Headbutt / Leaf Blade
+71,Victreebel,Grass / Poison,Chlorophyll,Wetlands,36,50,0.030661,0.067458,0.015555,0.029231,0.030183,Vine Whip / Cut / Venoshock / Headbutt / Leaf Blade
+72,Tentacool,Water / Poison,Clear Body,Wetlands,1,29,1.557384,1.370578,1.975295,1.484762,1.533128,Acid / Mega Drain / Bubble Beam / Surf / Sludge Wave
+73,Tentacruel,Water / Poison,Clear Body,Wetlands,30,50,0.073002,0.064246,0.092592,0.069598,0.071865,Acid / Mega Drain / Bubble Beam / Surf / Sludge Wave
+74,Geodude,Rock / Ground,Rock Head,Highlands,1,24,2.191464,1.730846,2.093191,3.508652,2.153207,Rock Throw / Tackle / Bulldoze / Fire Punch / Earthquake
+74,Geodude,Rock / Ground,Rock Head,Desert,1,24,2.389380,2.216505,2.164375,2.700410,2.266383,Rock Throw / Tackle / Bulldoze / Fire Punch / Earthquake
+75,Graveler,Rock / Ground,Rock Head,Highlands,25,35,0.747090,0.590061,0.713588,1.196131,0.734048,Rock Throw / Tackle / Bulldoze / Fire Punch / Earthquake
+75,Graveler,Rock / Ground,Rock Head,Desert,25,35,0.814561,0.755627,0.737855,0.920594,0.772630,Rock Throw / Tackle / Bulldoze / Fire Punch / Earthquake
+76,Golem,Rock / Ground,Rock Head,Highlands,36,50,0.093386,0.073758,0.089198,0.149516,0.091756,Rock Throw / Tackle / Bulldoze / Fire Punch / Earthquake
+76,Golem,Rock / Ground,Rock Head,Desert,36,50,0.101820,0.094453,0.092232,0.115074,0.096579,Rock Throw / Tackle / Bulldoze / Fire Punch / Earthquake
+77,Ponyta,Fire,Run Away,Volcanic,1,39,5.531547,5.782697,5.531547,5.531547,5.531547,Ember / Tackle / Flame Wheel / Stomp / Inferno
+77,Ponyta,Fire,Run Away,Highlands,1,39,0.669393,1.321737,0.639375,0.428693,0.657707,Ember / Tackle / Flame Wheel / Stomp / Inferno
+78,Rapidash,Fire,Run Away,Volcanic,40,50,0.324114,0.338830,0.324114,0.324114,0.324114,Ember / Tackle / Flame Wheel / Poison Jab / Inferno
+78,Rapidash,Fire,Run Away,Highlands,40,50,0.039222,0.077446,0.037463,0.025119,0.038538,Ember / Tackle / Flame Wheel / Poison Jab / Inferno
+79,Slowpoke,Water / Psychic,Oblivious,Wetlands,1,19,1.713122,1.507636,2.172824,1.633238,1.686441,Water Gun / Tackle / Water Pulse / Headbutt / Surf
+79,Slowpoke,Water / Psychic,Oblivious,Ruins,1,19,1.232129,1.203143,2.448326,0.962470,1.207529,Water Gun / Tackle / Water Pulse / Headbutt / Surf
+80,Slowbro,Water / Psychic,Oblivious,Wetlands,37,50,0.073002,0.064246,0.092592,0.069598,0.071865,Water Gun / Tackle / Water Pulse / Headbutt / Surf
+80,Slowbro,Water / Psychic,Oblivious,Ruins,37,50,0.052506,0.051270,0.104332,0.041014,0.051457,Water Gun / Tackle / Water Pulse / Headbutt / Surf
+81,Magnemite,Electric / Steel,Magnet Pull,Meadow,1,29,1.093495,0.828490,2.248431,1.086757,1.012916,Thunder Shock / Tackle / Spark / Headbutt / Thunderbolt
+81,Magnemite,Electric / Steel,Magnet Pull,Ruins,1,29,1.120118,1.093766,2.225751,0.874973,1.097754,Thunder Shock / Tackle / Spark / Headbutt / Thunderbolt
+82,Magneton,Electric / Steel,Magnet Pull,Meadow,30,35,0.307546,0.233013,0.632371,0.305650,0.284883,Thunder Shock / Tackle / Spark / Tri Attack / Thunderbolt
+82,Magneton,Electric / Steel,Magnet Pull,Ruins,30,35,0.315033,0.307622,0.625992,0.246086,0.308743,Thunder Shock / Tackle / Spark / Tri Attack / Thunderbolt
+83,Farfetch’d,Normal / Flying,Keen Eye,Meadow,1,50,0.984146,0.745641,0.809435,0.978081,0.911624,False Swipe / Fury Cutter / Slash / Fly / Body Slam
+83,Farfetch’d,Normal / Flying,Keen Eye,Woodland,1,50,0.481861,0.255245,0.470017,0.473822,0.463796,False Swipe / Fury Cutter / Slash / Fly / Body Slam
+83,Farfetch’d,Normal / Flying,Keen Eye,Highlands,1,50,0.753067,0.594782,0.719297,0.482280,0.739920,False Swipe / Fury Cutter / Slash / Fly / Body Slam
+84,Doduo,Normal / Flying,Run Away,Meadow,1,30,1.202845,0.911339,0.989310,1.195433,1.114208,Quick Attack / Peck / Pluck / Fly / Drill Peck
+84,Doduo,Normal / Flying,Run Away,Woodland,1,30,0.588941,0.311967,0.574466,0.579116,0.566861,Quick Attack / Peck / Pluck / Fly / Drill Peck
+84,Doduo,Normal / Flying,Run Away,Highlands,1,30,0.920415,0.726956,0.879140,0.589453,0.904347,Quick Attack / Peck / Pluck / Fly / Drill Peck
+85,Dodrio,Normal / Flying,Run Away,Meadow,31,50,0.061509,0.046603,0.050590,0.061130,0.056977,Quick Attack / Payback / Pluck / Fly / Drill Peck
+85,Dodrio,Normal / Flying,Run Away,Woodland,31,50,0.030116,0.015953,0.029376,0.029614,0.028987,Quick Attack / Payback / Pluck / Fly / Drill Peck
+85,Dodrio,Normal / Flying,Run Away,Highlands,31,50,0.047067,0.037174,0.044956,0.030143,0.046245,Quick Attack / Payback / Pluck / Fly / Drill Peck
+86,Seel,Water,Thick Fat,Wetlands,1,33,1.557384,1.370578,1.975295,1.484762,1.533128,Aqua Jet / Ice Shard / Brine / Surf / Aqua Tail
+87,Dewgong,Water / Ice,Thick Fat,Wetlands,34,50,0.087603,0.077095,0.111110,0.083518,0.086238,Ice Shard / Pay Day / Aurora Beam / Surf / Ice Beam
+87,Dewgong,Water / Ice,Thick Fat,Snowfield,34,50,0.271809,0.230217,0.656045,0.271809,0.126150,Ice Shard / Pay Day / Aurora Beam / Surf / Ice Beam
+88,Grimer,Poison,Stench,Wetlands,1,37,1.557384,1.370578,0.790118,1.484762,1.533128,Acid Spray / Pound / Sludge / Fire Punch / Sludge Wave
+88,Grimer,Poison,Stench,Woodland,1,37,0.535401,0.283606,0.522242,0.526469,0.515328,Acid Spray / Pound / Sludge / Fire Punch / Sludge Wave
+89,Muk,Poison,Stench,Wetlands,38,50,0.073002,0.064246,0.037037,0.069598,0.071865,Acid Spray / Pound / Sludge / Fire Punch / Sludge Wave
+89,Muk,Poison,Stench,Woodland,38,50,0.025097,0.013294,0.024480,0.024678,0.024156,Acid Spray / Pound / Sludge / Fire Punch / Sludge Wave
+90,Shellder,Water,Shell Armor,Wetlands,1,19,1.713122,1.507636,2.172824,1.633238,1.686441,Water Gun / Tackle / Brine / Razor Shell / Surf
+91,Cloyster,Water / Ice,Shell Armor,Wetlands,20,50,0.058402,0.051397,0.074074,0.055679,0.057492,Water Gun / Tackle / Aurora Beam / Surf / Ice Beam
+91,Cloyster,Water / Ice,Shell Armor,Snowfield,20,50,0.181206,0.153478,0.437363,0.181206,0.084100,Water Gun / Tackle / Aurora Beam / Surf / Ice Beam
+92,Gastly,Ghost / Poison,Levitate,Ruins,1,24,2.933641,2.864625,2.331739,2.291595,2.875070,Acid Spray / Payback / Hex / Dark Pulse / Sludge Wave
+92,Gastly,Ghost / Poison,Levitate,Wetlands,1,24,0.719511,0.633207,0.365035,0.685960,0.708305,Acid Spray / Payback / Hex / Dark Pulse / Sludge Wave
+93,Haunter,Ghost / Poison,Levitate,Ruins,25,35,1.000105,0.976577,0.794911,0.781226,0.980138,Acid Spray / Payback / Hex / Dark Pulse / Sludge Wave
+93,Haunter,Ghost / Poison,Levitate,Wetlands,25,35,0.245288,0.215866,0.124444,0.233850,0.241468,Acid Spray / Payback / Hex / Dark Pulse / Sludge Wave
+94,Gengar,Ghost / Poison,Cursed Body,Ruins,36,50,0.125013,0.122072,0.099364,0.097653,0.122517,Acid Spray / Payback / Hex / Dark Pulse / Sludge Wave
+94,Gengar,Ghost / Poison,Cursed Body,Wetlands,36,50,0.030661,0.026983,0.015555,0.029231,0.030183,Acid Spray / Payback / Hex / Dark Pulse / Sludge Wave
+95,Onix,Rock / Ground,Rock Head,Highlands,1,19,1.793016,1.416147,1.712611,2.870715,1.761715,Sand Tomb / Tackle / Rock Tomb / Slam / Stone Edge
+95,Onix,Rock / Ground,Rock Head,Desert,1,19,1.954947,1.813504,1.770852,2.209426,1.854313,Sand Tomb / Tackle / Rock Tomb / Slam / Stone Edge
+96,Drowzee,Psychic,Insomnia,Ruins,1,25,2.666947,2.604205,2.119763,2.083268,2.613700,Confusion / Pound / Psybeam / Headbutt / Psychic
+96,Drowzee,Psychic,Insomnia,Meadow,1,25,0.459268,0.347966,0.377736,0.456438,0.425425,Confusion / Pound / Psybeam / Headbutt / Psychic
+97,Hypno,Psychic,Insomnia,Ruins,26,50,0.150016,0.146487,0.119237,0.117184,0.147021,Confusion / Pound / Psybeam / Headbutt / Psychic
+97,Hypno,Psychic,Insomnia,Meadow,26,50,0.025834,0.019573,0.021248,0.025675,0.023930,Confusion / Pound / Psybeam / Headbutt / Psychic
+98,Krabby,Water,Hyper Cutter,Wetlands,1,27,1.557384,1.370578,1.975295,1.484762,1.533128,Water Gun / Metal Claw / Bubble Beam / Surf / Crabhammer
+99,Kingler,Water,Hyper Cutter,Wetlands,28,50,0.087603,0.077095,0.111110,0.083518,0.086238,Water Gun / Metal Claw / Bubble Beam / Surf / Crabhammer
+100,Voltorb,Electric,Soundproof,Meadow,1,29,1.093495,0.828490,2.248431,1.086757,1.012916,Thunder Shock / Tackle / Spark / Headbutt / Thunderbolt
+100,Voltorb,Electric,Soundproof,Ruins,1,29,1.120118,1.093766,2.225751,0.874973,1.097754,Thunder Shock / Tackle / Spark / Headbutt / Thunderbolt
+101,Electrode,Electric,Soundproof,Meadow,30,50,0.051258,0.038835,0.105395,0.050942,0.047480,Thunder Shock / Tackle / Spark / Headbutt / Thunderbolt
+101,Electrode,Electric,Soundproof,Ruins,30,50,0.052506,0.051270,0.104332,0.041014,0.051457,Thunder Shock / Tackle / Spark / Headbutt / Thunderbolt
+102,Exeggcute,Grass / Psychic,Chlorophyll,Woodland,1,19,1.274763,1.688131,1.243432,1.253497,1.226972,Mega Drain / Confusion / Psybeam / Giga Drain / Psychic
+102,Exeggcute,Grass / Psychic,Chlorophyll,Meadow,1,19,0.459268,0.869914,0.377736,0.456438,0.425425,Mega Drain / Confusion / Psybeam / Giga Drain / Psychic
+102,Exeggcute,Grass / Psychic,Chlorophyll,Ruins,1,19,1.120118,2.734415,0.890300,0.874973,1.097754,Mega Drain / Confusion / Psybeam / Giga Drain / Psychic
+103,Exeggutor,Grass / Psychic,Chlorophyll,Woodland,20,50,0.047804,0.063305,0.046629,0.047006,0.046011,Mega Drain / Terrain Pulse / Psybeam / Stomping Tantrum / Psychic
+103,Exeggutor,Grass / Psychic,Chlorophyll,Meadow,20,50,0.017223,0.032622,0.014165,0.017116,0.015953,Mega Drain / Terrain Pulse / Psybeam / Stomping Tantrum / Psychic
+103,Exeggutor,Grass / Psychic,Chlorophyll,Ruins,20,50,0.042004,0.102541,0.033386,0.032811,0.041166,Mega Drain / Terrain Pulse / Psybeam / Stomping Tantrum / Psychic
+104,Cubone,Ground,Rock Head,Desert,1,27,5.688999,5.277393,5.153273,6.429548,5.396149,Mud-Slap / False Swipe / Stomping Tantrum / Headbutt / Earthquake
+104,Cubone,Ground,Rock Head,Highlands,1,27,0.920415,0.726956,0.879140,1.473634,0.904347,Mud-Slap / False Swipe / Stomping Tantrum / Headbutt / Earthquake
+105,Marowak,Ground,Rock Head,Desert,28,50,0.339401,0.314844,0.307440,0.383581,0.321929,Mud-Slap / False Swipe / Stomping Tantrum / Headbutt / Earthquake
+105,Marowak,Ground,Rock Head,Highlands,28,50,0.054911,0.043370,0.052449,0.087916,0.053953,Mud-Slap / False Swipe / Stomping Tantrum / Headbutt / Earthquake
+106,Hitmonlee,Fighting,Limber,Highlands,20,50,0.112064,0.088509,0.107038,0.071768,0.110107,Rock Smash / Tackle / Low Sweep / Rock Slide / Dynamic Punch
+106,Hitmonlee,Fighting,Limber,Meadow,20,50,0.025834,0.019573,0.021248,0.025675,0.023930,Rock Smash / Tackle / Low Sweep / Rock Slide / Dynamic Punch
+107,Hitmonchan,Fighting,Keen Eye,Highlands,20,50,0.112064,0.088509,0.107038,0.071768,0.110107,Mach Punch / Tackle / Low Sweep / Fire Punch / Dynamic Punch
+107,Hitmonchan,Fighting,Keen Eye,Meadow,20,50,0.025834,0.019573,0.021248,0.025675,0.023930,Mach Punch / Tackle / Low Sweep / Fire Punch / Dynamic Punch
+108,Lickitung,Normal,Own Tempo,Meadow,1,19,0.984146,0.745641,0.809435,0.978081,0.911624,Terrain Pulse / Cut / Stomp / Fire Punch / Slam
+108,Lickitung,Normal,Own Tempo,Woodland,1,19,0.481861,0.255245,0.470017,0.473822,0.463796,Terrain Pulse / Cut / Stomp / Fire Punch / Slam
+109,Koffing,Poison,Levitate,Wetlands,1,34,1.557384,1.370578,0.790118,1.484762,1.533128,Acid Spray / Tackle / Sludge / Headbutt / Sludge Bomb
+109,Koffing,Poison,Levitate,Woodland,1,34,0.535401,0.283606,0.522242,0.526469,0.515328,Acid Spray / Tackle / Sludge / Headbutt / Sludge Bomb
+110,Weezing,Poison,Levitate,Wetlands,35,50,0.073002,0.064246,0.037037,0.069598,0.071865,Acid Spray / Tackle / Sludge / Headbutt / Sludge Bomb
+110,Weezing,Poison,Levitate,Woodland,35,50,0.025097,0.013294,0.024480,0.024678,0.024156,Acid Spray / Tackle / Sludge / Headbutt / Sludge Bomb
+111,Rhyhorn,Ground / Rock,Lightning Rod,Desert,1,41,5.171817,4.797630,4.684794,5.845044,4.905590,Smack Down / Tackle / Bulldoze / Crush Claw / Earthquake
+111,Rhyhorn,Ground / Rock,Lightning Rod,Highlands,1,41,0.836741,0.660869,0.799218,1.339667,0.822133,Smack Down / Tackle / Bulldoze / Crush Claw / Earthquake
+112,Rhydon,Ground / Rock,Lightning Rod,Desert,42,42,1.212145,1.124445,1.097999,1.369932,1.149748,Smack Down / Tackle / Bulldoze / Fire Punch / Earthquake
+112,Rhydon,Ground / Rock,Lightning Rod,Highlands,42,42,0.196111,0.154891,0.187317,0.313984,0.192688,Smack Down / Tackle / Bulldoze / Fire Punch / Earthquake
+113,Chansey,Normal,Natural Cure,Meadow,20,20,0.358803,0.271848,0.295107,0.356592,0.332363,Pound / Disarming Voice / Covet / Fire Punch / Hyper Voice
+113,Chansey,Normal,Natural Cure,Woodland,20,20,0.175678,0.093058,0.171360,0.172748,0.169092,Pound / Disarming Voice / Covet / Fire Punch / Hyper Voice
+114,Tangela,Grass,Chlorophyll,Woodland,1,19,0.892334,1.181691,0.870403,0.877448,0.858881,Mega Drain / Cut / Giga Drain / Slam / Energy Ball
+114,Tangela,Grass,Chlorophyll,Meadow,1,19,0.321488,0.608940,0.264415,0.319507,0.297797,Mega Drain / Cut / Giga Drain / Slam / Energy Ball
+115,Kangaskhan,Normal,Early Bird,Meadow,1,50,0.546748,0.414245,0.449686,0.543379,0.506458,Pound / Cut / Stomp / Crunch / Mega Punch
+115,Kangaskhan,Normal,Early Bird,Woodland,1,50,0.267700,0.141803,0.261121,0.263234,0.257664,Pound / Cut / Stomp / Crunch / Mega Punch
+116,Horsea,Water,Swift Swim,Wetlands,1,31,1.713122,1.507636,2.172824,1.633238,1.686441,Water Gun / Twister / Bubble Beam / Dragon Pulse / Surf
+117,Seadra,Water,Poison Point,Wetlands,32,35,0.511017,0.449721,0.648144,0.487187,0.503058,Water Gun / Twister / Bubble Beam / Dragon Pulse / Surf
+118,Goldeen,Water,Swift Swim,Wetlands,1,32,1.713122,1.507636,2.172824,1.633238,1.686441,Water Gun / Peck / Water Pulse / Horn Attack / Surf
+119,Seaking,Water,Swift Swim,Wetlands,33,50,0.102203,0.089944,0.129629,0.097437,0.100612,Water Gun / Peck / Water Pulse / Poison Jab / Surf
+120,Staryu,Water,Illuminate,Wetlands,1,19,1.557384,1.370578,1.975295,1.484762,1.533128,Water Gun / Tackle / Bubble Beam / Power Gem / Surf
+121,Starmie,Water / Psychic,Illuminate,Wetlands,20,50,0.058402,0.051397,0.074074,0.055679,0.057492,Water Gun / Tackle / Psybeam / Power Gem / Surf
+121,Starmie,Water / Psychic,Illuminate,Ruins,20,50,0.042004,0.041016,0.083466,0.032811,0.041166,Water Gun / Tackle / Psybeam / Power Gem / Surf
+122,Mr. Mime,Psychic / Fairy,Soundproof,Ruins,20,50,0.150016,0.146487,0.119237,0.117184,0.147021,Confusion / Pound / Psybeam / Fire Punch / Psychic
+122,Mr. Mime,Psychic / Fairy,Soundproof,Meadow,20,50,0.025834,0.019573,0.021248,0.025675,0.023930,Confusion / Pound / Psybeam / Fire Punch / Psychic
+123,Scyther,Bug / Flying,Swarm,Woodland,1,19,0.637382,0.844065,0.621716,0.626749,0.613486,Fury Cutter / Quick Attack / Wing Attack / Slash / Bug Buzz
+123,Scyther,Bug / Flying,Swarm,Meadow,1,19,0.229634,0.434957,0.188868,0.228219,0.212712,Fury Cutter / Quick Attack / Wing Attack / Slash / Bug Buzz
+123,Scyther,Bug / Flying,Swarm,Highlands,1,19,0.418370,0.826086,0.399609,0.267933,0.411067,Fury Cutter / Quick Attack / Wing Attack / Slash / Bug Buzz
+124,Jynx,Ice / Psychic,Oblivious,Snowfield,30,50,0.647165,0.548135,0.624805,0.647165,0.750894,Powder Snow / Pound / Avalanche / Brick Break / Psychic
+124,Jynx,Ice / Psychic,Oblivious,Ruins,30,50,0.063007,0.061524,0.050079,0.049217,0.154372,Powder Snow / Pound / Avalanche / Brick Break / Psychic
+125,Electabuzz,Electric,Static,Meadow,30,35,0.256288,0.194177,0.526976,0.254709,0.237402,Thunder Shock / Quick Attack / Shock Wave / Fire Punch / Thunderbolt
+125,Electabuzz,Electric,Static,Ruins,30,35,0.262528,0.256351,0.521660,0.205072,0.257286,Thunder Shock / Quick Attack / Shock Wave / Fire Punch / Thunderbolt
+126,Magmar,Fire,Flame Body,Volcanic,30,35,1.620570,1.694150,1.620570,1.620570,1.620570,Ember / Clear Smog / Flame Wheel / Thunder Punch / Flamethrower
+126,Magmar,Fire,Flame Body,Highlands,30,35,0.196111,0.387228,0.187317,0.125594,0.192688,Ember / Clear Smog / Flame Wheel / Thunder Punch / Flamethrower
+127,Pinsir,Bug,Hyper Cutter,Woodland,1,50,0.637382,0.844065,0.621716,0.626749,0.613486,Fury Cutter / Cut / Bug Bite / Brick Break / X-Scissor
+127,Pinsir,Bug,Hyper Cutter,Meadow,1,50,0.229634,0.434957,0.188868,0.228219,0.212712,Fury Cutter / Cut / Bug Bite / Brick Break / X-Scissor
+128,Tauros,Normal,Intimidate,Meadow,1,50,0.546748,0.414245,0.449686,0.543379,0.506458,Tackle / Payback / Horn Attack / Zen Headbutt / Raging Bull
+128,Tauros,Normal,Intimidate,Woodland,1,50,0.267700,0.141803,0.261121,0.263234,0.257664,Tackle / Payback / Horn Attack / Zen Headbutt / Raging Bull
+129,Magikarp,Water,Swift Swim,Wetlands,1,19,2.180337,1.918810,2.765413,2.078666,2.146379,Tackle / Hydro Pump
+130,Gyarados,Water / Flying,Intimidate,Wetlands,20,50,0.058402,0.051397,0.074074,0.055679,0.057492,Whirlpool / Tackle / Brine / Crunch / Aqua Tail
+130,Gyarados,Water / Flying,Intimidate,Highlands,20,50,0.031378,0.024783,0.074927,0.020095,0.030830,Whirlpool / Tackle / Brine / Crunch / Aqua Tail
+131,Lapras,Water / Ice,Water Absorb,Wetlands,1,50,0.622954,0.548231,0.790118,0.593905,0.613251,Water Gun / Rock Smash / Brine / Surf / Ice Beam
+131,Lapras,Water / Ice,Water Absorb,Snowfield,1,50,1.932867,1.637098,4.665209,1.932867,0.897068,Water Gun / Rock Smash / Brine / Surf / Ice Beam
+132,Ditto,Normal,Limber,Meadow,1,50,1.312194,0.994188,1.079247,1.304109,1.215499,Transform
+132,Ditto,Normal,Limber,Woodland,1,50,0.642481,0.340327,0.626690,0.631763,0.618394,Transform
+133,Eevee,Normal,Run Away,Meadow,1,9,1.093495,0.828490,0.899372,1.086757,1.012916,Tackle / Trailblaze / Swift / Shadow Ball / Hyper Voice
+133,Eevee,Normal,Run Away,Woodland,1,9,0.535401,0.283606,0.522242,0.526469,0.515328,Tackle / Trailblaze / Swift / Shadow Ball / Hyper Voice
+134,Vaporeon,Water,Water Absorb,Wetlands,20,50,0.058402,0.051397,0.074074,0.055679,0.057492,Water Gun / Tackle / Water Pulse / Surf / Muddy Water
+135,Jolteon,Electric,Volt Absorb,Meadow,20,50,0.041006,0.031068,0.084316,0.040753,0.037984,Thunder Shock / Tackle / Thunder Fang / Headbutt / Thunderbolt
+135,Jolteon,Electric,Volt Absorb,Ruins,20,50,0.042004,0.041016,0.083466,0.032811,0.041166,Thunder Shock / Tackle / Thunder Fang / Headbutt / Thunderbolt
+136,Flareon,Fire,Flash Fire,Volcanic,20,50,0.259291,0.271064,0.259291,0.259291,0.259291,Ember / Tackle / Fire Fang / Headbutt / Flamethrower
+136,Flareon,Fire,Flash Fire,Highlands,20,50,0.031378,0.061956,0.029971,0.020095,0.030830,Ember / Tackle / Fire Fang / Headbutt / Flamethrower
+137,Porygon,Normal,Trace,Meadow,1,19,0.874796,0.662792,0.719498,0.869406,0.810333,Tackle / Thunder Shock / Headbutt / Discharge / Tri Attack
+137,Porygon,Normal,Trace,Woodland,1,19,0.428320,0.226885,0.417793,0.421175,0.412263,Tackle / Thunder Shock / Headbutt / Discharge / Tri Attack
+138,Omanyte,Rock / Water,Swift Swim,Wetlands,1,39,1.557384,1.370578,0.790118,3.711904,1.533128,Water Gun / Mud Shot / Brine / Slam / Surf
+139,Omastar,Rock / Water,Swift Swim,Wetlands,40,50,0.073002,0.064246,0.037037,0.173996,0.071865,Water Gun / Mud Shot / Brine / Crunch / Surf
+140,Kabuto,Rock / Water,Swift Swim,Wetlands,1,39,1.557384,1.370578,0.790118,3.711904,1.533128,Aqua Jet / Scratch / Brine / Surf / Stone Edge
+141,Kabutops,Rock / Water,Swift Swim,Wetlands,40,50,0.073002,0.064246,0.037037,0.173996,0.071865,Aqua Jet / Scratch / Brine / Surf / Stone Edge
+142,Aerodactyl,Rock / Flying,Rock Head,Highlands,1,50,0.996120,0.786748,0.951450,1.594842,0.978730,Rock Throw / Twister / Wing Attack / Fly / Stone Edge
+142,Aerodactyl,Rock / Flying,Rock Head,Desert,1,50,1.086082,1.007502,0.983807,1.227459,1.030174,Rock Throw / Twister / Wing Attack / Fly / Stone Edge
+143,Snorlax,Normal,Immunity,Meadow,10,50,0.041006,0.031068,0.033726,0.040753,0.037984,Tackle / Water Gun / Headbutt / Crunch / Body Slam
+143,Snorlax,Normal,Immunity,Woodland,10,50,0.020078,0.010635,0.019584,0.019743,0.019325,Tackle / Water Gun / Headbutt / Crunch / Body Slam
+144,Articuno,Ice / Flying,Pressure,Snowfield,45,50,0.035954,0.030452,0.034711,0.035954,0.041716,Gust / Water Gun / Freeze-Dry / Fly / Ice Beam
+144,Articuno,Ice / Flying,Pressure,Highlands,45,50,0.002615,0.002065,0.002498,0.001675,0.006423,Gust / Water Gun / Freeze-Dry / Fly / Ice Beam
+145,Zapdos,Electric / Flying,Pressure,Meadow,45,50,0.003417,0.002589,0.007026,0.003396,0.003165,Thunder Shock / Twister / Pluck / Fly / Thunderbolt
+145,Zapdos,Electric / Flying,Pressure,Ruins,45,50,0.003500,0.003418,0.006955,0.002734,0.003430,Thunder Shock / Twister / Pluck / Fly / Thunderbolt
+145,Zapdos,Electric / Flying,Pressure,Highlands,45,50,0.002615,0.002065,0.006244,0.001675,0.002569,Thunder Shock / Twister / Pluck / Fly / Thunderbolt
+146,Moltres,Fire / Flying,Pressure,Volcanic,45,50,0.021608,0.022589,0.021608,0.021608,0.021608,Gust / Twister / Wing Attack / Fly / Heat Wave
+146,Moltres,Fire / Flying,Pressure,Highlands,45,50,0.002615,0.005163,0.002498,0.001675,0.002569,Gust / Twister / Wing Attack / Fly / Heat Wave
+147,Dratini,Dragon,Shed Skin,Highlands,1,29,2.191464,1.730846,2.093191,1.403461,2.153207,Twister / Water Gun / Dragon Breath / Slam / Dragon Rush
+147,Dratini,Dragon,Shed Skin,Ruins,1,29,1.232129,1.203143,0.979330,0.962470,1.207529,Twister / Water Gun / Dragon Breath / Slam / Dragon Rush
+148,Dragonair,Dragon,Shed Skin,Highlands,30,50,0.747090,0.590061,0.713588,0.478452,0.734048,Twister / Water Gun / Dragon Breath / Slam / Dragon Rush
+148,Dragonair,Dragon,Shed Skin,Ruins,30,50,0.420044,0.410162,0.333863,0.328115,0.411658,Twister / Water Gun / Dragon Breath / Slam / Dragon Rush
+149,Dragonite,Dragon / Flying,Inner Focus,Highlands,55,55,0.037355,0.029503,0.035679,0.023923,0.036702,Twister / Water Gun / Wing Attack / Fly / Dragon Rush
+149,Dragonite,Dragon / Flying,Inner Focus,Ruins,55,55,0.021002,0.020508,0.016693,0.016406,0.020583,Twister / Water Gun / Wing Attack / Fly / Dragon Rush
+150,Mewtwo,Psychic,Pressure,Ruins,45,50,0.008334,0.008138,0.006624,0.006510,0.008168,Confusion / Pay Day / Psycho Cut / Aura Sphere / Psychic
+150,Mewtwo,Psychic,Pressure,Meadow,45,50,0.001435,0.001087,0.001180,0.001426,0.001329,Confusion / Pay Day / Psycho Cut / Aura Sphere / Psychic
+151,Mew,Psychic,Synchronize,Ruins,45,50,0.008334,0.008138,0.006624,0.006510,0.008168,Confusion / Pound / Psybeam / Mega Punch / Psychic
+151,Mew,Psychic,Synchronize,Meadow,45,50,0.001435,0.001087,0.001180,0.001426,0.001329,Confusion / Pound / Psybeam / Mega Punch / Psychic
+152,Chikorita,Grass,Overgrow,Woodland,1,15,1.402240,1.856944,1.367775,1.378847,1.349669,Vine Whip / Cut / Magical Leaf / Giga Drain / Energy Ball
+152,Chikorita,Grass,Overgrow,Meadow,1,15,0.505195,0.956906,0.415510,0.502082,0.467967,Vine Whip / Cut / Magical Leaf / Giga Drain / Energy Ball
+153,Bayleef,Grass,Overgrow,Woodland,16,31,0.478036,0.633049,0.466287,0.470061,0.460115,Razor Leaf / Cut / Magical Leaf / Stomping Tantrum / Energy Ball
+153,Bayleef,Grass,Overgrow,Meadow,16,31,0.172225,0.326218,0.141651,0.171164,0.159534,Razor Leaf / Cut / Magical Leaf / Stomping Tantrum / Energy Ball
+154,Meganium,Grass,Overgrow,Woodland,32,50,0.047804,0.063305,0.046629,0.047006,0.046011,Razor Leaf / Cut / Magical Leaf / Stomping Tantrum / Petal Blizzard
+154,Meganium,Grass,Overgrow,Meadow,32,50,0.017223,0.032622,0.014165,0.017116,0.015953,Razor Leaf / Cut / Magical Leaf / Stomping Tantrum / Petal Blizzard
+155,Cyndaquil,Fire,Blaze,Volcanic,1,13,7.605877,7.951208,7.605877,7.605877,7.605877,Ember / Tackle / Flame Wheel / Crush Claw / Flamethrower
+155,Cyndaquil,Fire,Blaze,Highlands,1,13,0.920415,1.817389,0.879140,0.589453,0.904347,Ember / Tackle / Flame Wheel / Crush Claw / Flamethrower
+156,Quilava,Fire,Blaze,Volcanic,14,35,2.592913,2.710639,2.592913,2.592913,2.592913,Ember / Tackle / Flame Wheel / Brick Break / Flamethrower
+156,Quilava,Fire,Blaze,Highlands,14,35,0.313778,0.619564,0.299707,0.200950,0.308300,Ember / Tackle / Flame Wheel / Brick Break / Flamethrower
+157,Typhlosion,Fire,Blaze,Volcanic,36,50,0.259291,0.271064,0.259291,0.259291,0.259291,Ember / Tackle / Flame Wheel / Thunder Punch / Flamethrower
+157,Typhlosion,Fire,Blaze,Highlands,36,50,0.031378,0.061956,0.029971,0.020095,0.030830,Ember / Tackle / Flame Wheel / Thunder Punch / Flamethrower
+158,Totodile,Water,Torrent,Wetlands,1,17,1.713122,1.507636,2.172824,1.633238,1.686441,Water Gun / Scratch / Water Pulse / Surf / Aqua Tail
+159,Croconaw,Water,Torrent,Wetlands,18,29,0.584019,0.513967,0.740736,0.556786,0.574923,Water Gun / Scratch / Water Pulse / Surf / Aqua Tail
+160,Feraligatr,Water,Torrent,Wetlands,30,50,0.058402,0.051397,0.074074,0.055679,0.057492,Water Gun / Scratch / Water Pulse / Surf / Aqua Tail
+161,Sentret,Normal,Run Away,Meadow,1,14,1.530893,1.159886,1.259121,1.521460,1.418082,Scratch / Cut / Headbutt / Fire Punch / Hyper Voice
+161,Sentret,Normal,Run Away,Woodland,1,14,0.749561,0.397048,0.731138,0.737056,0.721460,Scratch / Cut / Headbutt / Fire Punch / Hyper Voice
+162,Furret,Normal,Run Away,Meadow,15,50,0.082012,0.062137,0.067453,0.081507,0.075969,Scratch / Cut / Headbutt / Fire Punch / Hyper Voice
+162,Furret,Normal,Run Away,Woodland,15,50,0.040155,0.021270,0.039168,0.039485,0.038650,Scratch / Cut / Headbutt / Fire Punch / Hyper Voice
+163,Hoothoot,Normal / Flying,Insomnia,Meadow,1,19,1.312194,0.994188,1.079247,1.304109,1.215499,Tackle / Confusion / Air Slash / Fly / Hyper Voice
+163,Hoothoot,Normal / Flying,Insomnia,Woodland,1,19,0.642481,0.340327,0.626690,0.631763,0.618394,Tackle / Confusion / Air Slash / Fly / Hyper Voice
+163,Hoothoot,Normal / Flying,Insomnia,Highlands,1,19,1.004089,0.793042,0.959062,0.643040,0.986560,Tackle / Confusion / Air Slash / Fly / Hyper Voice
+164,Noctowl,Normal / Flying,Insomnia,Meadow,20,50,0.071761,0.054370,0.059021,0.071318,0.066473,Tackle / Confusion / Air Slash / Fly / Hyper Voice
+164,Noctowl,Normal / Flying,Insomnia,Woodland,20,50,0.035136,0.018612,0.034272,0.034550,0.033818,Tackle / Confusion / Air Slash / Fly / Hyper Voice
+164,Noctowl,Normal / Flying,Insomnia,Highlands,20,50,0.054911,0.043370,0.052449,0.035166,0.053953,Tackle / Confusion / Air Slash / Fly / Hyper Voice
+165,Ledyba,Bug / Flying,Swarm,Woodland,1,17,1.529716,2.025757,1.492119,1.504196,1.472367,Struggle Bug / Tackle / Air Slash / Ice Punch / Bug Buzz
+165,Ledyba,Bug / Flying,Swarm,Meadow,1,17,0.551122,1.043897,0.453284,0.547726,0.510510,Struggle Bug / Tackle / Air Slash / Ice Punch / Bug Buzz
+165,Ledyba,Bug / Flying,Swarm,Highlands,1,17,1.004089,1.982606,0.959062,0.643040,0.986560,Struggle Bug / Tackle / Air Slash / Ice Punch / Bug Buzz
+166,Ledian,Bug / Flying,Swarm,Woodland,18,50,0.095607,0.126610,0.093257,0.094012,0.092023,Struggle Bug / Tackle / Air Slash / Ice Punch / Bug Buzz
+166,Ledian,Bug / Flying,Swarm,Meadow,18,50,0.034445,0.065244,0.028330,0.034233,0.031907,Struggle Bug / Tackle / Air Slash / Ice Punch / Bug Buzz
+166,Ledian,Bug / Flying,Swarm,Highlands,18,50,0.062756,0.123913,0.059941,0.040190,0.061660,Struggle Bug / Tackle / Air Slash / Ice Punch / Bug Buzz
+167,Spinarak,Bug / Poison,Swarm,Woodland,1,21,1.657192,2.194570,1.616462,1.629546,1.595064,Acid Spray / Shadow Sneak / Cross Poison / Giga Drain / Sludge Wave
+167,Spinarak,Bug / Poison,Swarm,Meadow,1,21,0.597048,1.130888,0.491057,0.593369,0.553052,Acid Spray / Shadow Sneak / Cross Poison / Giga Drain / Sludge Wave
+167,Spinarak,Bug / Poison,Swarm,Wetlands,1,21,0.850332,1.870839,0.431404,0.810680,0.837088,Acid Spray / Shadow Sneak / Cross Poison / Giga Drain / Sludge Wave
+168,Ariados,Bug / Poison,Swarm,Woodland,22,50,0.095607,0.126610,0.093257,0.094012,0.092023,Acid Spray / Shadow Sneak / Cross Poison / Giga Drain / Sludge Wave
+168,Ariados,Bug / Poison,Swarm,Meadow,22,50,0.034445,0.065244,0.028330,0.034233,0.031907,Acid Spray / Shadow Sneak / Cross Poison / Giga Drain / Sludge Wave
+168,Ariados,Bug / Poison,Swarm,Wetlands,22,50,0.049058,0.107933,0.024889,0.046770,0.048294,Acid Spray / Shadow Sneak / Cross Poison / Giga Drain / Sludge Wave
+169,Crobat,Poison / Flying,Inner Focus,Wetlands,23,50,0.058402,0.051397,0.029629,0.055679,0.057492,Poison Fang / Twister / Venoshock / Fly / Sludge Bomb
+169,Crobat,Poison / Flying,Inner Focus,Woodland,23,50,0.020078,0.010635,0.019584,0.019743,0.019325,Poison Fang / Twister / Venoshock / Fly / Sludge Bomb
+169,Crobat,Poison / Flying,Inner Focus,Highlands,23,50,0.031378,0.024783,0.029971,0.020095,0.030830,Poison Fang / Twister / Venoshock / Fly / Sludge Bomb
+170,Chinchou,Water / Electric,Volt Absorb,Wetlands,1,26,1.557384,1.370578,1.975295,1.484762,1.533128,Water Gun / Icy Wind / Bubble Beam / Facade / Surf
+170,Chinchou,Water / Electric,Volt Absorb,Meadow,1,26,0.459268,0.347966,0.944341,0.456438,0.425425,Water Gun / Icy Wind / Bubble Beam / Facade / Surf
+171,Lanturn,Water / Electric,Volt Absorb,Wetlands,27,50,0.087603,0.077095,0.111110,0.083518,0.086238,Water Gun / Icy Wind / Bubble Beam / Facade / Surf
+171,Lanturn,Water / Electric,Volt Absorb,Meadow,27,50,0.025834,0.019573,0.053119,0.025675,0.023930,Water Gun / Icy Wind / Bubble Beam / Facade / Surf
+172,Pichu,Electric,Static,Meadow,1,9,1.530893,1.159886,3.147803,1.521460,1.418082,Thunder Shock / Echoed Voice / Shock Wave / Mega Punch / Thunderbolt
+172,Pichu,Electric,Static,Ruins,1,9,1.568165,1.531272,3.116051,1.224962,1.536856,Thunder Shock / Echoed Voice / Shock Wave / Mega Punch / Thunderbolt
+173,Cleffa,Fairy,Cute Charm,Meadow,1,9,1.530893,1.159886,1.259121,1.521460,3.545206,Disarming Voice / Pound / Draining Kiss / Mega Punch / Play Rough
+173,Cleffa,Fairy,Cute Charm,Woodland,1,9,0.749561,0.397048,0.731138,0.737056,1.803649,Disarming Voice / Pound / Draining Kiss / Mega Punch / Play Rough
+174,Igglybuff,Normal / Fairy,Cute Charm,Meadow,1,9,1.530893,1.159886,1.259121,1.521460,1.418082,Pound / Trailblaze / Headbutt / Shadow Ball / Hyper Voice
+174,Igglybuff,Normal / Fairy,Cute Charm,Woodland,1,9,0.749561,0.397048,0.731138,0.737056,0.721460,Pound / Trailblaze / Headbutt / Shadow Ball / Hyper Voice
+175,Togepi,Fairy,Hustle,Meadow,1,9,1.421544,1.077037,1.169184,1.412784,3.291977,Draining Kiss / Pound / Dazzling Gleam / Mystical Fire / Play Rough
+175,Togepi,Fairy,Hustle,Woodland,1,9,0.696021,0.368688,0.678914,0.684409,1.674817,Draining Kiss / Pound / Dazzling Gleam / Mystical Fire / Play Rough
+176,Togetic,Fairy / Flying,Hustle,Meadow,10,35,0.410061,0.310684,0.337265,0.407534,0.949609,Fairy Wind / Pound / Air Cutter / Fly / Play Rough
+176,Togetic,Fairy / Flying,Hustle,Woodland,10,35,0.200775,0.106352,0.195841,0.197426,0.483120,Fairy Wind / Pound / Air Cutter / Fly / Play Rough
+176,Togetic,Fairy / Flying,Hustle,Highlands,10,35,0.313778,0.247826,0.299707,0.200950,0.770750,Fairy Wind / Pound / Air Cutter / Fly / Play Rough
+177,Natu,Psychic / Flying,Synchronize,Ruins,1,24,2.933641,2.864625,2.331739,2.291595,2.875070,Peck / Quick Attack / Air Cutter / Giga Drain / Psychic
+177,Natu,Psychic / Flying,Synchronize,Meadow,1,24,0.505195,0.382762,0.415510,0.502082,0.467967,Peck / Quick Attack / Air Cutter / Giga Drain / Psychic
+177,Natu,Psychic / Flying,Synchronize,Highlands,1,24,0.920415,0.726956,0.879140,0.589453,0.904347,Peck / Quick Attack / Air Cutter / Giga Drain / Psychic
+178,Xatu,Psychic / Flying,Synchronize,Ruins,25,50,0.150016,0.146487,0.119237,0.117184,0.147021,Peck / Twister / Air Slash / Fly / Psychic
+178,Xatu,Psychic / Flying,Synchronize,Meadow,25,50,0.025834,0.019573,0.021248,0.025675,0.023930,Peck / Twister / Air Slash / Fly / Psychic
+178,Xatu,Psychic / Flying,Synchronize,Highlands,25,50,0.047067,0.037174,0.044956,0.030143,0.046245,Peck / Twister / Air Slash / Fly / Psychic
+179,Mareep,Electric,Static,Meadow,1,14,1.312194,0.994188,2.698117,1.304109,1.215499,Thunder Shock / Tackle / Shock Wave / Power Gem / Thunderbolt
+179,Mareep,Electric,Static,Ruins,1,14,1.344141,1.312519,2.670901,1.049967,1.317305,Thunder Shock / Tackle / Shock Wave / Power Gem / Thunderbolt
+180,Flaaffy,Electric,Static,Meadow,15,29,0.461318,0.349519,0.948557,0.458476,0.427324,Thunder Shock / Tackle / Shock Wave / Power Gem / Thunderbolt
+180,Flaaffy,Electric,Static,Ruins,15,29,0.472550,0.461433,0.938989,0.369129,0.463115,Thunder Shock / Tackle / Shock Wave / Power Gem / Thunderbolt
+181,Ampharos,Electric,Static,Meadow,30,50,0.051258,0.038835,0.105395,0.050942,0.047480,Thunder Shock / Tackle / Thunder Punch / Fire Punch / Thunderbolt
+181,Ampharos,Electric,Static,Ruins,30,50,0.052506,0.051270,0.104332,0.041014,0.051457,Thunder Shock / Tackle / Thunder Punch / Fire Punch / Thunderbolt
+182,Bellossom,Grass,Chlorophyll,Woodland,36,50,0.059755,0.079131,0.058286,0.058758,0.057514,Mega Drain / Cut / Magical Leaf / Drain Punch / Leaf Blade
+182,Bellossom,Grass,Chlorophyll,Meadow,36,50,0.021528,0.040777,0.017706,0.021396,0.019942,Mega Drain / Cut / Magical Leaf / Drain Punch / Leaf Blade
+183,Marill,Water / Fairy,Thick Fat,Wetlands,10,17,0.949031,0.835196,1.203695,0.904777,0.934250,Water Gun / Tackle / Bubble Beam / Surf / Aqua Tail
+183,Marill,Water / Fairy,Thick Fat,Meadow,10,17,0.279866,0.212042,0.575458,0.278142,0.259243,Water Gun / Tackle / Bubble Beam / Surf / Aqua Tail
+184,Azumarill,Water / Fairy,Thick Fat,Wetlands,18,50,0.116804,0.102793,0.148147,0.111357,0.114985,Water Gun / Tackle / Bubble Beam / Surf / Aqua Tail
+184,Azumarill,Water / Fairy,Thick Fat,Meadow,18,50,0.034445,0.026097,0.070826,0.034233,0.031907,Water Gun / Tackle / Bubble Beam / Surf / Aqua Tail
+185,Sudowoodo,Rock,Sturdy,Highlands,20,50,0.149418,0.118012,0.142718,0.239226,0.146810,Rock Throw / Rock Smash / Rock Tomb / Slam / Stone Edge
+185,Sudowoodo,Rock,Sturdy,Desert,20,50,0.162912,0.151125,0.147571,0.184119,0.154526,Rock Throw / Rock Smash / Rock Tomb / Slam / Stone Edge
+186,Politoed,Water,Water Absorb,Wetlands,36,50,0.073002,0.064246,0.092592,0.069598,0.071865,Water Gun / Pound / Bubble Beam / Ice Punch / Surf
+187,Hoppip,Grass / Flying,Chlorophyll,Woodland,1,17,1.657192,2.194570,1.616462,1.629546,1.595064,Mega Drain / Tackle / Giga Drain / Headbutt / Energy Ball
+187,Hoppip,Grass / Flying,Chlorophyll,Meadow,1,17,0.597048,1.130888,0.491057,0.593369,0.553052,Mega Drain / Tackle / Giga Drain / Headbutt / Energy Ball
+187,Hoppip,Grass / Flying,Chlorophyll,Highlands,1,17,1.087763,2.147823,1.038984,0.696627,1.068774,Mega Drain / Tackle / Giga Drain / Headbutt / Energy Ball
+188,Skiploom,Grass / Flying,Chlorophyll,Woodland,18,26,0.597545,0.791311,0.582859,0.587577,0.575143,Mega Drain / Tackle / Giga Drain / Headbutt / Energy Ball
+188,Skiploom,Grass / Flying,Chlorophyll,Meadow,18,26,0.215282,0.407772,0.177064,0.213955,0.199418,Mega Drain / Tackle / Giga Drain / Headbutt / Energy Ball
+188,Skiploom,Grass / Flying,Chlorophyll,Highlands,18,26,0.392222,0.774455,0.374634,0.251188,0.385375,Mega Drain / Tackle / Giga Drain / Headbutt / Energy Ball
+189,Jumpluff,Grass / Flying,Chlorophyll,Woodland,27,50,0.071705,0.094957,0.069943,0.070509,0.069017,Mega Drain / Tackle / Giga Drain / Headbutt / Energy Ball
+189,Jumpluff,Grass / Flying,Chlorophyll,Meadow,27,50,0.025834,0.048933,0.021248,0.025675,0.023930,Mega Drain / Tackle / Giga Drain / Headbutt / Energy Ball
+189,Jumpluff,Grass / Flying,Chlorophyll,Highlands,27,50,0.047067,0.092935,0.044956,0.030143,0.046245,Mega Drain / Tackle / Giga Drain / Headbutt / Energy Ball
+190,Aipom,Normal,Run Away,Meadow,1,19,0.984146,0.745641,0.809435,0.978081,0.911624,Scratch / Cut / Swift / Fire Punch / Body Slam
+190,Aipom,Normal,Run Away,Woodland,1,19,0.481861,0.255245,0.470017,0.473822,0.463796,Scratch / Cut / Swift / Fire Punch / Body Slam
+191,Sunkern,Grass,Chlorophyll,Woodland,1,19,1.912145,2.532196,1.865148,1.880246,1.840458,Mega Drain / Cut / Razor Leaf / Giga Drain / Energy Ball
+191,Sunkern,Grass,Chlorophyll,Meadow,1,19,0.688902,1.304871,0.566605,0.684657,0.638137,Mega Drain / Cut / Razor Leaf / Giga Drain / Energy Ball
+192,Sunflora,Grass,Chlorophyll,Woodland,20,50,0.083656,0.110784,0.081600,0.082261,0.080520,Mega Drain / Cut / Razor Leaf / Giga Drain / Petal Blizzard
+192,Sunflora,Grass,Chlorophyll,Meadow,20,50,0.030139,0.057088,0.024789,0.029954,0.027918,Mega Drain / Cut / Razor Leaf / Giga Drain / Petal Blizzard
+193,Yanma,Bug / Flying,Speed Boost,Woodland,1,19,1.019811,1.350504,0.994746,1.002798,0.981578,Struggle Bug / Tackle / Wing Attack / Giga Drain / Bug Buzz
+193,Yanma,Bug / Flying,Speed Boost,Meadow,1,19,0.367414,0.695931,0.302189,0.365150,0.340340,Struggle Bug / Tackle / Wing Attack / Giga Drain / Bug Buzz
+193,Yanma,Bug / Flying,Speed Boost,Highlands,1,19,0.669393,1.321737,0.639375,0.428693,0.657707,Struggle Bug / Tackle / Wing Attack / Giga Drain / Bug Buzz
+194,Wooper,Water / Ground,Damp,Wetlands,1,19,2.180337,1.918810,2.765413,2.078666,2.146379,Water Gun / Rock Smash / Mud Shot / Surf / Earthquake
+194,Wooper,Water / Ground,Damp,Desert,1,19,3.041029,2.821006,6.886647,1.374754,2.884487,Water Gun / Rock Smash / Mud Shot / Surf / Earthquake
+195,Quagsire,Water / Ground,Damp,Wetlands,20,50,0.102203,0.089944,0.129629,0.097437,0.100612,Water Gun / Rock Smash / Mud Shot / Surf / Earthquake
+195,Quagsire,Water / Ground,Damp,Desert,20,50,0.142548,0.132235,0.322812,0.064442,0.135210,Water Gun / Rock Smash / Mud Shot / Surf / Earthquake
+196,Espeon,Psychic,Synchronize,Ruins,10,50,0.100011,0.097658,0.079491,0.078123,0.098014,Confusion / Tackle / Psybeam / Headbutt / Psychic
+196,Espeon,Psychic,Synchronize,Meadow,10,50,0.017223,0.013049,0.014165,0.017116,0.015953,Confusion / Tackle / Psybeam / Headbutt / Psychic
+197,Umbreon,Dark,Synchronize,Woodland,10,50,0.047804,0.025322,0.046629,0.047006,0.046011,Snarl / Tackle / Bite / Headbutt / Foul Play
+197,Umbreon,Dark,Synchronize,Ruins,10,50,0.042004,0.041016,0.033386,0.032811,0.041166,Snarl / Tackle / Bite / Headbutt / Foul Play
+198,Murkrow,Dark / Flying,Insomnia,Woodland,1,19,1.019811,0.540202,0.994746,1.002798,0.981578,Gust / Quick Attack / Wing Attack / Fly / Foul Play
+198,Murkrow,Dark / Flying,Insomnia,Ruins,1,19,0.896094,0.875013,0.712240,0.699978,0.878203,Gust / Quick Attack / Wing Attack / Fly / Foul Play
+198,Murkrow,Dark / Flying,Insomnia,Highlands,1,19,0.669393,0.528695,0.639375,0.428693,0.657707,Gust / Quick Attack / Wing Attack / Fly / Foul Play
+199,Slowking,Water / Psychic,Oblivious,Wetlands,20,50,0.073002,0.064246,0.092592,0.069598,0.071865,Water Gun / Tackle / Water Pulse / Headbutt / Surf
+199,Slowking,Water / Psychic,Oblivious,Ruins,20,50,0.052506,0.051270,0.104332,0.041014,0.051457,Water Gun / Tackle / Water Pulse / Headbutt / Surf
+200,Misdreavus,Ghost,Levitate,Ruins,1,19,1.866863,1.822943,1.483834,1.458288,1.829590,Shadow Sneak / Confusion / Hex / Power Gem / Shadow Ball
+201,Unown,Psychic,Levitate,Ruins,1,50,2.666947,2.604205,2.119763,2.083268,2.613700,Hidden Power
+201,Unown,Psychic,Levitate,Meadow,1,50,0.459268,0.347966,0.377736,0.456438,0.425425,Hidden Power
+202,Wobbuffet,Psychic,Shadow Tag,Ruins,15,50,0.200021,0.195315,0.158982,0.156245,0.196028,Counter / Mirror Coat
+202,Wobbuffet,Psychic,Shadow Tag,Meadow,15,50,0.034445,0.026097,0.028330,0.034233,0.031907,Counter / Mirror Coat
+203,Girafarig,Normal / Psychic,Inner Focus,Meadow,1,50,0.656097,0.497094,0.539623,0.652054,0.607750,Tackle / Rock Smash / Stomp / Crunch / Psychic
+203,Girafarig,Normal / Psychic,Inner Focus,Woodland,1,50,0.321240,0.170164,0.313345,0.315881,0.309197,Tackle / Rock Smash / Stomp / Crunch / Psychic
+203,Girafarig,Normal / Psychic,Inner Focus,Ruins,1,50,0.672071,0.656260,0.534180,0.524984,0.658652,Tackle / Rock Smash / Stomp / Crunch / Psychic
+204,Pineco,Bug,Sturdy,Woodland,1,30,1.529716,2.025757,1.492119,1.504196,1.472367,Struggle Bug / Tackle / Bug Bite / Rock Slide / Bug Buzz
+204,Pineco,Bug,Sturdy,Meadow,1,30,0.551122,1.043897,0.453284,0.547726,0.510510,Struggle Bug / Tackle / Bug Bite / Rock Slide / Bug Buzz
+205,Forretress,Bug / Steel,Sturdy,Woodland,31,50,0.071705,0.094957,0.069943,0.070509,0.069017,Struggle Bug / Tackle / Bug Bite / Rock Slide / Bug Buzz
+205,Forretress,Bug / Steel,Sturdy,Meadow,31,50,0.025834,0.048933,0.021248,0.025675,0.023930,Struggle Bug / Tackle / Bug Bite / Rock Slide / Bug Buzz
+205,Forretress,Bug / Steel,Sturdy,Ruins,31,50,0.063007,0.153811,0.050079,0.049217,0.061749,Struggle Bug / Tackle / Bug Bite / Rock Slide / Bug Buzz
+206,Dunsparce,Normal,Serene Grace,Meadow,1,50,0.874796,0.662792,0.719498,0.869406,0.810333,Terrain Pulse / Rock Smash / Headbutt / Air Slash / Hyper Drill
+206,Dunsparce,Normal,Serene Grace,Woodland,1,50,0.428320,0.226885,0.417793,0.421175,0.412263,Terrain Pulse / Rock Smash / Headbutt / Air Slash / Hyper Drill
+207,Gligar,Ground / Flying,Hyper Cutter,Desert,1,19,3.620272,3.358341,3.279356,4.091530,3.433913,Sand Tomb / Quick Attack / Acrobatics / Slash / High Horsepower
+207,Gligar,Ground / Flying,Hyper Cutter,Highlands,1,19,0.585719,0.462608,0.559453,0.937767,0.575493,Sand Tomb / Quick Attack / Acrobatics / Slash / High Horsepower
+208,Steelix,Steel / Ground,Rock Head,Ruins,20,50,0.125013,0.122072,0.099364,0.244133,0.122517,Sand Tomb / Tackle / Bulldoze / Rock Slide / Iron Tail
+208,Steelix,Steel / Ground,Rock Head,Highlands,20,50,0.039222,0.030978,0.037463,0.062797,0.038538,Sand Tomb / Tackle / Bulldoze / Rock Slide / Iron Tail
+208,Steelix,Steel / Ground,Rock Head,Desert,20,50,0.101820,0.094453,0.092232,0.115074,0.096579,Sand Tomb / Tackle / Bulldoze / Rock Slide / Iron Tail
+209,Snubbull,Fairy,Intimidate,Meadow,1,22,1.202845,0.911339,0.989310,1.195433,2.785519,Tackle / Payback / Thunder Fang / Headbutt / Play Rough
+209,Snubbull,Fairy,Intimidate,Woodland,1,22,0.588941,0.311967,0.574466,0.579116,1.417153,Tackle / Payback / Thunder Fang / Headbutt / Play Rough
+210,Granbull,Fairy,Intimidate,Meadow,23,50,0.071761,0.054370,0.059021,0.071318,0.166182,Tackle / Payback / Thunder Fang / Headbutt / Play Rough
+210,Granbull,Fairy,Intimidate,Woodland,23,50,0.035136,0.018612,0.034272,0.034550,0.084546,Tackle / Payback / Thunder Fang / Headbutt / Play Rough
+211,Qwilfish,Water / Poison,Poison Point,Wetlands,1,50,1.090169,0.959405,1.382706,1.039333,1.073190,Water Gun / Tackle / Brine / Surf / Aqua Tail
+212,Scizor,Bug / Steel,Swarm,Woodland,20,50,0.059755,0.079131,0.058286,0.058758,0.057514,Fury Cutter / Cut / Steel Wing / Air Slash / Bug Buzz
+212,Scizor,Bug / Steel,Swarm,Meadow,20,50,0.021528,0.040777,0.017706,0.021396,0.019942,Fury Cutter / Cut / Steel Wing / Air Slash / Bug Buzz
+212,Scizor,Bug / Steel,Swarm,Ruins,20,50,0.052506,0.128176,0.041733,0.041014,0.051457,Fury Cutter / Cut / Steel Wing / Air Slash / Bug Buzz
+213,Shuckle,Bug / Rock,Sturdy,Woodland,1,50,0.637382,0.844065,0.621716,0.626749,0.613486,Rock Throw / Acid / Bug Bite / Rock Slide / Stone Edge
+213,Shuckle,Bug / Rock,Sturdy,Meadow,1,50,0.229634,0.434957,0.188868,0.228219,0.212712,Rock Throw / Acid / Bug Bite / Rock Slide / Stone Edge
+213,Shuckle,Bug / Rock,Sturdy,Highlands,1,50,0.418370,0.826086,0.399609,0.267933,0.411067,Rock Throw / Acid / Bug Bite / Rock Slide / Stone Edge
+214,Heracross,Bug / Fighting,Swarm,Woodland,1,50,0.637382,0.844065,0.621716,0.626749,0.613486,Fury Cutter / Cut / Upper Hand / Night Slash / Bug Buzz
+214,Heracross,Bug / Fighting,Swarm,Meadow,1,50,0.229634,0.434957,0.188868,0.228219,0.212712,Fury Cutter / Cut / Upper Hand / Night Slash / Bug Buzz
+214,Heracross,Bug / Fighting,Swarm,Highlands,1,50,0.418370,0.826086,0.399609,0.267933,0.411067,Fury Cutter / Cut / Upper Hand / Night Slash / Bug Buzz
+215,Sneasel,Dark / Ice,Inner Focus,Snowfield,1,19,8.053614,6.821241,7.775348,8.053614,3.737781,Ice Shard / Scratch / Knock Off / Slash / Foul Play
+216,Teddiursa,Normal,Pickup,Meadow,1,29,1.093495,0.828490,0.899372,1.086757,1.012916,Scratch / Cut / Slash / Fire Punch / Hyper Voice
+216,Teddiursa,Normal,Pickup,Woodland,1,29,0.535401,0.283606,0.522242,0.526469,0.515328,Scratch / Cut / Slash / Fire Punch / Hyper Voice
+217,Ursaring,Normal,Guts,Meadow,30,50,0.051258,0.038835,0.042158,0.050942,0.047480,Scratch / Cut / Slash / Fire Punch / Hyper Voice
+217,Ursaring,Normal,Guts,Woodland,30,50,0.025097,0.013294,0.024480,0.024678,0.024156,Scratch / Cut / Slash / Fire Punch / Hyper Voice
+218,Slugma,Fire,Magma Armor,Volcanic,1,37,8.988764,9.396883,8.988764,8.988764,8.988764,Ember / Rock Throw / Incinerate / Rock Slide / Flamethrower
+218,Slugma,Fire,Magma Armor,Highlands,1,37,1.087763,2.147823,1.038984,0.696627,1.068774,Ember / Rock Throw / Incinerate / Rock Slide / Flamethrower
+219,Magcargo,Fire / Rock,Magma Armor,Volcanic,38,50,0.453760,0.474362,0.453760,0.453760,0.453760,Ember / Clear Smog / Ancient Power / Stomping Tantrum / Flamethrower
+219,Magcargo,Fire / Rock,Magma Armor,Highlands,38,50,0.054911,0.108424,0.052449,0.035166,0.053953,Ember / Clear Smog / Ancient Power / Stomping Tantrum / Flamethrower
+220,Swinub,Ice / Ground,Oblivious,Snowfield,1,32,14.956712,12.668019,14.439932,14.956712,17.353985,Powder Snow / Tackle / Ice Fang / Rock Slide / Earthquake
+220,Swinub,Ice / Ground,Oblivious,Desert,1,32,2.823812,2.619506,2.557897,1.276558,6.696131,Powder Snow / Tackle / Ice Fang / Rock Slide / Earthquake
+221,Piloswine,Ice / Ground,Oblivious,Snowfield,33,35,3.775132,3.197457,3.644694,3.775132,4.380212,Powder Snow / Tackle / Ice Fang / Rock Slide / Earthquake
+221,Piloswine,Ice / Ground,Oblivious,Desert,33,35,0.712741,0.661173,0.645623,0.322208,1.690129,Powder Snow / Tackle / Ice Fang / Rock Slide / Earthquake
+222,Corsola,Water / Rock,Hustle,Wetlands,1,50,1.245907,1.096463,1.580236,1.187809,1.226502,Water Gun / Tackle / Bubble Beam / Stomping Tantrum / Surf
+222,Corsola,Water / Rock,Hustle,Highlands,1,50,0.669393,0.528695,1.598437,0.428693,0.657707,Water Gun / Tackle / Bubble Beam / Stomping Tantrum / Surf
+223,Remoraid,Water,Hustle,Wetlands,1,24,1.713122,1.507636,2.172824,1.633238,1.686441,Water Gun / Charge Beam / Bubble Beam / Psybeam / Surf
+224,Octillery,Water,Suction Cups,Wetlands,25,50,0.087603,0.077095,0.111110,0.083518,0.086238,Water Gun / Payback / Bubble Beam / Psybeam / Surf
+225,Delibird,Ice / Flying,Vital Spirit,Snowfield,1,50,11.505163,9.744630,11.107640,11.505163,13.349219,Ice Shard / Quick Attack / Aurora Beam / Fly / Ice Beam
+225,Delibird,Ice / Flying,Vital Spirit,Highlands,1,50,0.836741,0.660869,0.799218,0.535867,2.055334,Ice Shard / Quick Attack / Aurora Beam / Fly / Ice Beam
+226,Mantine,Water / Flying,Swift Swim,Wetlands,20,50,0.073002,0.064246,0.092592,0.069598,0.071865,Water Gun / Tackle / Bubble Beam / Headbutt / Surf
+226,Mantine,Water / Flying,Swift Swim,Highlands,20,50,0.039222,0.030978,0.093658,0.025119,0.038538,Water Gun / Tackle / Bubble Beam / Headbutt / Surf
+227,Skarmory,Steel / Flying,Keen Eye,Ruins,1,50,1.600168,1.562523,1.271858,3.124902,1.568220,Peck / Payback / Wing Attack / Fly / Drill Peck
+227,Skarmory,Steel / Flying,Keen Eye,Highlands,1,50,0.502045,0.396521,0.479531,0.803800,0.493280,Peck / Payback / Wing Attack / Fly / Drill Peck
+228,Houndour,Dark / Fire,Early Bird,Volcanic,1,23,6.914434,2.891349,6.914434,6.914434,6.914434,Ember / Rock Smash / Fire Fang / Headbutt / Foul Play
+228,Houndour,Dark / Fire,Early Bird,Highlands,1,23,0.836741,0.660869,0.799218,0.535867,0.822133,Ember / Rock Smash / Fire Fang / Headbutt / Foul Play
+229,Houndoom,Dark / Fire,Early Bird,Volcanic,24,50,0.324114,0.135532,0.324114,0.324114,0.324114,Ember / Rock Smash / Fire Fang / Thunder Fang / Foul Play
+229,Houndoom,Dark / Fire,Early Bird,Highlands,24,50,0.039222,0.030978,0.037463,0.025119,0.038538,Ember / Rock Smash / Fire Fang / Thunder Fang / Foul Play
+230,Kingdra,Water / Dragon,Swift Swim,Wetlands,36,50,0.058402,0.051397,0.074074,0.055679,0.057492,Water Gun / Weather Ball / Bubble Beam / Surf / Dragon Pulse
+230,Kingdra,Water / Dragon,Swift Swim,Highlands,36,50,0.031378,0.024783,0.074927,0.020095,0.030830,Water Gun / Weather Ball / Bubble Beam / Surf / Dragon Pulse
+231,Phanpy,Ground,Pickup,Desert,1,24,5.171817,4.797630,4.684794,5.845044,4.905590,Sand Tomb / Tackle / Bulldoze / Slam / High Horsepower
+231,Phanpy,Ground,Pickup,Highlands,1,24,0.836741,0.660869,0.799218,1.339667,0.822133,Sand Tomb / Tackle / Bulldoze / Slam / High Horsepower
+232,Donphan,Ground,Sturdy,Desert,25,50,0.242429,0.224889,0.219600,0.273986,0.229950,Sand Tomb / Rapid Spin / Bulldoze / Slam / Earthquake
+232,Donphan,Ground,Sturdy,Highlands,25,50,0.039222,0.030978,0.037463,0.062797,0.038538,Sand Tomb / Rapid Spin / Bulldoze / Slam / Earthquake
+233,Porygon2,Normal,Trace,Meadow,20,35,0.256288,0.194177,0.210790,0.254709,0.237402,Tackle / Thunder Shock / Swift / Discharge / Tri Attack
+233,Porygon2,Normal,Trace,Woodland,20,35,0.125485,0.066470,0.122400,0.123391,0.120780,Tackle / Thunder Shock / Swift / Discharge / Tri Attack
+234,Stantler,Normal,Intimidate,Meadow,1,50,0.656097,0.497094,0.539623,0.652054,0.607750,Tackle / Charge Beam / Stomp / Zen Headbutt / Take Down
+234,Stantler,Normal,Intimidate,Woodland,1,50,0.321240,0.170164,0.313345,0.315881,0.309197,Tackle / Charge Beam / Stomp / Zen Headbutt / Take Down
+235,Smeargle,Normal,Own Tempo,Meadow,1,50,1.421544,1.077037,1.169184,1.412784,1.316791,False Swipe / Flamethrower / Iron Tail
+235,Smeargle,Normal,Own Tempo,Woodland,1,50,0.696021,0.368688,0.678914,0.684409,0.669927,False Swipe / Flamethrower / Iron Tail
+236,Tyrogue,Fighting,Guts,Highlands,1,19,2.789136,2.202896,2.664061,1.786223,2.740445,Mach Punch / Tackle / Low Sweep / Rock Slide / Brick Break
+236,Tyrogue,Fighting,Guts,Meadow,1,19,0.642975,0.487152,0.528831,0.639013,0.595595,Mach Punch / Tackle / Low Sweep / Rock Slide / Brick Break
+237,Hitmontop,Fighting,Intimidate,Highlands,20,50,0.112064,0.088509,0.107038,0.071768,0.110107,Rock Smash / Tackle / Low Sweep / Rock Slide / Brick Break
+237,Hitmontop,Fighting,Intimidate,Meadow,20,50,0.025834,0.019573,0.021248,0.025675,0.023930,Rock Smash / Tackle / Low Sweep / Rock Slide / Brick Break
+238,Smoochum,Ice / Psychic,Oblivious,Snowfield,1,29,12.655679,10.719093,12.218404,12.655679,14.684141,Powder Snow / Pound / Avalanche / Ice Punch / Psychic
+238,Smoochum,Ice / Psychic,Oblivious,Ruins,1,29,1.232129,1.203143,0.979330,0.962470,3.018824,Powder Snow / Pound / Avalanche / Ice Punch / Psychic
+239,Elekid,Electric,Static,Meadow,1,29,0.984146,0.745641,2.023588,0.978081,0.911624,Thunder Shock / Quick Attack / Shock Wave / Fire Punch / Thunderbolt
+239,Elekid,Electric,Static,Ruins,1,29,1.008106,0.984389,2.003176,0.787475,0.987979,Thunder Shock / Quick Attack / Shock Wave / Fire Punch / Thunderbolt
+240,Magby,Fire,Flame Body,Volcanic,1,29,6.222990,6.505534,6.222990,6.222990,6.222990,Ember / Clear Smog / Flame Wheel / Thunder Punch / Flamethrower
+240,Magby,Fire,Flame Body,Highlands,1,29,0.753067,1.486954,0.719297,0.482280,0.739920,Ember / Clear Smog / Flame Wheel / Thunder Punch / Flamethrower
+241,Miltank,Normal,Thick Fat,Meadow,1,50,0.546748,0.414245,0.449686,0.543379,0.506458,Tackle / Rock Smash / Stomp / Zen Headbutt / Body Slam
+241,Miltank,Normal,Thick Fat,Woodland,1,50,0.267700,0.141803,0.261121,0.263234,0.257664,Tackle / Rock Smash / Stomp / Zen Headbutt / Body Slam
+242,Blissey,Normal,Natural Cure,Meadow,21,50,0.041006,0.031068,0.033726,0.040753,0.037984,Pound / Disarming Voice / Covet / Fire Punch / Hyper Voice
+242,Blissey,Normal,Natural Cure,Woodland,21,50,0.020078,0.010635,0.019584,0.019743,0.019325,Pound / Disarming Voice / Covet / Fire Punch / Hyper Voice
+243,Raikou,Electric,Pressure,Meadow,45,50,0.003417,0.002589,0.007026,0.003396,0.003165,Thunder Shock / Quick Attack / Spark / Crunch / Thunderbolt
+243,Raikou,Electric,Pressure,Ruins,45,50,0.003500,0.003418,0.006955,0.002734,0.003430,Thunder Shock / Quick Attack / Spark / Crunch / Thunderbolt
+244,Entei,Fire,Pressure,Volcanic,45,50,0.021608,0.022589,0.021608,0.021608,0.021608,Ember / Rock Smash / Fire Fang / Crunch / Flamethrower
+244,Entei,Fire,Pressure,Highlands,45,50,0.002615,0.005163,0.002498,0.001675,0.002569,Ember / Rock Smash / Fire Fang / Crunch / Flamethrower
+245,Suicune,Water,Pressure,Wetlands,45,50,0.004867,0.004283,0.006173,0.004640,0.004791,Water Gun / Gust / Bubble Beam / Crunch / Surf
+246,Larvitar,Rock / Ground,Guts,Highlands,1,29,2.191464,1.730846,2.093191,3.508652,2.153207,Rock Throw / Tackle / Rock Slide / Crunch / Earthquake
+246,Larvitar,Rock / Ground,Guts,Desert,1,29,2.389380,2.216505,2.164375,2.700410,2.266383,Rock Throw / Tackle / Rock Slide / Crunch / Earthquake
+247,Pupitar,Rock / Ground,Shed Skin,Highlands,30,50,0.747090,0.590061,0.713588,1.196131,0.734048,Rock Throw / Tackle / Rock Slide / Crunch / Earthquake
+247,Pupitar,Rock / Ground,Shed Skin,Desert,30,50,0.814561,0.755627,0.737855,0.920594,0.772630,Rock Throw / Tackle / Rock Slide / Crunch / Earthquake
+248,Tyranitar,Rock / Dark,Sand Stream,Highlands,55,55,0.037355,0.029503,0.035679,0.059807,0.036702,Rock Throw / Tackle / Bite / Stomping Tantrum / Stone Edge
+248,Tyranitar,Rock / Dark,Sand Stream,Desert,55,55,0.040728,0.037781,0.036893,0.046030,0.038632,Rock Throw / Tackle / Bite / Stomping Tantrum / Stone Edge
+248,Tyranitar,Rock / Dark,Sand Stream,Woodland,55,55,0.010039,0.005318,0.009792,0.024678,0.009662,Rock Throw / Tackle / Bite / Stomping Tantrum / Stone Edge
+249,Lugia,Psychic / Flying,Pressure,Ruins,45,50,0.008334,0.008138,0.006624,0.006510,0.008168,Gust / Weather Ball / Air Cutter / Fly / Aeroblast
+249,Lugia,Psychic / Flying,Pressure,Meadow,45,50,0.001435,0.001087,0.001180,0.001426,0.001329,Gust / Weather Ball / Air Cutter / Fly / Aeroblast
+249,Lugia,Psychic / Flying,Pressure,Highlands,45,50,0.002615,0.002065,0.002498,0.001675,0.002569,Gust / Weather Ball / Air Cutter / Fly / Aeroblast
+250,Ho-Oh,Fire / Flying,Pressure,Volcanic,45,50,0.021608,0.022589,0.021608,0.021608,0.021608,Gust / Weather Ball / Air Cutter / Fly / Sacred Fire
+250,Ho-Oh,Fire / Flying,Pressure,Highlands,45,50,0.002615,0.005163,0.002498,0.001675,0.002569,Gust / Weather Ball / Air Cutter / Fly / Sacred Fire
+251,Celebi,Psychic / Grass,Natural Cure,Ruins,45,50,0.008334,0.008138,0.006624,0.006510,0.008168,Confusion / Cut / Magical Leaf / Shadow Ball / Psychic
+251,Celebi,Psychic / Grass,Natural Cure,Meadow,45,50,0.001435,0.001087,0.001180,0.001426,0.001329,Confusion / Cut / Magical Leaf / Shadow Ball / Psychic
+251,Celebi,Psychic / Grass,Natural Cure,Woodland,45,50,0.001673,0.000886,0.001632,0.001645,0.001610,Confusion / Cut / Magical Leaf / Shadow Ball / Psychic
+252,Treecko,Grass,Overgrow,Woodland,1,15,1.402240,1.856944,1.367775,1.378847,1.349669,Mega Drain / Cut / Giga Drain / Slam / Energy Ball
+252,Treecko,Grass,Overgrow,Meadow,1,15,0.505195,0.956906,0.415510,0.502082,0.467967,Mega Drain / Cut / Giga Drain / Slam / Energy Ball
+253,Grovyle,Grass,Overgrow,Woodland,16,35,0.478036,0.633049,0.466287,0.470061,0.460115,Mega Drain / Cut / Giga Drain / Slam / Leaf Blade
+253,Grovyle,Grass,Overgrow,Meadow,16,35,0.172225,0.326218,0.141651,0.171164,0.159534,Mega Drain / Cut / Giga Drain / Slam / Leaf Blade
+254,Sceptile,Grass,Overgrow,Woodland,36,50,0.047804,0.063305,0.046629,0.047006,0.046011,Mega Drain / Cut / Giga Drain / Slam / Leaf Blade
+254,Sceptile,Grass,Overgrow,Meadow,36,50,0.017223,0.032622,0.014165,0.017116,0.015953,Mega Drain / Cut / Giga Drain / Slam / Leaf Blade
+255,Torchic,Fire,Blaze,Volcanic,1,15,7.605877,7.951208,7.605877,7.605877,7.605877,Ember / Scratch / Incinerate / Slash / Flamethrower
+255,Torchic,Fire,Blaze,Highlands,1,15,0.920415,1.817389,0.879140,0.589453,0.904347,Ember / Scratch / Incinerate / Slash / Flamethrower
+256,Combusken,Fire / Fighting,Blaze,Volcanic,16,35,2.592913,2.710639,2.592913,2.592913,2.592913,Ember / Scratch / Low Sweep / Slash / Flamethrower
+256,Combusken,Fire / Fighting,Blaze,Highlands,16,35,0.313778,0.619564,0.299707,0.200950,0.308300,Ember / Scratch / Low Sweep / Slash / Flamethrower
+257,Blaziken,Fire / Fighting,Blaze,Volcanic,36,50,0.259291,0.271064,0.259291,0.259291,0.259291,Ember / Scratch / Low Sweep / Slash / Flamethrower
+257,Blaziken,Fire / Fighting,Blaze,Highlands,36,50,0.031378,0.061956,0.029971,0.020095,0.030830,Ember / Scratch / Low Sweep / Slash / Flamethrower
+258,Mudkip,Water,Torrent,Wetlands,1,15,1.713122,1.507636,2.172824,1.633238,1.686441,Water Gun / Tackle / Water Pulse / Rock Slide / Surf
+259,Marshtomp,Water / Ground,Torrent,Wetlands,16,35,0.584019,0.513967,0.740736,0.556786,0.574923,Water Gun / Tackle / Water Pulse / Rock Slide / Surf
+259,Marshtomp,Water / Ground,Torrent,Desert,16,35,0.814561,0.755627,1.844638,0.368238,0.772630,Water Gun / Tackle / Water Pulse / Rock Slide / Surf
+260,Swampert,Water / Ground,Torrent,Wetlands,36,50,0.058402,0.051397,0.074074,0.055679,0.057492,Water Gun / Tackle / Water Pulse / Rock Slide / Surf
+260,Swampert,Water / Ground,Torrent,Desert,36,50,0.081456,0.075563,0.184464,0.036824,0.077263,Water Gun / Tackle / Water Pulse / Rock Slide / Surf
+261,Poochyena,Dark,Run Away,Woodland,1,17,1.784669,0.945353,1.740805,1.754896,1.717761,Payback / Tackle / Bite / Headbutt / Foul Play
+261,Poochyena,Dark,Run Away,Ruins,1,17,1.568165,1.531272,1.246420,1.224962,1.536856,Payback / Tackle / Bite / Headbutt / Foul Play
+262,Mightyena,Dark,Intimidate,Woodland,18,50,0.095607,0.050644,0.093257,0.094012,0.092023,Snarl / Tackle / Bite / Thunder Fang / Foul Play
+262,Mightyena,Dark,Intimidate,Ruins,18,50,0.084009,0.082032,0.066773,0.065623,0.082332,Snarl / Tackle / Bite / Thunder Fang / Foul Play
+263,Zigzagoon,Normal,Pickup,Meadow,1,19,1.421544,1.077037,1.169184,1.412784,1.316791,Tackle / Cut / Headbutt / Shadow Ball / Hyper Voice
+263,Zigzagoon,Normal,Pickup,Woodland,1,19,0.696021,0.368688,0.678914,0.684409,0.669927,Tackle / Cut / Headbutt / Shadow Ball / Hyper Voice
+264,Linoone,Normal,Pickup,Meadow,20,50,0.082012,0.062137,0.067453,0.081507,0.075969,Tackle / Cut / Headbutt / Stomping Tantrum / Hyper Voice
+264,Linoone,Normal,Pickup,Woodland,20,50,0.040155,0.021270,0.039168,0.039485,0.038650,Tackle / Cut / Headbutt / Stomping Tantrum / Hyper Voice
+265,Wurmple,Bug,Shield Dust,Woodland,1,6,1.912145,2.532196,1.865148,1.880246,1.840458,Tackle / Electroweb / Bug Bite / Poison Sting
+265,Wurmple,Bug,Shield Dust,Meadow,1,6,0.688902,1.304871,0.566605,0.684657,0.638137,Tackle / Electroweb / Bug Bite / Poison Sting
+266,Silcoon,Bug,Shed Skin,Woodland,7,9,0.836563,1.107836,0.816002,0.822607,0.805201,Bug Bite / Electroweb
+266,Silcoon,Bug,Shed Skin,Meadow,7,9,0.301395,0.570881,0.247889,0.299537,0.279185,Bug Bite / Electroweb
+267,Beautifly,Bug / Flying,Swarm,Woodland,10,50,0.095607,0.126610,0.093257,0.094012,0.092023,Gust / Mega Drain / Air Cutter / Giga Drain / Bug Buzz
+267,Beautifly,Bug / Flying,Swarm,Meadow,10,50,0.034445,0.065244,0.028330,0.034233,0.031907,Gust / Mega Drain / Air Cutter / Giga Drain / Bug Buzz
+267,Beautifly,Bug / Flying,Swarm,Highlands,10,50,0.062756,0.123913,0.059941,0.040190,0.061660,Gust / Mega Drain / Air Cutter / Giga Drain / Bug Buzz
+268,Cascoon,Bug,Shed Skin,Woodland,7,9,0.836563,1.107836,0.816002,0.822607,0.805201,Bug Bite / Electroweb
+268,Cascoon,Bug,Shed Skin,Meadow,7,9,0.301395,0.570881,0.247889,0.299537,0.279185,Bug Bite / Electroweb
+269,Dustox,Bug / Poison,Shield Dust,Woodland,10,50,0.107558,0.142436,0.104915,0.105764,0.103526,Struggle Bug / Gust / Venoshock / Giga Drain / Bug Buzz
+269,Dustox,Bug / Poison,Shield Dust,Meadow,10,50,0.038751,0.073399,0.031872,0.038512,0.035895,Struggle Bug / Gust / Venoshock / Giga Drain / Bug Buzz
+269,Dustox,Bug / Poison,Shield Dust,Wetlands,10,50,0.055190,0.121425,0.028000,0.052616,0.054330,Struggle Bug / Gust / Venoshock / Giga Drain / Bug Buzz
+270,Lotad,Water / Grass,Swift Swim,Wetlands,1,13,2.180337,1.918810,2.765413,2.078666,2.146379,Water Gun / Weather Ball / Bubble Beam / Surf / Energy Ball
+270,Lotad,Water / Grass,Swift Swim,Woodland,1,13,0.749561,0.397048,1.827845,0.737056,0.721460,Water Gun / Weather Ball / Bubble Beam / Surf / Energy Ball
+271,Lombre,Water / Grass,Swift Swim,Wetlands,14,35,0.730024,0.642459,0.925920,0.695982,0.718654,Water Gun / Rock Smash / Bubble Beam / Surf / Energy Ball
+271,Lombre,Water / Grass,Swift Swim,Woodland,14,35,0.250969,0.132940,0.612002,0.246782,0.241560,Water Gun / Rock Smash / Bubble Beam / Surf / Energy Ball
+272,Ludicolo,Water / Grass,Swift Swim,Wetlands,36,50,0.087603,0.077095,0.111110,0.083518,0.086238,Water Gun / Rock Smash / Bubble Beam / Surf / Energy Ball
+272,Ludicolo,Water / Grass,Swift Swim,Woodland,36,50,0.030116,0.015953,0.073440,0.029614,0.028987,Water Gun / Rock Smash / Bubble Beam / Surf / Energy Ball
+273,Seedot,Grass,Chlorophyll,Woodland,1,13,1.784669,2.363383,1.740805,1.754896,1.717761,Mega Drain / Tackle / Magical Leaf / Headbutt / Energy Ball
+273,Seedot,Grass,Chlorophyll,Meadow,1,13,0.642975,1.217880,0.528831,0.639013,0.595595,Mega Drain / Tackle / Magical Leaf / Headbutt / Energy Ball
+274,Nuzleaf,Grass / Dark,Chlorophyll,Woodland,14,35,0.597545,0.791311,0.582859,0.587577,0.575143,Mega Drain / Cut / Knock Off / Extrasensory / Leaf Blade
+274,Nuzleaf,Grass / Dark,Chlorophyll,Meadow,14,35,0.215282,0.407772,0.177064,0.213955,0.199418,Mega Drain / Cut / Knock Off / Extrasensory / Leaf Blade
+275,Shiftry,Grass / Dark,Chlorophyll,Woodland,36,50,0.071705,0.094957,0.069943,0.070509,0.069017,Mega Drain / Cut / Knock Off / Extrasensory / Leaf Blade
+275,Shiftry,Grass / Dark,Chlorophyll,Meadow,36,50,0.025834,0.048933,0.021248,0.025675,0.023930,Mega Drain / Cut / Knock Off / Extrasensory / Leaf Blade
+276,Taillow,Normal / Flying,Guts,Meadow,1,21,1.312194,0.994188,1.079247,1.304109,1.215499,Quick Attack / Twister / Wing Attack / Fly / Hurricane
+276,Taillow,Normal / Flying,Guts,Woodland,1,21,0.642481,0.340327,0.626690,0.631763,0.618394,Quick Attack / Twister / Wing Attack / Fly / Hurricane
+276,Taillow,Normal / Flying,Guts,Highlands,1,21,1.004089,0.793042,0.959062,0.643040,0.986560,Quick Attack / Twister / Wing Attack / Fly / Hurricane
+277,Swellow,Normal / Flying,Guts,Meadow,22,50,0.061509,0.046603,0.050590,0.061130,0.056977,Quick Attack / Twister / Wing Attack / Fly / Heat Wave
+277,Swellow,Normal / Flying,Guts,Woodland,22,50,0.030116,0.015953,0.029376,0.029614,0.028987,Quick Attack / Twister / Wing Attack / Fly / Heat Wave
+277,Swellow,Normal / Flying,Guts,Highlands,22,50,0.047067,0.037174,0.044956,0.030143,0.046245,Quick Attack / Twister / Wing Attack / Fly / Heat Wave
+278,Wingull,Water / Flying,Keen Eye,Wetlands,1,24,1.868861,1.644694,2.370354,1.781714,1.839754,Water Gun / Quick Attack / Wing Attack / Fly / Surf
+278,Wingull,Water / Flying,Keen Eye,Highlands,1,24,1.004089,0.793042,2.397655,0.643040,0.986560,Water Gun / Quick Attack / Wing Attack / Fly / Surf
+279,Pelipper,Water / Flying,Keen Eye,Wetlands,25,50,0.102203,0.089944,0.129629,0.097437,0.100612,Water Gun / Quick Attack / Brine / Fly / Surf
+279,Pelipper,Water / Flying,Keen Eye,Highlands,25,50,0.054911,0.043370,0.131122,0.035166,0.053953,Water Gun / Quick Attack / Brine / Fly / Surf
+280,Ralts,Psychic / Fairy,Synchronize,Ruins,1,19,3.733725,3.645887,2.967668,2.916576,3.659180,Disarming Voice / Shadow Sneak / Psybeam / Fire Punch / Psychic
+280,Ralts,Psychic / Fairy,Synchronize,Meadow,1,19,0.642975,0.487152,0.528831,0.639013,0.595595,Disarming Voice / Shadow Sneak / Psybeam / Fire Punch / Psychic
+281,Kirlia,Psychic / Fairy,Synchronize,Ruins,20,29,1.500158,1.464865,1.192366,1.171838,1.470206,Disarming Voice / Charge Beam / Psybeam / Fire Punch / Psychic
+281,Kirlia,Psychic / Fairy,Synchronize,Meadow,20,29,0.258338,0.195731,0.212477,0.256746,0.239301,Disarming Voice / Charge Beam / Psybeam / Fire Punch / Psychic
+282,Gardevoir,Psychic / Fairy,Synchronize,Ruins,30,50,0.100011,0.097658,0.079491,0.078123,0.098014,Disarming Voice / Vacuum Wave / Psybeam / Mystical Fire / Moonblast
+282,Gardevoir,Psychic / Fairy,Synchronize,Meadow,30,50,0.017223,0.013049,0.014165,0.017116,0.015953,Disarming Voice / Vacuum Wave / Psybeam / Mystical Fire / Moonblast
+283,Surskit,Bug / Water,Swift Swim,Wetlands,1,21,1.868861,4.111735,0.948142,1.781714,1.839754,Water Gun / Quick Attack / Bubble Beam / Giga Drain / Surf
+284,Masquerain,Bug / Flying,Intimidate,Woodland,22,50,0.071705,0.094957,0.069943,0.070509,0.069017,Gust / Water Gun / Air Cutter / Giga Drain / Bug Buzz
+284,Masquerain,Bug / Flying,Intimidate,Meadow,22,50,0.025834,0.048933,0.021248,0.025675,0.023930,Gust / Water Gun / Air Cutter / Giga Drain / Bug Buzz
+284,Masquerain,Bug / Flying,Intimidate,Highlands,22,50,0.047067,0.092935,0.044956,0.030143,0.046245,Gust / Water Gun / Air Cutter / Giga Drain / Bug Buzz
+285,Shroomish,Grass,Effect Spore,Woodland,1,22,1.402240,1.856944,1.367775,1.378847,1.349669,Mega Drain / Tackle / Giga Drain / Headbutt / Energy Ball
+285,Shroomish,Grass,Effect Spore,Meadow,1,22,0.505195,0.956906,0.415510,0.502082,0.467967,Mega Drain / Tackle / Giga Drain / Headbutt / Energy Ball
+286,Breloom,Grass / Fighting,Effect Spore,Woodland,23,50,0.071705,0.094957,0.069943,0.070509,0.069017,Mega Drain / Cut / Force Palm / Headbutt / Dynamic Punch
+286,Breloom,Grass / Fighting,Effect Spore,Meadow,23,50,0.025834,0.048933,0.021248,0.025675,0.023930,Mega Drain / Cut / Force Palm / Headbutt / Dynamic Punch
+286,Breloom,Grass / Fighting,Effect Spore,Highlands,23,50,0.047067,0.092935,0.044956,0.030143,0.046245,Mega Drain / Cut / Force Palm / Headbutt / Dynamic Punch
+287,Slakoth,Normal,Truant,Meadow,1,17,1.312194,0.994188,1.079247,1.304109,1.215499,Scratch / Cut / Headbutt / Throat Chop / Body Slam
+287,Slakoth,Normal,Truant,Woodland,1,17,0.642481,0.340327,0.626690,0.631763,0.618394,Scratch / Cut / Headbutt / Throat Chop / Body Slam
+288,Vigoroth,Normal,Vital Spirit,Meadow,18,35,0.358803,0.271848,0.295107,0.356592,0.332363,Scratch / Cut / Slash / Throat Chop / Hyper Voice
+288,Vigoroth,Normal,Vital Spirit,Woodland,18,35,0.175678,0.093058,0.171360,0.172748,0.169092,Scratch / Cut / Slash / Throat Chop / Hyper Voice
+289,Slaking,Normal,Truant,Meadow,36,50,0.020503,0.015534,0.016863,0.020377,0.018992,Scratch / Cut / Covet / Throat Chop / Hyper Voice
+289,Slaking,Normal,Truant,Woodland,36,50,0.010039,0.005318,0.009792,0.009871,0.009662,Scratch / Cut / Covet / Throat Chop / Hyper Voice
+290,Nincada,Bug / Ground,Compound Eyes,Woodland,1,19,1.529716,2.025757,1.492119,1.504196,1.472367,Fury Cutter / Cut / Bug Bite / Giga Drain / Bug Buzz
+290,Nincada,Bug / Ground,Compound Eyes,Meadow,1,19,0.551122,1.043897,0.453284,0.547726,0.510510,Fury Cutter / Cut / Bug Bite / Giga Drain / Bug Buzz
+290,Nincada,Bug / Ground,Compound Eyes,Desert,1,19,2.606596,6.045014,2.361136,1.178361,2.472418,Fury Cutter / Cut / Bug Bite / Giga Drain / Bug Buzz
+291,Ninjask,Bug / Flying,Speed Boost,Woodland,20,50,0.071705,0.094957,0.069943,0.070509,0.069017,Fury Cutter / Scratch / Aerial Ace / Slash / Bug Buzz
+291,Ninjask,Bug / Flying,Speed Boost,Meadow,20,50,0.025834,0.048933,0.021248,0.025675,0.023930,Fury Cutter / Scratch / Aerial Ace / Slash / Bug Buzz
+291,Ninjask,Bug / Flying,Speed Boost,Highlands,20,50,0.047067,0.092935,0.044956,0.030143,0.046245,Fury Cutter / Scratch / Aerial Ace / Slash / Bug Buzz
+292,Shedinja,Bug / Ghost,Wonder Guard,Ruins,20,50,0.325034,0.793469,0.258346,0.253898,0.318545,Shadow Sneak / Cut / Shadow Claw / Giga Drain / Bug Buzz
+293,Whismur,Normal,Soundproof,Meadow,1,19,1.421544,1.077037,1.169184,1.412784,1.316791,Pound / Disarming Voice / Stomp / Fire Punch / Hyper Voice
+293,Whismur,Normal,Soundproof,Woodland,1,19,0.696021,0.368688,0.678914,0.684409,0.669927,Pound / Disarming Voice / Stomp / Fire Punch / Hyper Voice
+294,Loudred,Normal,Soundproof,Meadow,20,39,0.461318,0.349519,0.379423,0.458476,0.427324,Pound / Rock Smash / Stomp / Fire Punch / Hyper Voice
+294,Loudred,Normal,Soundproof,Woodland,20,39,0.225872,0.119646,0.220321,0.222104,0.217404,Pound / Rock Smash / Stomp / Fire Punch / Hyper Voice
+295,Exploud,Normal,Soundproof,Meadow,40,50,0.051258,0.038835,0.042158,0.050942,0.047480,Pound / Rock Smash / Stomp / Crunch / Hyper Voice
+295,Exploud,Normal,Soundproof,Woodland,40,50,0.025097,0.013294,0.024480,0.024678,0.024156,Pound / Rock Smash / Stomp / Crunch / Hyper Voice
+296,Makuhita,Fighting,Thick Fat,Highlands,1,23,2.589912,2.045546,2.473771,1.658635,2.544699,Rock Smash / Tackle / Force Palm / Fire Punch / Dynamic Punch
+296,Makuhita,Fighting,Thick Fat,Meadow,1,23,0.597048,0.452355,0.491057,0.593369,0.553052,Rock Smash / Tackle / Force Palm / Fire Punch / Dynamic Punch
+297,Hariyama,Fighting,Thick Fat,Highlands,24,50,0.112064,0.088509,0.107038,0.071768,0.110107,Rock Smash / Tackle / Force Palm / Fire Punch / Dynamic Punch
+297,Hariyama,Fighting,Thick Fat,Meadow,24,50,0.025834,0.019573,0.021248,0.025675,0.023930,Rock Smash / Tackle / Force Palm / Fire Punch / Dynamic Punch
+298,Azurill,Normal / Fairy,Thick Fat,Meadow,1,9,1.640243,1.242735,1.349058,1.630136,1.519374,Draining Kiss / Water Gun / Headbutt / Bubble Beam / Hyper Voice
+298,Azurill,Normal / Fairy,Thick Fat,Woodland,1,9,0.803101,0.425409,0.783362,0.789703,0.772993,Draining Kiss / Water Gun / Headbutt / Bubble Beam / Hyper Voice
+299,Nosepass,Rock,Sturdy,Highlands,1,19,1.793016,1.416147,1.712611,2.870715,1.761715,Rock Throw / Tackle / Rock Slide / Discharge / Stone Edge
+299,Nosepass,Rock,Sturdy,Desert,1,19,1.954947,1.813504,1.770852,2.209426,1.854313,Rock Throw / Tackle / Rock Slide / Discharge / Stone Edge
+300,Skitty,Normal,Cute Charm,Meadow,1,19,1.421544,1.077037,1.169184,1.412784,1.316791,Tackle / Disarming Voice / Covet / Shadow Ball / Hyper Voice
+300,Skitty,Normal,Cute Charm,Woodland,1,19,0.696021,0.368688,0.678914,0.684409,0.669927,Tackle / Disarming Voice / Covet / Shadow Ball / Hyper Voice
+301,Delcatty,Normal,Cute Charm,Meadow,20,50,0.082012,0.062137,0.067453,0.081507,0.075969,Echoed Voice / Rock Smash / Headbutt / Stomping Tantrum / Hyper Voice
+301,Delcatty,Normal,Cute Charm,Woodland,20,50,0.040155,0.021270,0.039168,0.039485,0.038650,Echoed Voice / Rock Smash / Headbutt / Stomping Tantrum / Hyper Voice
+302,Sableye,Dark / Ghost,Keen Eye,Ruins,1,50,2.400252,2.343784,1.907786,1.874941,2.352330,Shadow Sneak / Scratch / Knock Off / Power Gem / Foul Play
+303,Mawile,Steel / Fairy,Hyper Cutter,Ruins,1,50,2.400252,2.343784,1.907786,4.687354,2.352330,Fairy Wind / Vise Grip / Iron Head / Crunch / Play Rough
+303,Mawile,Steel / Fairy,Hyper Cutter,Highlands,1,50,0.753067,0.594782,0.719297,1.205700,0.739920,Fairy Wind / Vise Grip / Iron Head / Crunch / Play Rough
+303,Mawile,Steel / Fairy,Hyper Cutter,Meadow,1,50,0.413341,0.313169,0.339963,1.026986,0.382882,Fairy Wind / Vise Grip / Iron Head / Crunch / Play Rough
+304,Aron,Steel / Rock,Sturdy,Ruins,1,31,2.666947,2.604205,2.119763,5.208171,2.613700,Metal Claw / Tackle / Rock Tomb / Headbutt / Iron Tail
+304,Aron,Steel / Rock,Sturdy,Highlands,1,31,0.836741,0.660869,0.799218,1.339667,0.822133,Metal Claw / Tackle / Rock Tomb / Headbutt / Iron Tail
+305,Lairon,Steel / Rock,Sturdy,Ruins,32,41,0.875092,0.854505,0.695547,1.708931,0.857620,Metal Claw / Tackle / Rock Tomb / Headbutt / Iron Tail
+305,Lairon,Steel / Rock,Sturdy,Highlands,32,41,0.274556,0.216848,0.262244,0.439578,0.269763,Metal Claw / Tackle / Rock Tomb / Headbutt / Iron Tail
+306,Aggron,Steel / Rock,Sturdy,Ruins,42,50,0.100011,0.097658,0.079491,0.195306,0.098014,Metal Claw / Tackle / Rock Tomb / Headbutt / Iron Tail
+306,Aggron,Steel / Rock,Sturdy,Highlands,42,50,0.031378,0.024783,0.029971,0.050238,0.030830,Metal Claw / Tackle / Rock Tomb / Headbutt / Iron Tail
+307,Meditite,Fighting / Psychic,Pure Power,Highlands,1,36,2.390688,1.888196,2.283481,1.531048,2.348953,Rock Smash / Bullet Punch / Psybeam / Fire Punch / Psychic
+307,Meditite,Fighting / Psychic,Pure Power,Meadow,1,36,0.551122,0.417559,0.453284,0.547726,0.510510,Rock Smash / Bullet Punch / Psybeam / Fire Punch / Psychic
+307,Meditite,Fighting / Psychic,Pure Power,Ruins,1,36,1.344141,1.312519,1.068360,1.049967,1.317305,Rock Smash / Bullet Punch / Psybeam / Fire Punch / Psychic
+308,Medicham,Fighting / Psychic,Pure Power,Highlands,37,50,0.149418,0.118012,0.142718,0.095690,0.146810,Rock Smash / Trailblaze / Psybeam / Fire Punch / Psychic
+308,Medicham,Fighting / Psychic,Pure Power,Meadow,37,50,0.034445,0.026097,0.028330,0.034233,0.031907,Rock Smash / Trailblaze / Psybeam / Fire Punch / Psychic
+308,Medicham,Fighting / Psychic,Pure Power,Ruins,37,50,0.084009,0.082032,0.066773,0.065623,0.082332,Rock Smash / Trailblaze / Psybeam / Fire Punch / Psychic
+309,Electrike,Electric,Static,Meadow,1,25,1.202845,0.911339,2.473274,1.195433,1.114208,Charge Beam / Tackle / Spark / Headbutt / Thunderbolt
+309,Electrike,Electric,Static,Ruins,1,25,1.232129,1.203143,2.448326,0.962470,1.207529,Charge Beam / Tackle / Spark / Headbutt / Thunderbolt
+310,Manectric,Electric,Static,Meadow,26,50,0.061509,0.046603,0.126474,0.061130,0.056977,Charge Beam / Tackle / Spark / Fire Fang / Thunderbolt
+310,Manectric,Electric,Static,Ruins,26,50,0.063007,0.061524,0.125198,0.049217,0.061749,Charge Beam / Tackle / Spark / Fire Fang / Thunderbolt
+311,Plusle,Electric,Plus,Meadow,1,50,0.874796,0.662792,1.798745,0.869406,0.810333,Charge Beam / Quick Attack / Spark / Mega Punch / Thunderbolt
+311,Plusle,Electric,Plus,Ruins,1,50,0.896094,0.875013,1.780601,0.699978,0.878203,Charge Beam / Quick Attack / Spark / Mega Punch / Thunderbolt
+312,Minun,Electric,Minus,Meadow,1,50,0.874796,0.662792,1.798745,0.869406,0.810333,Charge Beam / Quick Attack / Spark / Mega Punch / Thunderbolt
+312,Minun,Electric,Minus,Ruins,1,50,0.896094,0.875013,1.780601,0.699978,0.878203,Charge Beam / Quick Attack / Spark / Mega Punch / Thunderbolt
+313,Volbeat,Bug,Illuminate,Woodland,1,50,0.892334,1.181691,0.870403,0.877448,0.858881,Struggle Bug / Tackle / Bug Bite / Zen Headbutt / Bug Buzz
+313,Volbeat,Bug,Illuminate,Meadow,1,50,0.321488,0.608940,0.264415,0.319507,0.297797,Struggle Bug / Tackle / Bug Bite / Zen Headbutt / Bug Buzz
+314,Illumise,Bug,Oblivious,Woodland,1,50,0.892334,1.181691,0.870403,0.877448,0.858881,Struggle Bug / Tackle / Bug Bite / Zen Headbutt / Bug Buzz
+314,Illumise,Bug,Oblivious,Meadow,1,50,0.321488,0.608940,0.264415,0.319507,0.297797,Struggle Bug / Tackle / Bug Bite / Zen Headbutt / Bug Buzz
+315,Roselia,Grass / Poison,Natural Cure,Woodland,10,35,0.478036,0.633049,0.466287,0.470061,0.460115,Mega Drain / Cut / Magical Leaf / Giga Drain / Petal Blizzard
+315,Roselia,Grass / Poison,Natural Cure,Meadow,10,35,0.172225,0.326218,0.141651,0.171164,0.159534,Mega Drain / Cut / Magical Leaf / Giga Drain / Petal Blizzard
+315,Roselia,Grass / Poison,Natural Cure,Wetlands,10,35,0.245288,0.539665,0.124444,0.233850,0.241468,Mega Drain / Cut / Magical Leaf / Giga Drain / Petal Blizzard
+316,Gulpin,Poison,Liquid Ooze,Wetlands,1,25,1.713122,1.507636,0.869130,1.633238,1.686441,Acid Spray / Pound / Sludge / Fire Punch / Sludge Bomb
+316,Gulpin,Poison,Liquid Ooze,Woodland,1,25,0.588941,0.311967,0.574466,0.579116,0.566861,Acid Spray / Pound / Sludge / Fire Punch / Sludge Bomb
+317,Swalot,Poison,Liquid Ooze,Wetlands,26,50,0.087603,0.077095,0.044444,0.083518,0.086238,Acid Spray / Pound / Sludge / Fire Punch / Sludge Bomb
+317,Swalot,Poison,Liquid Ooze,Woodland,26,50,0.030116,0.015953,0.029376,0.029614,0.028987,Acid Spray / Pound / Sludge / Fire Punch / Sludge Bomb
+318,Carvanha,Water / Dark,Rough Skin,Wetlands,1,29,1.713122,1.507636,2.172824,1.633238,1.686441,Aqua Jet / Poison Fang / Bite / Surf / Liquidation
+318,Carvanha,Water / Dark,Rough Skin,Woodland,1,29,0.588941,0.311967,1.436164,0.579116,0.566861,Aqua Jet / Poison Fang / Bite / Surf / Liquidation
+319,Sharpedo,Water / Dark,Rough Skin,Wetlands,30,50,0.087603,0.077095,0.111110,0.083518,0.086238,Aqua Jet / Poison Fang / Bite / Surf / Liquidation
+319,Sharpedo,Water / Dark,Rough Skin,Woodland,30,50,0.030116,0.015953,0.073440,0.029614,0.028987,Aqua Jet / Poison Fang / Bite / Surf / Liquidation
+320,Wailmer,Water,Water Veil,Wetlands,1,39,1.245907,1.096463,1.580236,1.187809,1.226502,Water Gun / Rock Smash / Brine / Body Slam / Surf
+321,Wailord,Water,Water Veil,Wetlands,40,50,0.073002,0.064246,0.092592,0.069598,0.071865,Water Gun / Rock Smash / Brine / Body Slam / Surf
+322,Numel,Fire / Ground,Oblivious,Volcanic,1,32,7.605877,7.951208,7.605877,7.605877,7.605877,Ember / Tackle / Incinerate / Rock Slide / Flamethrower
+322,Numel,Fire / Ground,Oblivious,Highlands,1,32,0.920415,1.817389,0.879140,0.589453,0.904347,Ember / Tackle / Incinerate / Rock Slide / Flamethrower
+322,Numel,Fire / Ground,Oblivious,Desert,1,32,2.389380,5.541263,2.164375,1.080164,2.266383,Ember / Tackle / Incinerate / Rock Slide / Flamethrower
+323,Camerupt,Fire / Ground,Magma Armor,Volcanic,33,50,0.388937,0.406596,0.388937,0.388937,0.388937,Ember / Tackle / Incinerate / Rock Slide / Earthquake
+323,Camerupt,Fire / Ground,Magma Armor,Highlands,33,50,0.047067,0.092935,0.044956,0.030143,0.046245,Ember / Tackle / Incinerate / Rock Slide / Earthquake
+323,Camerupt,Fire / Ground,Magma Armor,Desert,33,50,0.122184,0.283360,0.110678,0.055236,0.115895,Ember / Tackle / Incinerate / Rock Slide / Earthquake
+324,Torkoal,Fire,White Smoke,Volcanic,1,50,4.148660,4.337023,4.148660,4.148660,4.148660,Ember / Rapid Spin / Flame Wheel / Rock Slide / Heat Wave
+324,Torkoal,Fire,White Smoke,Highlands,1,50,0.502045,0.991303,0.479531,0.321520,0.493280,Ember / Rapid Spin / Flame Wheel / Rock Slide / Heat Wave
+325,Spoink,Psychic,Thick Fat,Ruins,1,31,2.666947,2.604205,2.119763,2.083268,2.613700,Confusion / Payback / Psybeam / Power Gem / Psychic
+325,Spoink,Psychic,Thick Fat,Meadow,1,31,0.459268,0.347966,0.377736,0.456438,0.425425,Confusion / Payback / Psybeam / Power Gem / Psychic
+326,Grumpig,Psychic,Thick Fat,Ruins,32,50,0.150016,0.146487,0.119237,0.117184,0.147021,Confusion / Payback / Psybeam / Power Gem / Psychic
+326,Grumpig,Psychic,Thick Fat,Meadow,32,50,0.025834,0.019573,0.021248,0.025675,0.023930,Confusion / Payback / Psybeam / Power Gem / Psychic
+327,Spinda,Normal,Own Tempo,Meadow,1,50,0.984146,0.745641,0.809435,0.978081,0.911624,Tackle / Rock Smash / Headbutt / Fire Punch / Hyper Voice
+327,Spinda,Normal,Own Tempo,Woodland,1,50,0.481861,0.255245,0.470017,0.473822,0.463796,Tackle / Rock Smash / Headbutt / Fire Punch / Hyper Voice
+328,Trapinch,Ground,Hyper Cutter,Desert,1,34,6.206181,5.757156,5.621753,7.014052,5.886708,Sand Tomb / Gust / Bulldoze / Rock Slide / Earthquake
+328,Trapinch,Ground,Hyper Cutter,Highlands,1,34,1.004089,0.793042,0.959062,1.607600,0.986560,Sand Tomb / Gust / Bulldoze / Rock Slide / Earthquake
+329,Vibrava,Ground / Dragon,Levitate,Desert,35,44,2.424289,2.248889,2.195997,2.739864,2.299495,Sand Tomb / Fury Cutter / Dragon Breath / Rock Slide / Earthquake
+329,Vibrava,Ground / Dragon,Levitate,Highlands,35,44,0.392222,0.309782,0.374634,0.627969,0.385375,Sand Tomb / Fury Cutter / Dragon Breath / Rock Slide / Earthquake
+330,Flygon,Ground / Dragon,Levitate,Desert,45,50,0.193943,0.179911,0.175680,0.219189,0.183960,Sand Tomb / Fury Cutter / Dragon Breath / Rock Slide / Earthquake
+330,Flygon,Ground / Dragon,Levitate,Highlands,45,50,0.031378,0.024783,0.029971,0.050238,0.030830,Sand Tomb / Fury Cutter / Dragon Breath / Rock Slide / Earthquake
+331,Cacnea,Grass,Sand Veil,Woodland,1,31,1.274763,1.688131,1.243432,1.253497,1.226972,Trailblaze / Cut / Magical Leaf / Thunder Punch / Energy Ball
+331,Cacnea,Grass,Sand Veil,Meadow,1,31,0.459268,0.869914,0.377736,0.456438,0.425425,Trailblaze / Cut / Magical Leaf / Thunder Punch / Energy Ball
+332,Cacturne,Grass / Dark,Sand Veil,Woodland,32,50,0.071705,0.094957,0.069943,0.070509,0.069017,Payback / Cut / Knock Off / Thunder Punch / Energy Ball
+332,Cacturne,Grass / Dark,Sand Veil,Meadow,32,50,0.025834,0.048933,0.021248,0.025675,0.023930,Payback / Cut / Knock Off / Thunder Punch / Energy Ball
+333,Swablu,Normal / Flying,Natural Cure,Meadow,1,34,1.202845,0.911339,0.989310,1.195433,1.114208,Peck / Disarming Voice / Round / Fly / Hyper Voice
+333,Swablu,Normal / Flying,Natural Cure,Woodland,1,34,0.588941,0.311967,0.574466,0.579116,0.566861,Peck / Disarming Voice / Round / Fly / Hyper Voice
+333,Swablu,Normal / Flying,Natural Cure,Highlands,1,34,0.920415,0.726956,0.879140,0.589453,0.904347,Peck / Disarming Voice / Round / Fly / Hyper Voice
+334,Altaria,Dragon / Flying,Natural Cure,Highlands,35,50,0.093386,0.073758,0.089198,0.059807,0.091756,Peck / Disarming Voice / Dragon Breath / Fly / Dragon Pulse
+334,Altaria,Dragon / Flying,Natural Cure,Ruins,35,50,0.052506,0.051270,0.041733,0.041014,0.051457,Peck / Disarming Voice / Dragon Breath / Fly / Dragon Pulse
+335,Zangoose,Normal,Immunity,Meadow,1,50,0.656097,0.497094,0.539623,0.652054,0.607750,Scratch / Fury Cutter / Slash / Night Slash / Body Slam
+335,Zangoose,Normal,Immunity,Woodland,1,50,0.321240,0.170164,0.313345,0.315881,0.309197,Scratch / Fury Cutter / Slash / Night Slash / Body Slam
+336,Seviper,Poison,Shed Skin,Wetlands,1,50,0.934430,0.822347,0.474071,0.890857,0.919877,Acid Spray / Fury Cutter / Venoshock / Crunch / Sludge Bomb
+336,Seviper,Poison,Shed Skin,Woodland,1,50,0.321240,0.170164,0.313345,0.315881,0.309197,Acid Spray / Fury Cutter / Venoshock / Crunch / Sludge Bomb
+337,Lunatone,Rock / Psychic,Levitate,Highlands,1,50,1.195344,0.944098,1.141741,1.913810,1.174476,Rock Throw / Tackle / Rock Slide / Stomping Tantrum / Psychic
+337,Lunatone,Rock / Psychic,Levitate,Desert,1,50,1.303298,1.209003,1.180568,1.472951,1.236209,Rock Throw / Tackle / Rock Slide / Stomping Tantrum / Psychic
+337,Lunatone,Rock / Psychic,Levitate,Ruins,1,50,0.672071,0.656260,0.534180,1.312459,0.658652,Rock Throw / Tackle / Rock Slide / Stomping Tantrum / Psychic
+338,Solrock,Rock / Psychic,Levitate,Highlands,1,50,1.195344,0.944098,1.141741,1.913810,1.174476,Rock Throw / Tackle / Rock Slide / Stomping Tantrum / Psychic
+338,Solrock,Rock / Psychic,Levitate,Desert,1,50,1.303298,1.209003,1.180568,1.472951,1.236209,Rock Throw / Tackle / Rock Slide / Stomping Tantrum / Psychic
+338,Solrock,Rock / Psychic,Levitate,Ruins,1,50,0.672071,0.656260,0.534180,1.312459,0.658652,Rock Throw / Tackle / Rock Slide / Stomping Tantrum / Psychic
+339,Barboach,Water / Ground,Oblivious,Wetlands,1,29,1.868861,1.644694,2.370354,1.781714,1.839754,Water Gun / Icy Wind / Water Pulse / Surf / Earthquake
+339,Barboach,Water / Ground,Oblivious,Desert,1,29,2.606596,2.418006,5.902840,1.178361,2.472418,Water Gun / Icy Wind / Water Pulse / Surf / Earthquake
+340,Whiscash,Water / Ground,Oblivious,Wetlands,30,50,0.087603,0.077095,0.111110,0.083518,0.086238,Water Gun / Rock Smash / Water Pulse / Surf / Earthquake
+340,Whiscash,Water / Ground,Oblivious,Desert,30,50,0.122184,0.113344,0.276696,0.055236,0.115895,Water Gun / Rock Smash / Water Pulse / Surf / Earthquake
+341,Corphish,Water,Hyper Cutter,Wetlands,1,29,1.713122,1.507636,2.172824,1.633238,1.686441,Water Gun / Vise Grip / Bubble Beam / Surf / Crabhammer
+342,Crawdaunt,Water / Dark,Hyper Cutter,Wetlands,30,50,0.087603,0.077095,0.111110,0.083518,0.086238,Water Gun / Vise Grip / Bubble Beam / Surf / Crabhammer
+342,Crawdaunt,Water / Dark,Hyper Cutter,Woodland,30,50,0.030116,0.015953,0.073440,0.029614,0.028987,Water Gun / Vise Grip / Bubble Beam / Surf / Crabhammer
+343,Baltoy,Ground / Psychic,Levitate,Desert,1,35,5.688999,5.277393,5.153273,6.429548,5.396149,Confusion / Rapid Spin / Psybeam / Rock Slide / Earth Power
+343,Baltoy,Ground / Psychic,Levitate,Highlands,1,35,0.920415,0.726956,0.879140,1.473634,0.904347,Confusion / Rapid Spin / Psybeam / Rock Slide / Earth Power
+343,Baltoy,Ground / Psychic,Levitate,Ruins,1,35,1.232129,1.203143,0.979330,2.406175,1.207529,Confusion / Rapid Spin / Psybeam / Rock Slide / Earth Power
+344,Claydol,Ground / Psychic,Levitate,Desert,36,50,0.242429,0.224889,0.219600,0.273986,0.229950,Confusion / Rapid Spin / Psybeam / Rock Slide / Earth Power
+344,Claydol,Ground / Psychic,Levitate,Highlands,36,50,0.039222,0.030978,0.037463,0.062797,0.038538,Confusion / Rapid Spin / Psybeam / Rock Slide / Earth Power
+344,Claydol,Ground / Psychic,Levitate,Ruins,36,50,0.052506,0.051270,0.041733,0.102536,0.051457,Confusion / Rapid Spin / Psybeam / Rock Slide / Earth Power
+345,Lileep,Rock / Grass,Suction Cups,Highlands,1,39,1.992240,1.573497,1.902901,3.189683,1.957461,Mega Drain / Acid / Ancient Power / Giga Drain / Energy Ball
+345,Lileep,Rock / Grass,Suction Cups,Desert,1,39,2.172163,2.015005,1.967613,2.454918,2.060348,Mega Drain / Acid / Ancient Power / Giga Drain / Energy Ball
+345,Lileep,Rock / Grass,Suction Cups,Woodland,1,39,0.535401,0.283606,0.522242,1.316172,0.515328,Mega Drain / Acid / Ancient Power / Giga Drain / Energy Ball
+346,Cradily,Rock / Grass,Suction Cups,Highlands,40,50,0.093386,0.073758,0.089198,0.149516,0.091756,Mega Drain / Acid / Ancient Power / Giga Drain / Energy Ball
+346,Cradily,Rock / Grass,Suction Cups,Desert,40,50,0.101820,0.094453,0.092232,0.115074,0.096579,Mega Drain / Acid / Ancient Power / Giga Drain / Energy Ball
+346,Cradily,Rock / Grass,Suction Cups,Woodland,40,50,0.025097,0.013294,0.024480,0.061696,0.024156,Mega Drain / Acid / Ancient Power / Giga Drain / Energy Ball
+347,Anorith,Rock / Bug,Battle Armor,Highlands,1,39,1.992240,1.573497,1.902901,3.189683,1.957461,Fury Cutter / Cut / Ancient Power / Crush Claw / X-Scissor
+347,Anorith,Rock / Bug,Battle Armor,Desert,1,39,2.172163,2.015005,1.967613,2.454918,2.060348,Fury Cutter / Cut / Ancient Power / Crush Claw / X-Scissor
+347,Anorith,Rock / Bug,Battle Armor,Woodland,1,39,0.535401,0.283606,0.522242,1.316172,0.515328,Fury Cutter / Cut / Ancient Power / Crush Claw / X-Scissor
+348,Armaldo,Rock / Bug,Battle Armor,Highlands,40,50,0.093386,0.073758,0.089198,0.149516,0.091756,Fury Cutter / Cut / Ancient Power / Crush Claw / Stone Edge
+348,Armaldo,Rock / Bug,Battle Armor,Desert,40,50,0.101820,0.094453,0.092232,0.115074,0.096579,Fury Cutter / Cut / Ancient Power / Crush Claw / Stone Edge
+348,Armaldo,Rock / Bug,Battle Armor,Woodland,40,50,0.025097,0.013294,0.024480,0.061696,0.024156,Fury Cutter / Cut / Ancient Power / Crush Claw / Stone Edge
+349,Feebas,Water,Swift Swim,Wetlands,1,19,2.180337,1.918810,2.765413,2.078666,2.146379,Whirlpool / Tackle / Brine / Facade / Surf
+350,Milotic,Water,Marvel Scale,Wetlands,20,50,0.058402,0.051397,0.074074,0.055679,0.057492,Water Gun / Tackle / Water Pulse / Facade / Surf
+351,Castform,Normal,Forecast,Meadow,1,50,0.874796,0.662792,0.719498,0.869406,0.810333,Tackle / Ember / Headbutt / Shadow Ball / Body Slam
+351,Castform,Normal,Forecast,Woodland,1,50,0.428320,0.226885,0.417793,0.421175,0.412263,Tackle / Ember / Headbutt / Shadow Ball / Body Slam
+352,Kecleon,Normal,Color Change,Meadow,1,50,0.765447,0.579943,0.629561,0.760730,0.709041,Scratch / Cut / Slash / Shadow Claw / Body Slam
+352,Kecleon,Normal,Color Change,Woodland,1,50,0.374780,0.198524,0.365569,0.368528,0.360730,Scratch / Cut / Slash / Shadow Claw / Body Slam
+353,Shuppet,Ghost,Insomnia,Ruins,1,36,2.933641,2.864625,2.331739,2.291595,2.875070,Shadow Sneak / Payback / Hex / Lash Out / Shadow Ball
+354,Banette,Ghost,Insomnia,Ruins,37,50,0.150016,0.146487,0.119237,0.117184,0.147021,Shadow Sneak / Payback / Hex / Lash Out / Shadow Ball
+355,Duskull,Ghost,Levitate,Ruins,1,36,2.933641,2.864625,2.331739,2.291595,2.875070,Shadow Sneak / Payback / Hex / Headbutt / Shadow Ball
+356,Dusclops,Ghost,Pressure,Ruins,37,37,0.750079,0.732433,0.596183,0.585919,0.735103,Shadow Sneak / Payback / Hex / Fire Punch / Shadow Ball
+357,Tropius,Grass / Flying,Chlorophyll,Woodland,1,50,0.764858,1.012878,0.746059,0.752098,0.736183,Gust / Fury Cutter / Magical Leaf / Fly / Leaf Blade
+357,Tropius,Grass / Flying,Chlorophyll,Meadow,1,50,0.275561,0.521949,0.226642,0.273863,0.255255,Gust / Fury Cutter / Magical Leaf / Fly / Leaf Blade
+357,Tropius,Grass / Flying,Chlorophyll,Highlands,1,50,0.502045,0.991303,0.479531,0.321520,0.493280,Gust / Fury Cutter / Magical Leaf / Fly / Leaf Blade
+358,Chimecho,Psychic,Levitate,Ruins,10,50,0.150016,0.146487,0.119237,0.117184,0.147021,Confusion / Charge Beam / Psybeam / Shadow Ball / Psychic
+358,Chimecho,Psychic,Levitate,Meadow,10,50,0.025834,0.019573,0.021248,0.025675,0.023930,Confusion / Charge Beam / Psybeam / Shadow Ball / Psychic
+359,Absol,Dark,Pressure,Woodland,1,50,0.764858,0.405151,0.746059,0.752098,0.736183,Payback / Scratch / Knock Off / Slash / Foul Play
+359,Absol,Dark,Pressure,Ruins,1,50,0.672071,0.656260,0.534180,0.524984,0.658652,Payback / Scratch / Knock Off / Slash / Foul Play
+360,Wynaut,Psychic,Shadow Tag,Ruins,1,14,3.467031,3.385466,2.755691,2.708249,3.397810,Counter / Mirror Coat
+360,Wynaut,Psychic,Shadow Tag,Meadow,1,14,0.597048,0.452355,0.491057,0.593369,0.553052,Counter / Mirror Coat
+361,Snorunt,Ice,Inner Focus,Snowfield,1,19,12.655679,10.719093,12.218404,12.655679,14.684141,Powder Snow / Weather Ball / Ice Fang / Headbutt / Ice Beam
+362,Glalie,Ice,Inner Focus,Snowfield,42,50,0.647165,0.548135,0.624805,0.647165,0.750894,Powder Snow / Weather Ball / Ice Fang / Headbutt / Ice Beam
+363,Spheal,Ice / Water,Thick Fat,Snowfield,1,31,13.806196,11.693556,13.329168,13.806196,16.019063,Water Gun / Rock Smash / Aurora Beam / Rock Slide / Surf
+363,Spheal,Ice / Water,Thick Fat,Wetlands,1,31,0.784921,0.690771,0.398219,0.748320,1.931741,Water Gun / Rock Smash / Aurora Beam / Rock Slide / Surf
+364,Sealeo,Ice / Water,Thick Fat,Snowfield,32,43,4.314436,3.654236,4.165365,4.314436,5.005957,Water Gun / Rock Smash / Aurora Beam / Rock Slide / Surf
+364,Sealeo,Ice / Water,Thick Fat,Wetlands,32,43,0.245288,0.215866,0.124444,0.233850,0.603669,Water Gun / Rock Smash / Aurora Beam / Rock Slide / Surf
+365,Walrein,Ice / Water,Thick Fat,Snowfield,44,50,0.431444,0.365424,0.416536,0.431444,0.500596,Water Gun / Fury Cutter / Aurora Beam / Crunch / Surf
+365,Walrein,Ice / Water,Thick Fat,Wetlands,44,50,0.024529,0.021587,0.012444,0.023385,0.060367,Water Gun / Fury Cutter / Aurora Beam / Crunch / Surf
+366,Clamperl,Water,Shell Armor,Wetlands,1,19,1.557384,1.370578,1.975295,1.484762,1.533128,Water Gun / Icy Wind / Brine / Facade / Surf
+367,Huntail,Water,Swift Swim,Wetlands,20,50,0.073002,0.064246,0.092592,0.069598,0.071865,Whirlpool / Bite / Brine / Surf / Aqua Tail
+368,Gorebyss,Water,Swift Swim,Wetlands,20,50,0.073002,0.064246,0.092592,0.069598,0.071865,Whirlpool / Confusion / Water Pulse / Surf / Aqua Tail
+369,Relicanth,Water / Rock,Swift Swim,Wetlands,1,50,0.778692,0.685289,0.987647,0.742381,0.766564,Water Gun / Tackle / Ancient Power / Surf / Aqua Tail
+369,Relicanth,Water / Rock,Swift Swim,Highlands,1,50,0.418370,0.330434,0.999023,0.267933,0.411067,Water Gun / Tackle / Ancient Power / Surf / Aqua Tail
+370,Luvdisc,Water,Swift Swim,Wetlands,1,50,1.557384,1.370578,1.975295,1.484762,1.533128,Water Gun / Tackle / Water Pulse / Facade / Surf
+371,Bagon,Dragon,Rock Head,Highlands,1,29,2.191464,1.730846,2.093191,1.403461,2.153207,Twister / Ember / Dragon Breath / Headbutt / Dragon Rush
+371,Bagon,Dragon,Rock Head,Ruins,1,29,1.232129,1.203143,0.979330,0.962470,1.207529,Twister / Ember / Dragon Breath / Headbutt / Dragon Rush
+372,Shelgon,Dragon,Rock Head,Highlands,30,49,0.747090,0.590061,0.713588,0.478452,0.734048,Twister / Ember / Dragon Breath / Headbutt / Dragon Claw
+372,Shelgon,Dragon,Rock Head,Ruins,30,49,0.420044,0.410162,0.333863,0.328115,0.411658,Twister / Ember / Dragon Breath / Headbutt / Dragon Claw
+373,Salamence,Dragon / Flying,Intimidate,Highlands,50,50,0.037355,0.029503,0.035679,0.023923,0.036702,Twister / Ember / Dragon Breath / Fly / Dragon Claw
+373,Salamence,Dragon / Flying,Intimidate,Ruins,50,50,0.021002,0.020508,0.016693,0.016406,0.020583,Twister / Ember / Dragon Breath / Fly / Dragon Claw
+374,Beldum,Steel / Psychic,Clear Body,Ruins,1,19,2.933641,2.864625,2.331739,5.728988,2.875070,Tackle / Headbutt / Zen Headbutt / Tera Blast / Iron Head
+374,Beldum,Steel / Psychic,Clear Body,Highlands,1,19,0.920415,0.726956,0.879140,1.473634,0.904347,Tackle / Headbutt / Zen Headbutt / Tera Blast / Iron Head
+375,Metang,Steel / Psychic,Clear Body,Ruins,20,44,1.000105,0.976577,0.794911,1.953064,0.980138,Bullet Punch / Tackle / Psycho Cut / Ice Punch / Psychic
+375,Metang,Steel / Psychic,Clear Body,Highlands,20,44,0.313778,0.247826,0.299707,0.502375,0.308300,Bullet Punch / Tackle / Psycho Cut / Ice Punch / Psychic
+376,Metagross,Steel / Psychic,Clear Body,Ruins,45,50,0.050005,0.048829,0.039746,0.097653,0.049007,Bullet Punch / Tackle / Psycho Cut / Ice Punch / Psychic
+376,Metagross,Steel / Psychic,Clear Body,Highlands,45,50,0.015689,0.012391,0.014985,0.025119,0.015415,Bullet Punch / Tackle / Psycho Cut / Ice Punch / Psychic
+377,Regirock,Rock,Clear Body,Highlands,45,50,0.006226,0.004917,0.005947,0.009968,0.006117,Rock Throw / Charge Beam / Ancient Power / Fire Punch / Stone Edge
+377,Regirock,Rock,Clear Body,Desert,45,50,0.006788,0.006297,0.006149,0.007672,0.006439,Rock Throw / Charge Beam / Ancient Power / Fire Punch / Stone Edge
+378,Regice,Ice,Clear Body,Snowfield,45,50,0.035954,0.030452,0.034711,0.035954,0.041716,Icy Wind / Charge Beam / Avalanche / Thunder Punch / Ice Beam
+379,Registeel,Steel,Clear Body,Ruins,45,50,0.008334,0.008138,0.006624,0.016276,0.008168,Metal Claw / Charge Beam / Flash Cannon / Ice Punch / Iron Head
+379,Registeel,Steel,Clear Body,Highlands,45,50,0.002615,0.002065,0.002498,0.004186,0.002569,Metal Claw / Charge Beam / Flash Cannon / Ice Punch / Iron Head
+380,Latias,Dragon / Psychic,Levitate,Highlands,45,50,0.006226,0.004917,0.005947,0.003987,0.006117,Twister / Fury Cutter / Dragon Breath / Air Slash / Mist Ball
+380,Latias,Dragon / Psychic,Levitate,Ruins,45,50,0.003500,0.003418,0.002782,0.002734,0.003430,Twister / Fury Cutter / Dragon Breath / Air Slash / Mist Ball
+381,Latios,Dragon / Psychic,Levitate,Highlands,45,50,0.006226,0.004917,0.005947,0.003987,0.006117,Twister / Fury Cutter / Dragon Breath / Air Slash / Luster Purge
+381,Latios,Dragon / Psychic,Levitate,Ruins,45,50,0.003500,0.003418,0.002782,0.002734,0.003430,Twister / Fury Cutter / Dragon Breath / Air Slash / Luster Purge
+382,Kyogre,Water,Drizzle,Wetlands,45,50,0.004867,0.004283,0.006173,0.004640,0.004791,Whirlpool / Rock Smash / Water Pulse / Surf / Muddy Water
+383,Groudon,Ground,Drought,Desert,45,50,0.016162,0.014993,0.014640,0.018266,0.015330,Sand Tomb / Fury Cutter / Mud Shot / Slash / Earthquake
+383,Groudon,Ground,Drought,Highlands,45,50,0.002615,0.002065,0.002498,0.004186,0.002569,Sand Tomb / Fury Cutter / Mud Shot / Slash / Earthquake
+384,Rayquaza,Dragon / Flying,Air Lock,Highlands,45,50,0.006226,0.004917,0.005947,0.003987,0.006117,Twister / Fury Cutter / Air Slash / Fly / Dragon Pulse
+384,Rayquaza,Dragon / Flying,Air Lock,Ruins,45,50,0.003500,0.003418,0.002782,0.002734,0.003430,Twister / Fury Cutter / Air Slash / Fly / Dragon Pulse
+385,Jirachi,Steel / Psychic,Serene Grace,Ruins,45,50,0.008334,0.008138,0.006624,0.016276,0.008168,Confusion / Charge Beam / Psybeam / Fire Punch / Psychic
+385,Jirachi,Steel / Psychic,Serene Grace,Highlands,45,50,0.002615,0.002065,0.002498,0.004186,0.002569,Confusion / Charge Beam / Psybeam / Fire Punch / Psychic
+386,Deoxys,Psychic,Pressure,Ruins,45,50,0.008334,0.008138,0.006624,0.006510,0.008168,Rock Smash / Charge Beam / Psybeam / Extreme Speed / Psychic
+386,Deoxys,Psychic,Pressure,Meadow,45,50,0.001435,0.001087,0.001180,0.001426,0.001329,Rock Smash / Charge Beam / Psybeam / Extreme Speed / Psychic
+387,Turtwig,Grass,Overgrow,Woodland,1,17,1.402240,1.856944,1.367775,1.378847,1.349669,Mega Drain / Cut / Razor Leaf / Crunch / Energy Ball
+387,Turtwig,Grass,Overgrow,Meadow,1,17,0.505195,0.956906,0.415510,0.502082,0.467967,Mega Drain / Cut / Razor Leaf / Crunch / Energy Ball
+388,Grotle,Grass,Overgrow,Woodland,18,31,0.478036,0.633049,0.466287,0.470061,0.460115,Mega Drain / Cut / Razor Leaf / Crunch / Energy Ball
+388,Grotle,Grass,Overgrow,Meadow,18,31,0.172225,0.326218,0.141651,0.171164,0.159534,Mega Drain / Cut / Razor Leaf / Crunch / Energy Ball
+389,Torterra,Grass / Ground,Overgrow,Woodland,32,50,0.047804,0.063305,0.046629,0.047006,0.046011,Mega Drain / Cut / Razor Leaf / Crunch / Earthquake
+389,Torterra,Grass / Ground,Overgrow,Meadow,32,50,0.017223,0.032622,0.014165,0.017116,0.015953,Mega Drain / Cut / Razor Leaf / Crunch / Earthquake
+389,Torterra,Grass / Ground,Overgrow,Desert,32,50,0.081456,0.188907,0.073786,0.036824,0.077263,Mega Drain / Cut / Razor Leaf / Crunch / Earthquake
+390,Chimchar,Fire,Blaze,Volcanic,1,13,7.605877,7.951208,7.605877,7.605877,7.605877,Ember / Scratch / Flame Wheel / Facade / Flamethrower
+390,Chimchar,Fire,Blaze,Highlands,1,13,0.920415,1.817389,0.879140,0.589453,0.904347,Ember / Scratch / Flame Wheel / Facade / Flamethrower
+391,Monferno,Fire / Fighting,Blaze,Volcanic,14,35,2.592913,2.710639,2.592913,2.592913,2.592913,Ember / Scratch / Flame Wheel / Thunder Punch / Heat Wave
+391,Monferno,Fire / Fighting,Blaze,Highlands,14,35,0.313778,0.619564,0.299707,0.200950,0.308300,Ember / Scratch / Flame Wheel / Thunder Punch / Heat Wave
+392,Infernape,Fire / Fighting,Blaze,Volcanic,36,50,0.259291,0.271064,0.259291,0.259291,0.259291,Ember / Scratch / Flame Wheel / Thunder Punch / Heat Wave
+392,Infernape,Fire / Fighting,Blaze,Highlands,36,50,0.031378,0.061956,0.029971,0.020095,0.030830,Ember / Scratch / Flame Wheel / Thunder Punch / Heat Wave
+393,Piplup,Water,Torrent,Wetlands,1,15,1.713122,1.507636,2.172824,1.633238,1.686441,Water Gun / Pound / Bubble Beam / Drill Peck / Surf
+394,Prinplup,Water,Torrent,Wetlands,16,35,0.584019,0.513967,0.740736,0.556786,0.574923,Water Gun / Tackle / Bubble Beam / Drill Peck / Surf
+395,Empoleon,Water / Steel,Torrent,Wetlands,36,50,0.058402,0.051397,0.074074,0.055679,0.057492,Water Gun / Tackle / Bubble Beam / Drill Peck / Surf
+395,Empoleon,Water / Steel,Torrent,Ruins,36,50,0.042004,0.041016,0.083466,0.032811,0.041166,Water Gun / Tackle / Bubble Beam / Drill Peck / Surf
+396,Starly,Normal / Flying,Keen Eye,Meadow,1,13,1.421544,1.077037,1.169184,1.412784,1.316791,Tackle / Twister / Wing Attack / Fly / Take Down
+396,Starly,Normal / Flying,Keen Eye,Woodland,1,13,0.696021,0.368688,0.678914,0.684409,0.669927,Tackle / Twister / Wing Attack / Fly / Take Down
+396,Starly,Normal / Flying,Keen Eye,Highlands,1,13,1.087763,0.859129,1.038984,0.696627,1.068774,Tackle / Twister / Wing Attack / Fly / Take Down
+397,Staravia,Normal / Flying,Intimidate,Meadow,14,33,0.512576,0.388355,0.421581,0.509417,0.474804,Tackle / Twister / Wing Attack / Fly / Take Down
+397,Staravia,Normal / Flying,Intimidate,Woodland,14,33,0.250969,0.132940,0.244801,0.246782,0.241560,Tackle / Twister / Wing Attack / Fly / Take Down
+397,Staravia,Normal / Flying,Intimidate,Highlands,14,33,0.392222,0.309782,0.374634,0.251188,0.385375,Tackle / Twister / Wing Attack / Fly / Take Down
+398,Staraptor,Normal / Flying,Intimidate,Meadow,34,50,0.051258,0.038835,0.042158,0.050942,0.047480,Tackle / Twister / Wing Attack / Fly / Take Down
+398,Staraptor,Normal / Flying,Intimidate,Woodland,34,50,0.025097,0.013294,0.024480,0.024678,0.024156,Tackle / Twister / Wing Attack / Fly / Take Down
+398,Staraptor,Normal / Flying,Intimidate,Highlands,34,50,0.039222,0.030978,0.037463,0.025119,0.038538,Tackle / Twister / Wing Attack / Fly / Take Down
+399,Bidoof,Normal,Simple,Meadow,1,14,1.421544,1.077037,1.169184,1.412784,1.316791,Tackle / Cut / Headbutt / Crunch / Take Down
+399,Bidoof,Normal,Simple,Woodland,1,14,0.696021,0.368688,0.678914,0.684409,0.669927,Tackle / Cut / Headbutt / Crunch / Take Down
+400,Bibarel,Normal / Water,Simple,Wetlands,15,50,0.116804,0.102793,0.059259,0.111357,0.114985,Tackle / Fury Cutter / Headbutt / Crunch / Surf
+401,Kricketot,Bug,Shed Skin,Woodland,1,9,1.912145,2.532196,1.865148,1.880246,1.840458,Struggle Bug / Tackle / Bug Bite / Tera Blast / Lunge
+401,Kricketot,Bug,Shed Skin,Meadow,1,9,0.688902,1.304871,0.566605,0.684657,0.638137,Struggle Bug / Tackle / Bug Bite / Tera Blast / Lunge
+402,Kricketune,Bug,Swarm,Woodland,10,50,0.107558,0.142436,0.104915,0.105764,0.103526,Fury Cutter / Cut / Bug Bite / Slash / Bug Buzz
+402,Kricketune,Bug,Swarm,Meadow,10,50,0.038751,0.073399,0.031872,0.038512,0.035895,Fury Cutter / Cut / Bug Bite / Slash / Bug Buzz
+403,Shinx,Electric,Rivalry,Meadow,1,14,1.312194,0.994188,2.698117,1.304109,1.215499,Thunder Shock / Tackle / Spark / Crunch / Thunderbolt
+403,Shinx,Electric,Rivalry,Ruins,1,14,1.344141,1.312519,2.670901,1.049967,1.317305,Thunder Shock / Tackle / Spark / Crunch / Thunderbolt
+404,Luxio,Electric,Rivalry,Meadow,15,29,0.461318,0.349519,0.948557,0.458476,0.427324,Thunder Shock / Tackle / Spark / Crunch / Thunderbolt
+404,Luxio,Electric,Rivalry,Ruins,15,29,0.472550,0.461433,0.938989,0.369129,0.463115,Thunder Shock / Tackle / Spark / Crunch / Thunderbolt
+405,Luxray,Electric,Rivalry,Meadow,30,50,0.041006,0.031068,0.084316,0.040753,0.037984,Thunder Shock / Tackle / Spark / Crunch / Thunderbolt
+405,Luxray,Electric,Rivalry,Ruins,30,50,0.042004,0.041016,0.083466,0.032811,0.041166,Thunder Shock / Tackle / Spark / Crunch / Thunderbolt
+406,Budew,Grass / Poison,Natural Cure,Woodland,1,9,1.529716,2.025757,1.492119,1.504196,1.472367,Mega Drain / Cut / Venoshock / Shadow Ball / Sludge Bomb
+406,Budew,Grass / Poison,Natural Cure,Meadow,1,9,0.551122,1.043897,0.453284,0.547726,0.510510,Mega Drain / Cut / Venoshock / Shadow Ball / Sludge Bomb
+406,Budew,Grass / Poison,Natural Cure,Wetlands,1,9,0.784921,1.726929,0.398219,0.748320,0.772697,Mega Drain / Cut / Venoshock / Shadow Ball / Sludge Bomb
+407,Roserade,Grass / Poison,Natural Cure,Woodland,36,50,0.059755,0.079131,0.058286,0.058758,0.057514,Mega Drain / Cut / Magical Leaf / Giga Drain / Petal Blizzard
+407,Roserade,Grass / Poison,Natural Cure,Meadow,36,50,0.021528,0.040777,0.017706,0.021396,0.019942,Mega Drain / Cut / Magical Leaf / Giga Drain / Petal Blizzard
+407,Roserade,Grass / Poison,Natural Cure,Wetlands,36,50,0.030661,0.067458,0.015555,0.029231,0.030183,Mega Drain / Cut / Magical Leaf / Giga Drain / Petal Blizzard
+408,Cranidos,Rock,Mold Breaker,Highlands,1,29,1.992240,1.573497,1.902901,3.189683,1.957461,Smack Down / Rock Smash / Ancient Power / Slam / Stone Edge
+408,Cranidos,Rock,Mold Breaker,Desert,1,29,2.172163,2.015005,1.967613,2.454918,2.060348,Smack Down / Rock Smash / Ancient Power / Slam / Stone Edge
+409,Rampardos,Rock,Mold Breaker,Highlands,30,50,0.093386,0.073758,0.089198,0.149516,0.091756,Smack Down / Rock Smash / Ancient Power / Slam / Stone Edge
+409,Rampardos,Rock,Mold Breaker,Desert,30,50,0.101820,0.094453,0.092232,0.115074,0.096579,Smack Down / Rock Smash / Ancient Power / Slam / Stone Edge
+410,Shieldon,Rock / Steel,Sturdy,Highlands,1,29,1.992240,1.573497,1.902901,3.189683,1.957461,Smack Down / Tackle / Ancient Power / Stomping Tantrum / Iron Tail
+410,Shieldon,Rock / Steel,Sturdy,Desert,1,29,2.172163,2.015005,1.967613,2.454918,2.060348,Smack Down / Tackle / Ancient Power / Stomping Tantrum / Iron Tail
+410,Shieldon,Rock / Steel,Sturdy,Ruins,1,29,1.120118,1.093766,0.890300,2.187432,1.097754,Smack Down / Tackle / Ancient Power / Stomping Tantrum / Iron Tail
+411,Bastiodon,Rock / Steel,Sturdy,Highlands,30,50,0.093386,0.073758,0.089198,0.149516,0.091756,Smack Down / Tackle / Ancient Power / Stomping Tantrum / Iron Tail
+411,Bastiodon,Rock / Steel,Sturdy,Desert,30,50,0.101820,0.094453,0.092232,0.115074,0.096579,Smack Down / Tackle / Ancient Power / Stomping Tantrum / Iron Tail
+411,Bastiodon,Rock / Steel,Sturdy,Ruins,30,50,0.052506,0.051270,0.041733,0.102536,0.051457,Smack Down / Tackle / Ancient Power / Stomping Tantrum / Iron Tail
+412,Burmy,Bug,Shed Skin,Woodland,1,19,1.784669,2.363383,1.740805,1.754896,1.717761,Tackle / Electroweb / Bug Bite
+412,Burmy,Bug,Shed Skin,Meadow,1,19,0.642975,1.217880,0.528831,0.639013,0.595595,Tackle / Electroweb / Bug Bite
+413,Wormadam,Bug / Grass,Anticipation,Woodland,20,50,0.083656,0.110784,0.081600,0.082261,0.080520,Razor Leaf / Tackle / Bug Bite / Psybeam / Bug Buzz
+413,Wormadam,Bug / Grass,Anticipation,Meadow,20,50,0.030139,0.057088,0.024789,0.029954,0.027918,Razor Leaf / Tackle / Bug Bite / Psybeam / Bug Buzz
+414,Mothim,Bug / Flying,Swarm,Woodland,20,50,0.083656,0.110784,0.081600,0.082261,0.080520,Gust / Tackle / Bug Bite / Giga Drain / Bug Buzz
+414,Mothim,Bug / Flying,Swarm,Meadow,20,50,0.030139,0.057088,0.024789,0.029954,0.027918,Gust / Tackle / Bug Bite / Giga Drain / Bug Buzz
+414,Mothim,Bug / Flying,Swarm,Highlands,20,50,0.054911,0.108424,0.052449,0.035166,0.053953,Gust / Tackle / Bug Bite / Giga Drain / Bug Buzz
+415,Combee,Bug / Flying,Honey Gather,Woodland,1,20,1.657192,2.194570,1.616462,1.629546,1.595064,Gust / Struggle Bug / Bug Bite / Tera Blast / Bug Buzz
+415,Combee,Bug / Flying,Honey Gather,Meadow,1,20,0.597048,1.130888,0.491057,0.593369,0.553052,Gust / Struggle Bug / Bug Bite / Tera Blast / Bug Buzz
+415,Combee,Bug / Flying,Honey Gather,Highlands,1,20,1.087763,2.147823,1.038984,0.696627,1.068774,Gust / Struggle Bug / Bug Bite / Tera Blast / Bug Buzz
+416,Vespiquen,Bug / Flying,Pressure,Woodland,21,50,0.071705,0.094957,0.069943,0.070509,0.069017,Gust / Fury Cutter / Bug Bite / Slash / Attack Order
+416,Vespiquen,Bug / Flying,Pressure,Meadow,21,50,0.025834,0.048933,0.021248,0.025675,0.023930,Gust / Fury Cutter / Bug Bite / Slash / Attack Order
+416,Vespiquen,Bug / Flying,Pressure,Highlands,21,50,0.047067,0.092935,0.044956,0.030143,0.046245,Gust / Fury Cutter / Bug Bite / Slash / Attack Order
+417,Pachirisu,Electric,Run Away,Meadow,1,50,0.874796,0.662792,1.798745,0.869406,0.810333,Thunder Shock / Quick Attack / Spark / Headbutt / Thunderbolt
+417,Pachirisu,Electric,Run Away,Ruins,1,50,0.896094,0.875013,1.780601,0.699978,0.878203,Thunder Shock / Quick Attack / Spark / Headbutt / Thunderbolt
+418,Buizel,Water,Swift Swim,Wetlands,1,25,1.557384,1.370578,1.975295,1.484762,1.533128,Water Gun / Tackle / Brine / Surf / Aqua Tail
+419,Floatzel,Water,Swift Swim,Wetlands,26,50,0.073002,0.064246,0.092592,0.069598,0.071865,Water Gun / Quick Attack / Brine / Surf / Aqua Tail
+420,Cherubi,Grass,Chlorophyll,Woodland,1,24,1.529716,2.025757,1.492119,1.504196,1.472367,Leafage / Tackle / Magical Leaf / Facade / Petal Blizzard
+420,Cherubi,Grass,Chlorophyll,Meadow,1,24,0.551122,1.043897,0.453284,0.547726,0.510510,Leafage / Tackle / Magical Leaf / Facade / Petal Blizzard
+421,Cherrim,Grass,Flower Gift,Woodland,25,50,0.083656,0.110784,0.081600,0.082261,0.080520,Leafage / Tackle / Magical Leaf / Facade / Petal Blizzard
+421,Cherrim,Grass,Flower Gift,Meadow,25,50,0.030139,0.057088,0.024789,0.029954,0.027918,Leafage / Tackle / Magical Leaf / Facade / Petal Blizzard
+422,Shellos,Water,Sticky Hold,Wetlands,1,29,1.557384,1.370578,1.975295,1.484762,1.533128,Water Gun / Clear Smog / Water Pulse / Surf / Muddy Water
+423,Gastrodon,Water / Ground,Sticky Hold,Wetlands,30,50,0.087603,0.077095,0.111110,0.083518,0.086238,Water Gun / Rock Smash / Water Pulse / Surf / Muddy Water
+423,Gastrodon,Water / Ground,Sticky Hold,Desert,30,50,0.122184,0.113344,0.276696,0.055236,0.115895,Water Gun / Rock Smash / Water Pulse / Surf / Muddy Water
+424,Ambipom,Normal,Technician,Meadow,20,50,0.061509,0.046603,0.050590,0.061130,0.056977,Scratch / Cut / Swift / Fire Punch / Take Down
+424,Ambipom,Normal,Technician,Woodland,20,50,0.030116,0.015953,0.029376,0.029614,0.028987,Scratch / Cut / Swift / Fire Punch / Take Down
+425,Drifloon,Ghost / Flying,Aftermath,Ruins,1,27,2.666947,2.604205,2.119763,2.083268,2.613700,Gust / Payback / Hex / Fly / Shadow Ball
+425,Drifloon,Ghost / Flying,Aftermath,Highlands,1,27,0.836741,0.660869,0.799218,0.535867,0.822133,Gust / Payback / Hex / Fly / Shadow Ball
+426,Drifblim,Ghost / Flying,Aftermath,Ruins,28,50,0.125013,0.122072,0.099364,0.097653,0.122517,Gust / Payback / Hex / Fly / Shadow Ball
+426,Drifblim,Ghost / Flying,Aftermath,Highlands,28,50,0.039222,0.030978,0.037463,0.025119,0.038538,Gust / Payback / Hex / Fly / Shadow Ball
+427,Buneary,Normal,Run Away,Meadow,1,9,1.093495,0.828490,0.899372,1.086757,1.012916,Pound / Cut / Headbutt / Fire Punch / Hyper Voice
+427,Buneary,Normal,Run Away,Woodland,1,9,0.535401,0.283606,0.522242,0.526469,0.515328,Pound / Cut / Headbutt / Fire Punch / Hyper Voice
+428,Lopunny,Normal,Cute Charm,Meadow,10,50,0.061509,0.046603,0.050590,0.061130,0.056977,Pound / Cut / Headbutt / Fire Punch / Hyper Voice
+428,Lopunny,Normal,Cute Charm,Woodland,10,50,0.030116,0.015953,0.029376,0.029614,0.028987,Pound / Cut / Headbutt / Fire Punch / Hyper Voice
+429,Mismagius,Ghost,Levitate,Ruins,20,50,0.125013,0.122072,0.099364,0.097653,0.122517,Astonish / Payback / Hex / Mystical Fire / Shadow Ball
+430,Honchkrow,Dark / Flying,Insomnia,Woodland,20,50,0.059755,0.031652,0.058286,0.058758,0.057514,Payback / Twister / Wing Attack / Fly / Foul Play
+430,Honchkrow,Dark / Flying,Insomnia,Ruins,20,50,0.052506,0.051270,0.041733,0.041014,0.051457,Payback / Twister / Wing Attack / Fly / Foul Play
+430,Honchkrow,Dark / Flying,Insomnia,Highlands,20,50,0.039222,0.030978,0.037463,0.025119,0.038538,Payback / Twister / Wing Attack / Fly / Foul Play
+431,Glameow,Normal,Limber,Meadow,1,37,1.202845,0.911339,0.989310,1.195433,1.114208,Scratch / Cut / Slash / Shadow Ball / Hyper Voice
+431,Glameow,Normal,Limber,Woodland,1,37,0.588941,0.311967,0.574466,0.579116,0.566861,Scratch / Cut / Slash / Shadow Ball / Hyper Voice
+432,Purugly,Normal,Thick Fat,Meadow,38,50,0.071761,0.054370,0.059021,0.071318,0.066473,Scratch / Cut / Slash / Stomping Tantrum / Body Slam
+432,Purugly,Normal,Thick Fat,Woodland,38,50,0.035136,0.018612,0.034272,0.034550,0.033818,Scratch / Cut / Slash / Stomping Tantrum / Body Slam
+433,Chingling,Psychic,Levitate,Ruins,1,9,3.200336,3.125046,2.543715,2.499922,3.136440,Confusion / Charge Beam / Psychic Noise / Shadow Ball / Psychic
+433,Chingling,Psychic,Levitate,Meadow,1,9,0.551122,0.417559,0.453284,0.547726,0.510510,Confusion / Charge Beam / Psychic Noise / Shadow Ball / Psychic
+434,Stunky,Poison / Dark,Stench,Wetlands,1,33,1.557384,1.370578,0.790118,1.484762,1.533128,Acid Spray / Scratch / Venoshock / Slash / Sludge Wave
+434,Stunky,Poison / Dark,Stench,Woodland,1,33,0.535401,0.283606,0.522242,0.526469,0.515328,Acid Spray / Scratch / Venoshock / Slash / Sludge Wave
+435,Skuntank,Poison / Dark,Stench,Wetlands,34,50,0.087603,0.077095,0.044444,0.083518,0.086238,Acid Spray / Scratch / Venoshock / Slash / Sludge Wave
+435,Skuntank,Poison / Dark,Stench,Woodland,34,50,0.030116,0.015953,0.029376,0.029614,0.028987,Acid Spray / Scratch / Venoshock / Slash / Sludge Wave
+436,Bronzor,Steel / Psychic,Levitate,Ruins,1,32,2.933641,2.864625,2.331739,5.728988,2.875070,Confusion / Tackle / Extrasensory / Rock Slide / Psychic
+436,Bronzor,Steel / Psychic,Levitate,Highlands,1,32,0.920415,0.726956,0.879140,1.473634,0.904347,Confusion / Tackle / Extrasensory / Rock Slide / Psychic
+437,Bronzong,Steel / Psychic,Levitate,Ruins,33,50,0.125013,0.122072,0.099364,0.244133,0.122517,Confusion / Tackle / Psybeam / Rock Slide / Psychic
+437,Bronzong,Steel / Psychic,Levitate,Highlands,33,50,0.039222,0.030978,0.037463,0.062797,0.038538,Confusion / Tackle / Psybeam / Rock Slide / Psychic
+438,Bonsly,Rock,Sturdy,Highlands,1,19,2.390688,1.888196,2.283481,3.827620,2.348953,Rock Throw / Trailblaze / Rock Tomb / Slam / Stone Edge
+438,Bonsly,Rock,Sturdy,Desert,1,19,2.606596,2.418006,2.361136,2.945902,2.472418,Rock Throw / Trailblaze / Rock Tomb / Slam / Stone Edge
+439,Mime Jr.,Psychic / Fairy,Soundproof,Ruins,1,19,2.933641,2.864625,2.331739,2.291595,2.875070,Confusion / Pound / Psybeam / Brick Break / Psychic
+439,Mime Jr.,Psychic / Fairy,Soundproof,Meadow,1,19,0.505195,0.382762,0.415510,0.502082,0.467967,Confusion / Pound / Psybeam / Brick Break / Psychic
+440,Happiny,Normal,Natural Cure,Meadow,1,19,1.530893,1.159886,1.259121,1.521460,1.418082,Pound / Disarming Voice / Covet / Drain Punch / Hyper Voice
+440,Happiny,Normal,Natural Cure,Woodland,1,19,0.749561,0.397048,0.731138,0.737056,0.721460,Pound / Disarming Voice / Covet / Drain Punch / Hyper Voice
+441,Chatot,Normal / Flying,Keen Eye,Meadow,1,50,0.874796,0.662792,0.719498,0.869406,0.810333,Echoed Voice / Twister / Round / Fly / Hyper Voice
+441,Chatot,Normal / Flying,Keen Eye,Woodland,1,50,0.428320,0.226885,0.417793,0.421175,0.412263,Echoed Voice / Twister / Round / Fly / Hyper Voice
+441,Chatot,Normal / Flying,Keen Eye,Highlands,1,50,0.669393,0.528695,0.639375,0.428693,0.657707,Echoed Voice / Twister / Round / Fly / Hyper Voice
+442,Spiritomb,Ghost / Dark,Pressure,Ruins,1,50,1.333473,1.302102,1.059881,1.041634,1.306850,Shadow Sneak / Payback / Hex / Facade / Foul Play
+442,Spiritomb,Ghost / Dark,Pressure,Woodland,1,50,0.267700,0.141803,0.261121,0.263234,0.257664,Shadow Sneak / Payback / Hex / Facade / Foul Play
+443,Gible,Dragon / Ground,Sand Veil,Highlands,1,23,2.191464,1.730846,2.093191,1.403461,2.153207,Sand Tomb / Tackle / Dragon Breath / Slash / Dragon Rush
+443,Gible,Dragon / Ground,Sand Veil,Ruins,1,23,1.232129,1.203143,0.979330,0.962470,1.207529,Sand Tomb / Tackle / Dragon Breath / Slash / Dragon Rush
+443,Gible,Dragon / Ground,Sand Veil,Desert,1,23,2.389380,2.216505,2.164375,1.080164,2.266383,Sand Tomb / Tackle / Dragon Breath / Slash / Dragon Rush
+444,Gabite,Dragon / Ground,Sand Veil,Highlands,24,47,0.747090,0.590061,0.713588,0.478452,0.734048,Sand Tomb / Tackle / Dragon Breath / Slash / Dragon Rush
+444,Gabite,Dragon / Ground,Sand Veil,Ruins,24,47,0.420044,0.410162,0.333863,0.328115,0.411658,Sand Tomb / Tackle / Dragon Breath / Slash / Dragon Rush
+444,Gabite,Dragon / Ground,Sand Veil,Desert,24,47,0.814561,0.755627,0.737855,0.368238,0.772630,Sand Tomb / Tackle / Dragon Breath / Slash / Dragon Rush
+445,Garchomp,Dragon / Ground,Sand Veil,Highlands,48,50,0.037355,0.029503,0.035679,0.023923,0.036702,Sand Tomb / Tackle / Dragon Breath / Slash / Dragon Rush
+445,Garchomp,Dragon / Ground,Sand Veil,Ruins,48,50,0.021002,0.020508,0.016693,0.016406,0.020583,Sand Tomb / Tackle / Dragon Breath / Slash / Dragon Rush
+445,Garchomp,Dragon / Ground,Sand Veil,Desert,48,50,0.040728,0.037781,0.036893,0.018412,0.038632,Sand Tomb / Tackle / Dragon Breath / Slash / Dragon Rush
+446,Munchlax,Normal,Pickup,Meadow,1,9,0.874796,0.662792,0.719498,0.869406,0.810333,Tackle / Rock Smash / Covet / Fire Punch / Body Slam
+446,Munchlax,Normal,Pickup,Woodland,1,9,0.428320,0.226885,0.417793,0.421175,0.412263,Tackle / Rock Smash / Covet / Fire Punch / Body Slam
+447,Riolu,Fighting,Steadfast,Highlands,1,9,2.390688,1.888196,2.283481,1.531048,2.348953,Rock Smash / Quick Attack / Force Palm / Ice Punch / Cross Chop
+447,Riolu,Fighting,Steadfast,Meadow,1,9,0.551122,0.417559,0.453284,0.547726,0.510510,Rock Smash / Quick Attack / Force Palm / Ice Punch / Cross Chop
+448,Lucario,Fighting / Steel,Steadfast,Highlands,10,50,0.074709,0.059006,0.071359,0.047845,0.073405,Rock Smash / Quick Attack / Force Palm / Extreme Speed / Meteor Mash
+448,Lucario,Fighting / Steel,Steadfast,Meadow,10,50,0.017223,0.013049,0.014165,0.017116,0.015953,Rock Smash / Quick Attack / Force Palm / Extreme Speed / Meteor Mash
+448,Lucario,Fighting / Steel,Steadfast,Ruins,10,50,0.042004,0.041016,0.033386,0.032811,0.041166,Rock Smash / Quick Attack / Force Palm / Extreme Speed / Meteor Mash
+449,Hippopotas,Ground,Sand Stream,Desert,1,33,5.171817,4.797630,4.684794,5.845044,4.905590,Sand Tomb / Tackle / Bulldoze / Crunch / Earthquake
+449,Hippopotas,Ground,Sand Stream,Highlands,1,33,0.836741,0.660869,0.799218,1.339667,0.822133,Sand Tomb / Tackle / Bulldoze / Crunch / Earthquake
+450,Hippowdon,Ground,Sand Stream,Desert,34,50,0.193943,0.179911,0.175680,0.219189,0.183960,Sand Tomb / Tackle / Bulldoze / Crunch / Earthquake
+450,Hippowdon,Ground,Sand Stream,Highlands,34,50,0.031378,0.024783,0.029971,0.050238,0.030830,Sand Tomb / Tackle / Bulldoze / Crunch / Earthquake
+451,Skorupi,Poison / Bug,Battle Armor,Wetlands,1,39,1.557384,1.370578,0.790118,1.484762,1.533128,Fury Cutter / Cut / Venoshock / Crunch / Sludge Bomb
+451,Skorupi,Poison / Bug,Battle Armor,Woodland,1,39,0.535401,0.283606,0.522242,0.526469,0.515328,Fury Cutter / Cut / Venoshock / Crunch / Sludge Bomb
+452,Drapion,Poison / Dark,Battle Armor,Wetlands,40,50,0.073002,0.064246,0.037037,0.069598,0.071865,Poison Fang / Fell Stinger / Knock Off / X-Scissor / Sludge Bomb
+452,Drapion,Poison / Dark,Battle Armor,Woodland,40,50,0.025097,0.013294,0.024480,0.024678,0.024156,Poison Fang / Fell Stinger / Knock Off / X-Scissor / Sludge Bomb
+453,Croagunk,Poison / Fighting,Anticipation,Wetlands,1,36,1.713122,1.507636,0.869130,1.633238,1.686441,Rock Smash / Fury Cutter / Venoshock / Ice Punch / Sludge Bomb
+453,Croagunk,Poison / Fighting,Anticipation,Woodland,1,36,0.588941,0.311967,0.574466,0.579116,0.566861,Rock Smash / Fury Cutter / Venoshock / Ice Punch / Sludge Bomb
+453,Croagunk,Poison / Fighting,Anticipation,Highlands,1,36,0.920415,0.726956,0.879140,0.589453,0.904347,Rock Smash / Fury Cutter / Venoshock / Ice Punch / Sludge Bomb
+454,Toxicroak,Poison / Fighting,Anticipation,Wetlands,37,50,0.073002,0.064246,0.037037,0.069598,0.071865,Rock Smash / Fury Cutter / Venoshock / Ice Punch / Sludge Bomb
+454,Toxicroak,Poison / Fighting,Anticipation,Woodland,37,50,0.025097,0.013294,0.024480,0.024678,0.024156,Rock Smash / Fury Cutter / Venoshock / Ice Punch / Sludge Bomb
+454,Toxicroak,Poison / Fighting,Anticipation,Highlands,37,50,0.039222,0.030978,0.037463,0.025119,0.038538,Rock Smash / Fury Cutter / Venoshock / Ice Punch / Sludge Bomb
+455,Carnivine,Grass,Levitate,Woodland,1,50,0.764858,1.012878,0.746059,0.752098,0.736183,Vine Whip / Cut / Magical Leaf / Crunch / Energy Ball
+455,Carnivine,Grass,Levitate,Meadow,1,50,0.275561,0.521949,0.226642,0.273863,0.255255,Vine Whip / Cut / Magical Leaf / Crunch / Energy Ball
+456,Finneon,Water,Swift Swim,Wetlands,1,30,1.557384,1.370578,1.975295,1.484762,1.533128,Water Gun / Pound / Water Pulse / Facade / Surf
+457,Lumineon,Water,Swift Swim,Wetlands,31,50,0.087603,0.077095,0.111110,0.083518,0.086238,Water Gun / Pound / Water Pulse / Air Slash / Surf
+458,Mantyke,Water / Flying,Swift Swim,Wetlands,1,19,1.557384,1.370578,1.975295,1.484762,1.533128,Water Gun / Tackle / Bubble Beam / Headbutt / Surf
+458,Mantyke,Water / Flying,Swift Swim,Highlands,1,19,0.836741,0.660869,1.998046,0.535867,0.822133,Water Gun / Tackle / Bubble Beam / Headbutt / Surf
+459,Snover,Grass / Ice,Snow Warning,Snowfield,1,39,11.505163,24.361574,11.107640,11.505163,5.339688,Powder Snow / Weather Ball / Razor Leaf / Mega Punch / Ice Beam
+460,Abomasnow,Grass / Ice,Snow Warning,Snowfield,40,50,0.539305,1.141949,0.520671,0.539305,0.250298,Powder Snow / Rock Smash / Ice Punch / Rock Slide / Ice Beam
+461,Weavile,Dark / Ice,Pressure,Snowfield,20,50,0.539305,0.456780,0.520671,0.539305,0.250298,Ice Shard / Scratch / Assurance / Slash / Foul Play
+462,Magnezone,Electric / Steel,Magnet Pull,Meadow,36,50,0.041006,0.031068,0.084316,0.040753,0.037984,Thunder Shock / Tackle / Spark / Tri Attack / Thunderbolt
+462,Magnezone,Electric / Steel,Magnet Pull,Ruins,36,50,0.042004,0.041016,0.083466,0.032811,0.041166,Thunder Shock / Tackle / Spark / Tri Attack / Thunderbolt
+463,Lickilicky,Normal,Own Tempo,Meadow,20,50,0.051258,0.038835,0.042158,0.050942,0.047480,Terrain Pulse / Cut / Stomp / Fire Punch / Slam
+463,Lickilicky,Normal,Own Tempo,Woodland,20,50,0.025097,0.013294,0.024480,0.024678,0.024156,Terrain Pulse / Cut / Stomp / Fire Punch / Slam
+464,Rhyperior,Ground / Rock,Lightning Rod,Desert,43,50,0.193943,0.179911,0.175680,0.219189,0.183960,Smack Down / Tackle / Bulldoze / Poison Jab / Earthquake
+464,Rhyperior,Ground / Rock,Lightning Rod,Highlands,43,50,0.031378,0.024783,0.029971,0.050238,0.030830,Smack Down / Tackle / Bulldoze / Poison Jab / Earthquake
+465,Tangrowth,Grass,Chlorophyll,Woodland,20,50,0.047804,0.063305,0.046629,0.047006,0.046011,Mega Drain / Cut / Giga Drain / Slam / Energy Ball
+465,Tangrowth,Grass,Chlorophyll,Meadow,20,50,0.017223,0.032622,0.014165,0.017116,0.015953,Mega Drain / Cut / Giga Drain / Slam / Energy Ball
+466,Electivire,Electric,Motor Drive,Meadow,36,50,0.041006,0.031068,0.084316,0.040753,0.037984,Thunder Shock / Quick Attack / Shock Wave / Fire Punch / Thunderbolt
+466,Electivire,Electric,Motor Drive,Ruins,36,50,0.042004,0.041016,0.083466,0.032811,0.041166,Thunder Shock / Quick Attack / Shock Wave / Fire Punch / Thunderbolt
+467,Magmortar,Fire,Flame Body,Volcanic,36,50,0.259291,0.271064,0.259291,0.259291,0.259291,Ember / Clear Smog / Flame Wheel / Thunder Punch / Flamethrower
+467,Magmortar,Fire,Flame Body,Highlands,36,50,0.031378,0.061956,0.029971,0.020095,0.030830,Ember / Clear Smog / Flame Wheel / Thunder Punch / Flamethrower
+468,Togekiss,Fairy / Flying,Hustle,Meadow,36,50,0.041006,0.031068,0.033726,0.040753,0.094961,Fairy Wind / Pound / Air Slash / Fly / Play Rough
+468,Togekiss,Fairy / Flying,Hustle,Woodland,36,50,0.020078,0.010635,0.019584,0.019743,0.048312,Fairy Wind / Pound / Air Slash / Fly / Play Rough
+468,Togekiss,Fairy / Flying,Hustle,Highlands,36,50,0.031378,0.024783,0.029971,0.020095,0.077075,Fairy Wind / Pound / Air Slash / Fly / Play Rough
+469,Yanmega,Bug / Flying,Speed Boost,Woodland,20,50,0.059755,0.079131,0.058286,0.058758,0.057514,Struggle Bug / Tackle / Bug Bite / Slash / Bug Buzz
+469,Yanmega,Bug / Flying,Speed Boost,Meadow,20,50,0.021528,0.040777,0.017706,0.021396,0.019942,Struggle Bug / Tackle / Bug Bite / Slash / Bug Buzz
+469,Yanmega,Bug / Flying,Speed Boost,Highlands,20,50,0.039222,0.077446,0.037463,0.025119,0.038538,Struggle Bug / Tackle / Bug Bite / Slash / Bug Buzz
+470,Leafeon,Grass,Leaf Guard,Woodland,20,50,0.047804,0.063305,0.046629,0.047006,0.046011,Razor Leaf / Tackle / Magical Leaf / Giga Drain / Leaf Blade
+470,Leafeon,Grass,Leaf Guard,Meadow,20,50,0.017223,0.032622,0.014165,0.017116,0.015953,Razor Leaf / Tackle / Magical Leaf / Giga Drain / Leaf Blade
+471,Glaceon,Ice,Snow Cloak,Snowfield,20,50,0.431444,0.365424,0.416536,0.431444,0.500596,Ice Shard / Tackle / Ice Fang / Headbutt / Ice Beam
+472,Gliscor,Ground / Flying,Hyper Cutter,Desert,20,50,0.242429,0.224889,0.219600,0.273986,0.229950,Sand Tomb / Quick Attack / Acrobatics / Poison Jab / High Horsepower
+472,Gliscor,Ground / Flying,Hyper Cutter,Highlands,20,50,0.039222,0.030978,0.037463,0.062797,0.038538,Sand Tomb / Quick Attack / Acrobatics / Poison Jab / High Horsepower
+473,Mamoswine,Ice / Ground,Oblivious,Snowfield,36,50,0.431444,0.365424,0.416536,0.431444,0.500596,Powder Snow / Tackle / Ice Fang / Rock Slide / Earthquake
+473,Mamoswine,Ice / Ground,Oblivious,Desert,36,50,0.081456,0.075563,0.073786,0.036824,0.193158,Powder Snow / Tackle / Ice Fang / Rock Slide / Earthquake
+474,Porygon-Z,Normal,Adaptability,Meadow,36,50,0.041006,0.031068,0.033726,0.040753,0.037984,Tackle / Thunder Shock / Swift / Discharge / Tri Attack
+474,Porygon-Z,Normal,Adaptability,Woodland,36,50,0.020078,0.010635,0.019584,0.019743,0.019325,Tackle / Thunder Shock / Swift / Discharge / Tri Attack
+475,Gallade,Psychic / Fighting,Steadfast,Ruins,36,50,0.100011,0.097658,0.079491,0.078123,0.098014,Rock Smash / False Swipe / Psybeam / Slash / Psychic
+475,Gallade,Psychic / Fighting,Steadfast,Meadow,36,50,0.017223,0.013049,0.014165,0.017116,0.015953,Rock Smash / False Swipe / Psybeam / Slash / Psychic
+475,Gallade,Psychic / Fighting,Steadfast,Highlands,36,50,0.031378,0.024783,0.029971,0.020095,0.030830,Rock Smash / False Swipe / Psybeam / Slash / Psychic
+476,Probopass,Rock / Steel,Sturdy,Highlands,20,50,0.074709,0.059006,0.071359,0.119613,0.073405,Smack Down / Tackle / Rock Slide / Tri Attack / Stone Edge
+476,Probopass,Rock / Steel,Sturdy,Desert,20,50,0.081456,0.075563,0.073786,0.092059,0.077263,Smack Down / Tackle / Rock Slide / Tri Attack / Stone Edge
+476,Probopass,Rock / Steel,Sturdy,Ruins,20,50,0.042004,0.041016,0.033386,0.082029,0.041166,Smack Down / Tackle / Rock Slide / Tri Attack / Stone Edge
+477,Dusknoir,Ghost,Pressure,Ruins,38,50,0.100011,0.097658,0.079491,0.078123,0.098014,Shadow Sneak / Payback / Hex / Fire Punch / Shadow Ball
+478,Froslass,Ice / Ghost,Snow Cloak,Snowfield,20,50,0.647165,0.548135,0.624805,0.647165,0.750894,Powder Snow / Draining Kiss / Ice Fang / Headbutt / Ice Beam
+478,Froslass,Ice / Ghost,Snow Cloak,Ruins,20,50,0.063007,0.061524,0.050079,0.049217,0.154372,Powder Snow / Draining Kiss / Ice Fang / Headbutt / Ice Beam
+479,Rotom,Electric / Ghost,Levitate,Ruins,1,50,1.866863,1.822943,3.709585,1.458288,1.829590,Thunder Shock / Disarming Voice / Hex / Facade / Thunderbolt
+480,Uxie,Psychic,Levitate,Ruins,45,50,0.008334,0.008138,0.006624,0.006510,0.008168,Confusion / Charge Beam / Psybeam / Tri Attack / Psychic
+480,Uxie,Psychic,Levitate,Meadow,45,50,0.001435,0.001087,0.001180,0.001426,0.001329,Confusion / Charge Beam / Psybeam / Tri Attack / Psychic
+481,Mesprit,Psychic,Levitate,Ruins,45,50,0.008334,0.008138,0.006624,0.006510,0.008168,Confusion / Charge Beam / Psybeam / Tri Attack / Psychic
+481,Mesprit,Psychic,Levitate,Meadow,45,50,0.001435,0.001087,0.001180,0.001426,0.001329,Confusion / Charge Beam / Psybeam / Tri Attack / Psychic
+482,Azelf,Psychic,Levitate,Ruins,45,50,0.008334,0.008138,0.006624,0.006510,0.008168,Confusion / Payback / Psybeam / Tri Attack / Psychic
+482,Azelf,Psychic,Levitate,Meadow,45,50,0.001435,0.001087,0.001180,0.001426,0.001329,Confusion / Payback / Psybeam / Tri Attack / Psychic
+483,Dialga,Steel / Dragon,Pressure,Ruins,45,50,0.008334,0.008138,0.006624,0.016276,0.008168,Twister / Fury Cutter / Dragon Breath / Slash / Iron Tail
+483,Dialga,Steel / Dragon,Pressure,Highlands,45,50,0.002615,0.002065,0.002498,0.004186,0.002569,Twister / Fury Cutter / Dragon Breath / Slash / Iron Tail
+484,Palkia,Water / Dragon,Pressure,Wetlands,45,50,0.004867,0.004283,0.006173,0.004640,0.004791,Twister / Fury Cutter / Dragon Breath / Surf / Aqua Tail
+484,Palkia,Water / Dragon,Pressure,Highlands,45,50,0.002615,0.002065,0.006244,0.001675,0.002569,Twister / Fury Cutter / Dragon Breath / Surf / Aqua Tail
+485,Heatran,Fire / Steel,Flash Fire,Volcanic,45,50,0.021608,0.022589,0.021608,0.021608,0.021608,Fire Spin / Rock Smash / Fire Fang / Crunch / Heat Wave
+485,Heatran,Fire / Steel,Flash Fire,Highlands,45,50,0.002615,0.005163,0.002498,0.001675,0.002569,Fire Spin / Rock Smash / Fire Fang / Crunch / Heat Wave
+485,Heatran,Fire / Steel,Flash Fire,Ruins,45,50,0.003500,0.008545,0.002782,0.002734,0.003430,Fire Spin / Rock Smash / Fire Fang / Crunch / Heat Wave
+486,Regigigas,Normal,Slow Start,Meadow,45,50,0.003417,0.002589,0.002811,0.003396,0.003165,Pound / Payback / Stomp / Fire Punch / Mega Punch
+486,Regigigas,Normal,Slow Start,Woodland,45,50,0.001673,0.000886,0.001632,0.001645,0.001610,Pound / Payback / Stomp / Fire Punch / Mega Punch
+487,Giratina,Ghost / Dragon,Pressure,Ruins,45,50,0.008334,0.008138,0.006624,0.006510,0.008168,Shadow Sneak / Fury Cutter / Hex / Slash / Dragon Claw
+487,Giratina,Ghost / Dragon,Pressure,Highlands,45,50,0.002615,0.002065,0.002498,0.001675,0.002569,Shadow Sneak / Fury Cutter / Hex / Slash / Dragon Claw
+488,Cresselia,Psychic,Levitate,Ruins,45,50,0.008334,0.008138,0.006624,0.006510,0.008168,Confusion / Fury Cutter / Psybeam / Slash / Psychic
+488,Cresselia,Psychic,Levitate,Meadow,45,50,0.001435,0.001087,0.001180,0.001426,0.001329,Confusion / Fury Cutter / Psybeam / Slash / Psychic
+489,Phione,Water,Hydration,Wetlands,45,50,0.004867,0.004283,0.006173,0.004640,0.004791,Water Gun / Weather Ball / Bubble Beam / Facade / Surf
+490,Manaphy,Water,Hydration,Wetlands,45,50,0.004867,0.004283,0.006173,0.004640,0.004791,Water Gun / Weather Ball / Bubble Beam / Shadow Ball / Surf
+491,Darkrai,Dark,Bad Dreams,Woodland,45,50,0.003984,0.002110,0.003886,0.003917,0.003834,Payback / Quick Attack / Knock Off / Rock Slide / Foul Play
+491,Darkrai,Dark,Bad Dreams,Ruins,45,50,0.003500,0.003418,0.002782,0.002734,0.003430,Payback / Quick Attack / Knock Off / Rock Slide / Foul Play
+492,Shaymin,Grass,Natural Cure,Woodland,45,50,0.003984,0.005275,0.003886,0.003917,0.003834,Trailblaze / Quick Attack / Magical Leaf / Air Slash / Energy Ball
+492,Shaymin,Grass,Natural Cure,Meadow,45,50,0.001435,0.002718,0.001180,0.001426,0.001329,Trailblaze / Quick Attack / Magical Leaf / Air Slash / Energy Ball
+493,Arceus,Normal,Multitype,Meadow,45,50,0.003417,0.002589,0.002811,0.003396,0.003165,Echoed Voice / Cut / Headbutt / Rock Slide / Hyper Voice
+493,Arceus,Normal,Multitype,Woodland,45,50,0.001673,0.000886,0.001632,0.001645,0.001610,Echoed Voice / Cut / Headbutt / Rock Slide / Hyper Voice
