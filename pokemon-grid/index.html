@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>포켓몬 그리드 카드 배틀 v2.6.1</title>
+<title>포켓몬 그리드 카드 배틀 v2.8</title>
 <meta name="description" content="16×20 전술 모드와 클래식 모드. 카드 3장을 예약하고 8개 체육관에 도전해 알을 부화시키자.">
 <meta property="og:title" content="포켓몬 그리드 카드 배틀">
 <meta property="og:description" content="카드 3장을 미리 골라 싸우는 그리드 배틀 팬 게임">
@@ -475,6 +475,10 @@ body:not(.no-fx) .reveal{animation:riseEgg .55s both}}
 .gift:hover,.gift:focus-visible{box-shadow:inset 0 0 25px color-mix(in srgb,var(--hue) 16%,transparent);outline:2px solid var(--hue)}
 .gift strong,.gift em,.gift small{color:var(--hue);font-style:normal;font-weight:800}.gift strong{font-size:30px;margin:16px 0 0}.gift b{font-size:19px}.gift span{font-size:14px;line-height:1.55;word-break:keep-all;color:#ebdfe9}.gift em{margin-top:auto;padding-top:16px}
 @media(max-width:680px){.growth{margin:0 auto;padding:4px}.giftgrid{grid-template-columns:1fr;gap:9px}.gift{display:grid;grid-template-columns:1fr auto;gap:6px;padding:14px}.gift strong{grid-area:1/2/3/3;margin:0;font-size:22px;align-self:center}.gift span{grid-column:1/-1;font-size:13px}.gift em{display:none}.gift b{font-size:17px}.hud-trait{font-size:9px}}
+.surface28{position:absolute;inset:0;text-align:right;font-size:12px;padding:3px;pointer-events:none}
+.reachDot{position:absolute;top:7%;left:7%;width:9px;height:9px;background:#ff607d;box-shadow:0 0 0 1px #371321;border-radius:50%;pointer-events:none;z-index:3}
+.forecast{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 8px;padding:4px 0;font-size:12px;color:#ffbac3}
+.forecast b{color:#ffd68b}.forecast button{font-size:11px;padding:4px 7px}.forecast button.on{border-color:#ff607d;color:#ffbac3}
 </style>
 </head>
 <body>
@@ -1443,21 +1447,8 @@ function spriteHTML(species,back,cls,flip){
   return '<span class="sprite-wrap'+(flip?" flip":"")+'"><img class="sprite '+cls+'" src="'+src+'" alt="'+esc(sp.name)+'">'
     +'<span class="token-dot" style="background:'+TYPE_COLOR[sp.types[0]]+'">'+esc(sp.name.slice(0,2))+"</span></span>";
 }
-/* 스프라이트 방향: 모든 칸에서 상대가 많은 쪽을 바라본다(우선도 1).
-   상대가 위쪽에 많으면 뒷모습, 아래쪽에 많으면 앞모습. 좌우도 상대가 많은 쪽.
-   좌우 동수면 오른쪽 칸은 왼쪽, 왼쪽 칸은 오른쪽(중앙)을 선호한다(우선도 2).
-   상하 동수면 진영 기본값(내 포켓몬 뒷모습, 상대 앞모습).
-   원본 DPPT 앞모습은 왼쪽, 뒷모습은 오른쪽을 보고 있어 flip을 그에 맞춰 계산한다. */
-function spriteFacing(m){
-  const foes=mons.filter(mm=>mm.team!==m.team&&alive(mm));
-  let above=0,below=0,left=0,right=0;
-  foes.forEach(f=>{
-    if(f.y<m.y)above++;else if(f.y>m.y)below++;
-    if(f.x<m.x)left++;else if(f.x>m.x)right++;
-  });
-  const back=above>below?true:below>above?false:m.team==="player";
-  const faceRight=right>left?true:left>right?false:m.x<2;
-  return {back,flip:faceRight!==back};
+/* 양 축에서 각각 다수결, 동수면 가까운 적을 우선한다. */
+function spriteFacing(m){return faceUnits(m,mons,COLS);
 }
 
 /* ================= 사운드 (WebAudio, 기본 꺼짐) ================= */
@@ -1542,6 +1533,7 @@ function toolbarHTML(){
     +"</div>";
 }
 function bindToolbar(){
+  if(byId('reach28'))byId('reach28').onclick=()=>{intel=!intel;renderBattle()};
   app.querySelectorAll("[data-tool]").forEach(b=>b.addEventListener("click",()=>{
     const t=b.getAttribute("data-tool");
     if(t==="help")showTutorial();
@@ -1773,22 +1765,159 @@ function tile(x,y){
   return patches.some(([u,v])=>[[x,y],[15-x,19-y]].some(([i,j])=>i>=u&&i<u+3&&j>=v&&j<v+2));
 }
 const onTile=p=>cellsOf(p).some(c=>tile(c.x,c.y));
-function movement(p){return p.status==='para'?2:Math.max(1,4+p.stages.spe+stride(p))}
-function route(p,c){
-  const [dx,dy]=vectors[c.angle??0],path=[];
-  let x=p.x,y=p.y,n=Math.min(c.steps||movement(p),movement(p)),slid=false,was=onTile(p);
-  for(let i=0;i<n;i++){
-    if(!fits(x+dx,y+dy))break;
-    x+=dx;y+=dy;
-    const q={x,y};path.push(q);
-    const now=onTile(q);
-    if(!slid&&gymIndex===1&&!was&&now){n+=2;slid=true;}
-    was=now;
-  }
-  return path;
+// Temporary surfaces are independent of move fields, rocks and weather.
+let ground={},intel=false,enemyLocked=false;
+const surfaces={
+ fire:['불길','♨','#ff663a','지나가면 화상'],water:['물','≈','#45baff','연결된 물로 전기 공격 전파'],
+ ice:['빙판','❄','#91f3ff','진입 시 추가 이동'],rift:['균열','ϟ','#e8a16c','최대 HP 8% 피해'],
+ vine:['덩굴','✳','#7adf76','진입 즉시 정지'],gas:['독안개','☠','#d88cff','지나가면 중독'],
+ sand:['모래','∴','#e7c56e','이동 1칸 소모'],stone:['굳은 바닥','▪','#bcb7b4','기존 지형 효과 차단']
+};
+const groundMoves=new Map();
+for(const [kind,ids] of Object.entries({
+ fire:'flamethrower firespin heatwave fireblast inferno blastburn burningjealousy overheat mysticalfire incinerate',
+ water:'surf muddywater hydroPump hydrocannon whirlpool wavecrash',
+ ice:'icebeam blizzard icywind avalanche',
+ vine:'vineWhip powerWhip frenzyplant grassknot grasspledge',
+ rift:'earthquake bulldoze magnitude stompingtantrum',
+ gas:'poisongas smog poisonpowder sludgewave',wind:'hurricane twister fairywind ominouswind gust',sand:'sandtomb'
+}))for(const id of ids.split(' '))if(SKILLS[id])groundMoves.set(SKILLS[id],kind);
+const seeking=new Set([SKILLS.aurasphere,SKILLS.electroball,SKILLS.shadowBall].filter(Boolean));
+const groundAt=(x,y)=>ground[key(x,y)]?.kind;
+const baseTile=(x,y)=>tile(x,y)&&(!groundAt(x,y)||![1,4,6,7].includes(gymIndex));
+const liveTile=p=>cellsOf(p).some(q=>baseTile(q.x,q.y));
+const under=(q,fine)=>fine?cellsOf(q):[q];
+const surfaceUnder=(q,kind,fine)=>under(q,fine).some(p=>groundAt(p.x,p.y)===kind);
+function safeOn(m,k){
+ const t=spOf(m).types;
+ if(k==='gas')return t.includes('Poison')||t.includes('Steel')||trait(m)===17;
+ if(groundImmune(m))return true;
+ if(k==='fire')return t.includes('Fire')||[18,41].includes(trait(m));
+ if(k==='sand')return t.some(x=>['Rock','Ground','Steel'].includes(x))||[8,146,159,142].includes(trait(m));
+ return t.includes(({ice:'Ice',vine:'Grass',rift:'Ground'})[k]);
 }
+function stepRoute(p,dx,dy,n,fine){
+ const path=[];let x=p.x,y=p.y,slid=false;
+ const icy=q=>surfaceUnder(q,'ice',fine)||(fine&&gymIndex===1&&liveTile(q));
+ let ice=icy(p);
+ for(let i=0;i<n;i++){
+  if(!(fine?fits:inBoard)(x+dx,y+dy))break;
+  x+=dx;y+=dy;const q={x,y};path.push(q);
+  if(surfaceUnder(q,'vine',fine)&&!safeOn(p,'vine'))break;
+  if(surfaceUnder(q,'sand',fine)&&!safeOn(p,'sand'))n--;
+  const next=icy(q);
+  if(!slid&&!ice&&next&&!safeOn(p,'ice')){n+=fine?2:1;slid=true}
+  ice=next;
+ }
+ return path;
+}
+function classicRoute(m,dir,n){
+ const {x,y}=DIRS[dir];return stepRoute(m,x,y,n,false);
+}
+function surfaceContact(m,path,fine){
+ if(!alive(m))return;
+ for(const q of path)for(const p of under(q,fine)){
+  const kind=groundAt(p.x,p.y);
+  if(!['fire','gas','rift'].includes(kind)||safeOn(m,kind)||m['ground_'+kind]===round)continue;
+  m['ground_'+kind]=round;
+  if(kind==='rift'){
+   log(spOf(m).name+' 균열 피해');applyDamage(m,Math.ceil(m.maxHp*.08),null,{ignoreGuard:true});
+   if(!alive(m))return;
+  }else tryStatus(m,kind==='fire'?'burn':'poison',null);
+ }
+}
+function connectWater(set,w,h){
+ const queue=[...set].filter(n=>groundAt(n%w,Math.floor(n/w))==='water');
+ for(let i=0;i<queue.length;i++){
+  const n=queue[i],x=n%w,y=Math.floor(n/w);
+  for(const [a,b] of [[x-1,y],[x+1,y],[x,y-1],[x,y+1]]){
+   const k=b*w+a;
+   if(a>=0&&a<w&&b>=0&&b<h&&!set.has(k)&&groundAt(a,b)==='water'){set.add(k);queue.push(k)}
+  }
+ }
+ return set;
+}
+function classicRange(s,x,y,team){
+ const cells=patternCells(s,x,y,team);
+ if(s.type!=='Electric'||!s.power)return cells;
+ return [...connectWater(new Set(cells.map(q=>q.y*COLS+q.x)),COLS,ROWS)].map(n=>({x:n%COLS,y:Math.floor(n/COLS)}));
+}
+function stamp(x,y,kind,left=2){
+ if(!(tactical()?inside:inBoard)(x,y))return;
+ const prev=groundAt(x,y),tileOn=tactical()&&baseTile(x,y);
+ if(kind==='water'&&(prev==='rift'||tileOn&&[6,7].includes(gymIndex)))kind='stone';
+ if(kind==='fire'&&(prev==='water'||prev==='ice'||tileOn&&gymIndex===1))kind='water';
+ if(kind==='water'&&weather?.kind==='snow')kind='ice';
+ if(kind==='fire'&&weather?.kind==='rain')kind='water';
+ if(kind==='ice'&&weather?.kind==='sunny')kind='water';
+ ground[key(x,y)]={kind,left};
+}
+function paintGround(s,cells,m){
+ const kind=groundMoves.get(s);if(!kind)return;
+ if(kind==='wind'){
+  const spread=[];
+  for(const {x,y} of cells){
+   const k=groundAt(x,y);
+   if(k==='fire'||k==='gas')for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]])spread.push([x+dx,y+dy,k]);
+  }
+  for(const [x,y,k] of spread)stamp(x,y,k);
+  if(spread.length)log('강풍으로 불길과 독안개가 주변으로 퍼졌다.');
+  return;
+ }
+ for(const {x,y} of cells)stamp(x,y,kind,['vine','ice','water'].includes(kind)?3:2);
+ if(cells.length)log(s.name+' · '+surfaces[kind][0]+' 생성'+(weather?' · '+WEATHER_KO[weather.kind]+' 적용':''));
+}
+function climate(){
+ const w=weather?.kind;if(!w)return;
+ for(const [pos,g] of Object.entries(ground)){
+  if(w==='rain'&&g.kind==='fire'||w==='sunny'&&g.kind==='ice')ground[pos]={...g,kind:'water'};
+  else if(w==='snow'&&g.kind==='water')ground[pos]={...g,kind:'ice'};
+  else if(w==='sunny'&&g.kind==='water')delete ground[pos];
+ }
+ if(w==='sand'){
+  const fine=tactical(),h=fine?20:ROWS,wid=fine?16:COLS;
+  for(let i=0;i<(fine?10:1);i++){
+   const x=(round*5+i*7)%wid,y=1+(round*3+i*5)%(h-2);
+   for(const [a,b] of [[x,y],[wid-1-x,h-1-y]])if(!groundAt(a,b))stamp(a,b,'sand');
+  }
+ }
+}
+function expireGround(){
+ for(const [k,g] of Object.entries(ground)){
+  if(g.left<=1)delete ground[k];else ground[k]={...g,left:g.left-1};
+ }
+ climate();
+}
+function faceUnits(m,units,width){
+ const foes=units.filter(t=>alive(t)&&t.team!==m.team);
+ const axis=k=>{
+  const count=foes.reduce((z,t)=>z+Math.sign(t[k]-m[k]),0);
+  if(count)return Math.sign(count);
+  const close=foes.filter(t=>t[k]!==m[k]).sort((a,b)=>Math.hypot(a.x-m.x,a.y-m.y)-Math.hypot(b.x-m.x,b.y-m.y)||a.id-b.id);
+  return close.length?Math.sign(close[0][k]-m[k]):0;
+ };
+ const vertical=axis('y'),horizontal=axis('x');
+ const back=vertical?vertical<0:m.team==='player';
+ const right=horizontal?horizontal>0:m.x+(width===16?1:.5)<width/2;
+ return {back,flip:right!==back};
+}
+function lockGuide(p,s,c){
+ if(!seeking.has(s))return c;
+ const q=aimPoint(p,c),near=mons.filter(b=>alive(b)&&b.team!==p.team).map(b=>[b,Math.hypot(b.x+.5-q.x,b.y+.5-q.y)]).sort((a,b)=>a[1]-b[1])[0];
+ return near&&near[1]<=2?{...c,lock:near[0].id}:c;
+}
+function guidedPoint(p,c,simTarget){
+ const q=aimPoint(p,c),target=simTarget||mons.find(b=>b.id===c.lock&&alive(b)&&b.team!==p.team);
+ if(!target)return q;
+ const dx=target.x+1-q.x,dy=target.y+1-q.y;
+ const f=Math.min(1,2/(Math.hypot(dx,dy)||1));
+ return aimPoint(p,{tx:q.x+Math.trunc(dx*f),ty:q.y+Math.trunc(dy*f)});
+}
+
+function movement(p){return p.status==='para'?2:Math.max(1,4+p.stages.spe+stride(p))}
+function route(p,c){const [dx,dy]=vectors[c.angle??0];return stepRoute(p,dx,dy,Math.min(c.steps||movement(p),movement(p)),true)}
 function land(m,path){
-  if(!alive(m)||!path.length||!path.some(onTile)||m.tileRound===round)return;
+  if(!alive(m)||!path.length||!path.some(liveTile)||m.tileRound===round)return;
   m.tileRound=round;
   if(gymIndex===0||gymIndex===2){const n=gymIndex===0?6:10;m.mana=Math.min(100,m.mana+n);floatText(m.x,m.y,'+'+n+' PP','pp');}
   if(gymIndex===3)healMon(m,Math.ceil(m.maxHp*.08));
@@ -1805,7 +1934,8 @@ function aimPoint(p,c){
   const dx=x-p.x-1,dy=y-p.y-1,k=Math.min(1,14/Math.max(1,Math.hypot(dx,dy)));
   return {x:lim(Math.round(p.x+1+dx*k),0,15),y:lim(Math.round(p.y+1+dy*k),0,19)};
 }
-function maskFor(p,s,c={}){
+function maskFor(p,s,c={}){const mask=baseMask(p,s,c);return p.id!=null&&s.type==='Electric'&&s.power?connectWater(mask,16,20):mask}
+function baseMask(p,s,c={}){
   const out=new Set(),pat=s.pattern,add=(x,y)=>{if(inside(x,y))out.add(y*16+x)};
   const ox=p.x+1,oy=p.y+1;
   if(!PATTERN_OFFSETS[pat])return out;
@@ -1828,7 +1958,7 @@ function maskFor(p,s,c={}){
     }
     out.end={x,y};return out;
   }
-  const point=aimPoint(p,c);
+  const point=guidedPoint(p,c);
   for(let y=0;y<20;y++)for(let x=0;x<16;x++){
     const dx=x+.5-ox,dy=y+.5-oy,d=Math.hypot(dx,dy),f=dx*ux+dy*uy,w=Math.abs(dx*uy-dy*ux);
     let ok=false;
@@ -1860,7 +1990,7 @@ function predict(m,cards=plans[m.id]||[]){
   for(const c of cards){
     if(c.kind==='move'){
       const path=route(p,c);Object.assign(p,path.at(-1)||{});
-      if(p.tileRound!==round&&path.some(onTile)&&[0,2].includes(gymIndex)){
+      if(p.tileRound!==round&&path.some(liveTile)&&[0,2].includes(gymIndex)){
         p.mana=Math.min(100,p.mana+(gymIndex===0?6:10));p.tileRound=round;
       }
     }
@@ -1874,36 +2004,152 @@ function predict(m,cards=plans[m.id]||[]){
   }
   p.moveDist=movement(p);return p;
 }
-function tacticalAI(team){
-  for(const m of mons.filter(m=>alive(m)&&m.team===team)){
-    const queue=plans[m.id]=[],enemies=mons.filter(b=>alive(b)&&b.team!==team);
-    for(let i=0;i<3;i++){
-      const p=predict(m),options=[],dist=q=>Math.min(...enemies.map(t=>Math.hypot(q.x-t.x,q.y-t.y)));
-      const add=(c,score)=>options.push({c,score:score+Math.random()*5});
-      for(let angle=0;angle<8;angle++){
-        const c={kind:'move',angle,steps:p.moveDist},to=route(p,c).at(-1);
-        if(to&&!m.bindLeft)add(c,(dist(p)-dist(to))*3+(onTile(to)?[2,0,4,5,-12,0,-13,-10][gymIndex]:0));
-      }
-      for(const skillId of m.skills){
-        const s=SKILLS[skillId];if(planValid(m,{kind:'skill',skillId}))continue;
-        const aims=aiming(s)==='point'?enemies.map(t=>({tx:t.x+1,ty:t.y+1})):aiming(s)==='none'?[{}]:vectors.map((_,angle)=>({angle}));
-        for(const aim of aims){
-          const c={kind:'skill',skillId,...aim},mask=maskFor(p,s,c);
-          let score=s.pattern==='self'?(s.heal?(p.hp<p.maxHp*.6?55:-20):12):s.pattern==='ally'?11:s.terrainKind||s.hazard||s.hazardKind?10:0;
-          for(const t of mons.filter(t=>alive(t)&&t.id!==m.id)){
-            const n=overlap(mask,t);if(!n)continue;
-            const value=s.power?projected(p,t,s,n)*(s.hits||1):23;
-            score+=(t.team===team?-1:1)*(value+(value>=t.hp?40:0));
-          }
-          add(c,score-s.cost*.28-(s.explosion&&p.hp>p.maxHp*.25?65:0));
-        }
-      }
-      if(!queue.some(c=>c.kind==='charge'))add({kind:'charge'},p.mana<20?19:5);
-      if(!queue.some(c=>c.kind==='guard'))add({kind:'guard'},dist(p)<7?12:5);
-      queue.push(options.sort((a,b)=>b.score-a.score)[0]?.c||{kind:'move',angle:0,steps:1});
-    }
-  }
+const styles28=['방어와 함정','비와 물길','선제와 감전','속박과 회복','독과 압박','장막과 반사','쾌청과 화력','균열과 돌파'];
+function taste(s){
+ if(!s)return gymIndex===0?10:0;
+ const k=groundMoves.get(s);
+ return [s.hazard||s.hazardKind||s.stage?.def,s.weatherKind==='rain'||k==='water',s.pri>0||s.type==='Electric',
+  s.leech||s.heal||k==='vine',s.status||k==='gas',s.screen||s.trickRoom||s.cat==='spec',s.weatherKind==='sunny'||k==='fire',
+  k==='rift'||s.cat==='phys'][gymIndex]?10:0;
 }
+function risk(p,path,fine){
+ let weight=0;const kinds=new Set();
+ for(const q of path)for(const pos of under(q,fine)){
+  const k=groundAt(pos.x,pos.y);
+  if(k&&!safeOn(p,k))kinds.add(k);
+  if(hazards[key(pos.x,pos.y)]&&(!groundImmune(p)||hazards[key(pos.x,pos.y)]==='stealthRock'))kinds.add('trap');
+ }
+ for(const k of kinds)weight+=({fire:p.status?0:30,gas:p.status?0:28,rift:18,vine:6,sand:2,trap:30})[k]||0;
+ if(fine&&path.some(liveTile)&&p.tileRound!==round)weight+=[-5,0,-8,p.hp<p.maxHp?-9:0,statusImmune(p,'poison')?0:30,0,statusImmune(p,'burn')?0:30,20][gymIndex];
+ if(meteor&&under(path.at(-1)||p,fine).some(q=>meteor.cells.some(t=>t.x===q.x&&t.y===q.y)))weight+=65;
+ return weight;
+}
+function likelySteps(m){
+ const positions=[];
+ if(m.bindLeft||['freeze','sleep'].includes(m.status))return positions;
+ for(let i=0;i<8;i++){
+  const path=route(m,{angle:i,steps:movement(m)});
+  if(path.length)positions.push(path.at(-1));
+ }
+ return positions;
+}
+function tacticalAI(team){
+ const foes=mons.filter(b=>alive(b)&&b.team!==team);
+ const mobility=new Map(foes.map(b=>[b.id,likelySteps(b)]));
+ const allies=new Map();
+ for(const m of mons.filter(m=>alive(m)&&m.team===team)){
+  const queue=plans[m.id]=[],future=[];allies.set(m.id,future);
+  for(let i=0;i<3;i++){
+   const p=predict(m),options=[],dist=q=>Math.min(...foes.map(t=>Math.hypot(q.x-t.x,q.y-t.y)));
+   const add=(c,score)=>options.push({c,score:score+Math.random()*3});
+   const danger=risk(p,[],true);
+   if(!m.bindLeft)for(let angle=0;angle<8;angle++){
+    const path=route(p,{angle,steps:p.moveDist});
+    for(let n=1;n<=Math.min(path.length,p.moveDist);n++){
+     const c={kind:'move',angle,steps:n},r=route(p,c),to=r.at(-1);
+     if(!to)continue;
+     const stack=mons.some(b=>b.id!==m.id&&alive(b)&&b.team===team&&shares(to,allies.get(b.id)?.[i]||b));
+     const nearest=dist(to),align=Math.max(...foes.map(b=>Math.min(Math.abs(b.x-to.x),Math.abs(b.y-to.y),Math.abs(Math.abs(b.x-to.x)-Math.abs(b.y-to.y)))===0?6:0));
+     add(c,7+Math.min(7,dist(p)-nearest)*4+align+(danger-risk(p,r,true))-(stack?18:0)-(nearest<1?8:0));
+    }
+   }
+   for(const skillId of m.skills){
+    const s=SKILLS[skillId];if(planValid(m,{kind:'skill',skillId}))continue;
+    if(['self','ally'].includes(s.pattern)){add({kind:'skill',skillId},aiEvalSkill(m,skillId,p,new Set())+taste(s));continue}
+    const aims=aiming(s)==='point'?foes.map(t=>({tx:t.x+1,ty:t.y+1})):aiming(s)==='none'?[{}]:vectors.map((_,angle)=>({angle}));
+    for(const aim of aims){
+     const c=lockGuide(p,s,{kind:'skill',skillId,...aim}),mask=maskFor(p,s,c);
+     let score=s.terrainKind||s.hazard||s.hazardKind?16:0;
+     for(const b of mons.filter(t=>alive(t)&&t.id!==m.id)){
+      const friendly=b.team===team,t=friendly?(allies.get(b.id)?.[i]||b):b;
+      const n=overlap(mask,t);if(!n)continue;
+      let value=s.power?projected(p,t,s,n)*(s.hits||1):s.fixedDmg||s.fracDmg||s.endeavor?35:
+        s.status&&(t.status||statusImmune(t,s.status.kind,s))?0:s.bind||s.leech?34:24;
+      if(!value)continue;
+      if(friendly){score-=value*1.35+(value>=t.hp?60:0);continue}
+      const moves=mobility.get(t.id),coverage=moves.length?moves.reduce((v,q)=>v+overlap(mask,q),0)/(4*moves.length):1;
+      const uncertainty=s.pri>0?.05:Math.min(.5,(i+1)*.12+(effSpeed(p)<effSpeed(t)?.14:0));
+      score+=(Math.min(t.hp,value)+(value>=t.hp?42:0))*(1-uncertainty*(1-coverage));
+      if(s.bind||groundMoves.get(s)==='vine'||c.lock)score+=6;
+      if(mask.bend&&gymIndex===5)score+=12;
+     }
+     add(c,score+taste(s)-s.cost*.32-(s.explosion&&p.hp>p.maxHp*.25?68:0));
+    }
+   }
+   if(!queue.some(c=>c.kind==='charge'))add({kind:'charge'},p.mana<Math.min(...m.skills.map(id=>SKILLS[id].cost))?42:p.mana<30?16:-5);
+   if(!queue.some(c=>c.kind==='guard'))add({kind:'guard'},(dist(p)<8?12:3)+taste(null)+(1-p.hp/p.maxHp)*12);
+   queue.push(options.sort((a,b)=>b.score-a.score)[0]?.c||{kind:'move',angle:0,steps:1});
+   future.push(predict(m));
+  }
+ }
+}
+function commitEnemy(){
+ if(enemyLocked||phase!=='plan'||screen!=='battle')return;
+ planAI('enemy');enemyLocked=true;
+}
+function intention(m){
+ const c=plans[m.id]?.[0];if(!c)return '…';
+ if(c.kind==='guard')return '방어';
+ if(c.kind==='charge')return '충전';
+ if(c.kind==='move')return '이동 '+(c.dir?DIRS[c.dir].arrow:vectors[c.angle][2]);
+ const s=SKILLS[c.skillId];
+ if(['self','ally'].includes(s.pattern))return '지원';
+ if(!tactical()){
+  const a=patternCells(s,m.x,m.y,m.team);
+  const x=a.reduce((n,p)=>n+p.x-m.x,0),y=a.reduce((n,p)=>n+p.y-m.y,0);
+  return x||y?'공격 '+arrowTo(x,y):'주변 공격';
+ }
+ if(aiming(s)==='none')return '주변 공격';
+ return '공격 '+(c.angle!=null?vectors[c.angle][2]:arrowTo(c.tx-m.x-1,c.ty-m.y-1));
+}
+function arrowTo(x,y){return !x&&!y?'◎':vectors[(Math.round(Math.atan2(x,-y)*4/Math.PI)+8)%8][2]}
+function forecast(){
+ if(phase!=='plan')return '';
+ return '<div class="forecast"><b>상대 1슬롯</b>'+mons.filter(b=>b.team==='enemy'&&alive(b)).map(b=>'<span>'+spOf(b).name+' '+intention(b)+'</span>').join('')+'<button class="tool-btn '+(intel?'on':'')+'" id="reach28" aria-pressed="'+intel+'">이동권 '+(intel?'숨김':'표시')+'</button></div>';
+}
+function destinations(b,fine){
+ if(b.bindLeft||['freeze','sleep'].includes(b.status))return [];
+ const points=new Map(),add=q=>{if(q)points.set(key(q.x,q.y),q)};
+ if(fine){
+  for(let angle=0;angle<8;angle++)for(let steps=1;steps<=movement(b);steps++)add(route(b,{angle,steps}).at(-1));
+ }else for(const dir of Object.keys(DIRS))add(classicRoute(b,dir,moveDist(b)).at(-1));
+ return [...points.values()];
+}
+function reachable(fine){
+ const reach=new Set();
+ if(intel&&phase==='plan'&&screen==='battle')for(const b of mons.filter(m=>m.team==='enemy'&&alive(m))){
+  for(const q of destinations(b,fine))for(const cell of under(q,fine))reach.add(key(cell.x,cell.y));
+ }
+ return reach;
+}
+function coverageHint(v){
+ if(!intel||!v.s||!v.mask.size)return '';
+ const counts=[];
+ for(const b of mons.filter(t=>alive(t)&&t.team!==v.p.team)){
+  const points=destinations(b,true);
+  if(!points.length)continue;
+  const n=points.filter(q=>{
+   if(v.c.lock!==b.id)return overlap(v.mask,q)>0;
+   const {x,y}=guidedPoint(v.p,v.c,q);
+   return overlap(maskFor(v.p,v.s,{tx:x,ty:y}),q)>0;
+  }).length;
+  counts.push(spOf(b).name+' '+n+'/'+points.length);
+ }
+ return counts.length?' · 이동 후 맞는 위치 '+counts.join(' · '):'';
+}
+function mapGuide(){
+ const summary=Object.entries(surfaces).filter(([k])=>Object.values(ground).some(g=>g.kind===k)).map(([k,[name,glyph,col]])=>'<span style="color:'+col+'">'+glyph+' '+name+' '+Math.max(...Object.values(ground).filter(g=>g.kind===k).map(g=>g.left))+'R</span>').join(' ');
+ return '<details class="kit"><summary>지형 · '+styles28[gymIndex]+' '+summary+'</summary><p>첫 슬롯은 상대의 계획 방향이야. 상태이상이나 밀치기로 바뀔 수 있어. 붉은 점은 한 번 이동해 차지할 수 있는 칸이야. 공격을 고르면 이동 가능한 위치 중 한 칸이라도 맞는 위치 수를 보여 줘. 약한 유도는 중심 2칸 안의 적을 조준하면 최대 2칸까지 따라가. R은 해당 지형의 최장 잔여 라운드야.</p>'+Object.values(surfaces).map(([name,glyph,col,desc])=>'<div class="trait"><b style="color:'+col+'">'+glyph+' '+name+'</b> '+desc+'</div>').join('')+'<p>불은 얼음을 녹이고 물은 불을 꺼. 물이 용암이나 균열을 만나면 굳어. 비는 불길을 물로, 눈은 물을 빙판으로 바꿔. 쾌청은 물을 말리고 얼음을 녹여. 모래바람은 모래를 늘려. 폭풍은 불과 독안개를 퍼뜨려.</p><p>불·얼음·풀·땅 타입은 각각 불길·빙판·덩굴·균열에 강해. 지면에서 떠 있으면 독안개 외의 새 지면 효과를 피해.</p></details>';
+}
+function hint28(s){
+ if(!s)return '';
+ const k=groundMoves.get(s);
+ if(k)return k==='wind'?'강풍 확산':surfaces[k][0]+' 생성';
+ if(s.type==='Electric'&&s.power)return seeking.has(s)&&tactical()?'물 전도 · 약한 유도':'물 전도';
+ if(seeking.has(s)&&tactical())return '약한 유도';
+ return '';
+}
+
 let draft=null,review=-1,replayFrames=[],lastCast=[],slotIndex=0;
 const byId=id=>document.getElementById(id);
 function fineLabel(c){
@@ -1913,7 +2159,7 @@ function fineLabel(c){
 }
 function viewFor(m){
  const list=plans[m.id],idx=review>=0?review:list.length-1;
- const c=draft||list[idx],p=predict(m,draft?list:list.slice(0,Math.max(0,idx)));
+ let c=draft||list[idx];const p=predict(m,draft?list:list.slice(0,Math.max(0,idx)));if(draft&&c.kind==="skill")c=lockGuide(p,SKILLS[c.skillId],c);
  const s=c?.kind==='skill'?SKILLS[c.skillId]:null;
  const mask=s?maskFor(p,s,c):new Set();
  return {c,s,p,mask,path:c?.kind==='move'?route(p,c):[]};
@@ -1943,14 +2189,15 @@ function conditionHTML(m){
 function fineTokens(units=mons,actor=actingId){
  const box=byId('tokens');if(!box)return;
  box.innerHTML=units.filter(alive).map(m=>{
-  const active=actor===m.id,player=m.team==='player';
+  const active=actor===m.id,player=m.team==='player',face=faceUnits(m,units,16);
   const stack=units.some(b=>b.id!==m.id&&alive(b)&&b.x===m.x&&b.y===m.y);
-  return '<div class="piece '+(player?'blue':'red')+(active?' active':'')+(m.y===0?' firstRow':'')+(m.x===0?' leftEdge':m.x===14?' rightEdge':'')+'" data-tok="'+m.id+'" style="left:'+m.x*6.25+'%;top:'+m.y*5+'%;--off:'+(stack?(m.id%2?'-22%':'22%'):'0%')+'">'+spriteHTML(m.species,player,'fineArt')+conditionHTML(m)+'<i style="width:'+100*m.hp/m.maxHp+'%"></i></div>';
+  return '<div class="piece '+(player?'blue':'red')+(active?' active':'')+(m.y===0?' firstRow':'')+(m.x===0?' leftEdge':m.x===14?' rightEdge':'')+'" data-tok="'+m.id+'" style="left:'+m.x*6.25+'%;top:'+m.y*5+'%;--off:'+(stack?(m.id%2?'-22%':'22%'):'0%')+'">'+spriteHTML(m.species,face.back,'fineArt',face.flip)+conditionHTML(m)+'<i style="width:'+100*m.hp/m.maxHp+'%"></i></div>';
  }).join('');
 }
 function drawMap(v={},units=mons,arena=gymIndex,state=null){
  const canvas=byId('arena');if(!canvas)return;
  const ctx=canvas.getContext('2d'),[name,help,tint,sign]=ARENAS[arena];
+ const surfaceMap=state?.ground||ground,reach=state?new Set():reachable(true);
  const field=state?.terrain||terrain,traps=state?.hazards||hazards,storm=state?state.meteor:meteor;
  const path=new Set((v.path||[]).flatMap(cellsOf).map(q=>q.y*16+q.x));
  const grad=ctx.createLinearGradient(0,0,410,800);grad.addColorStop(0,tint);grad.addColorStop(.52,'#17192a');grad.addColorStop(1,tint);
@@ -1959,12 +2206,14 @@ function drawMap(v={},units=mons,arena=gymIndex,state=null){
  for(let y=0;y<20;y++)for(let x=0;x<16;x++){
    const k=key(x,y),n=y*16+x,X=x*40,Y=y*40;
    ctx.fillStyle=(x+y)%2?'#ffffff0d':'#12091d30';ctx.fillRect(X+1,Y+1,38,38);
-   const land=tile(x,y),effect=field[k],warning=storm?.cells.some(c=>c.x===x&&c.y===y);
+   const land=tile(x,y)&&(!surfaceMap[k]||![1,4,6,7].includes(arena)),effect=field[k],warning=storm?.cells.some(c=>c.x===x&&c.y===y);
    if(land||effect||traps[k]||warning){
      ctx.fillStyle=warning?'#fa3e5a80':effect?'#59baff55':traps[k]?'#ff8b4140':['#f7cf6940','#6bebff70','#ffda4544','#73fca44a','#d56eff46','#ad9cff68','#ff572ba8','#fc97594d'][arena];
      ctx.fillRect(X+1,Y+1,38,38);ctx.fillStyle='#fff9df';
      ctx.fillText(warning?'!':traps[k]?'▲':effect?'◇':sign,X+20,Y+20);
    }
+   const patch=surfaceMap[k];if(patch&&!warning){const [,symbol,color]=surfaces[patch.kind];ctx.fillStyle=color+'62';ctx.fillRect(X+1,Y+1,38,38);if(!traps[k]&&!effect){ctx.fillStyle=color;ctx.fillText(symbol,X+20,Y+20)}}
+   if(reach.has(k)){ctx.fillStyle='#ff607d';ctx.fillRect(X+4,Y+4,9,9)}
    if(v.mask?.has(n)||path.has(n)){
      ctx.fillStyle=path.has(n)?'#44dfff85':(TYPE_COLOR[v.s?.type]||v.color||'#ff9945')+'9c';
      ctx.fillRect(X+1,Y+1,38,38);
@@ -1980,7 +2229,7 @@ function drawMap(v={},units=mons,arena=gymIndex,state=null){
    }
  }
  if(v.s&&aiming(v.s)==='point'&&v.p){
-   const q=aimPoint(v.p,v.c);ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(q.x*40+20,q.y*40+20,15,0,Math.PI*2);ctx.stroke();
+   const q=guidedPoint(v.p,v.c);ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(q.x*40+20,q.y*40+20,15,0,Math.PI*2);ctx.stroke();
  }
 }
 function arenaHTML(w=weather){
@@ -1995,7 +2244,7 @@ function battleFine(){
  if(planning&&sel){
    const sim=predict(sel);v=viewFor(sel);v.to=draft?predict(sel,list.concat(draft)):sim;
    const hits=mons.filter(b=>alive(b)&&b.id!==sel.id&&overlap(v.mask,b)).map(b=>(b.team===sel.team?'아군 ':'')+spOf(b).name+' '+overlap(v.mask,b)+'/4'+(v.s?.power?' · 예상 '+projected(v.p,b,v.s,overlap(v.mask,b))+(v.s.hits?'×'+v.s.hits:''):''));
-   info=(v.c?fineLabel(v.c)+' · ':'')+(v.mask.size?(hits.join(' · ')||'현재 범위에 대상 없음'):v.path?.length?'이동 '+v.path.length+'칸':'예약 후 PP '+sim.mana);
+   info=(v.c?fineLabel(v.c)+' · ':'')+(hint28(v.s)?hint28(v.s)+' · ':'')+(v.c?.lock!=null?'포착 · ':'')+(v.path?.length&&risk(v.p,v.path,true)>0?'위험 경로 · ':'')+(v.mask.size?(hits.join(' · ')||'현재 범위에 대상 없음'):v.path?.length?'이동 '+v.path.length+'칸':'예약 후 PP '+sim.mana);
    panel='<div class="fineHeading"><b>'+spOf(sel).name+'</b> 이동 '+sim.moveDist+'칸 · PP '+sim.mana+'<button class="tool-btn" id="undoBtn">되돌리기</button></div><div class="slots">'+[0,1,2].map((_,i)=>'<button'+(list[i]?cardSlotAttrs(list[i]):' class="slot"')+' data-review="'+i+'" '+(!list[i]?'disabled':'')+'><small>'+(i+1)+'</small> '+(list[i]?fineLabel(list[i]):'비어 있음')+'</button>').join('')+'</div>';
    if(draft){
      const isMove=draft.kind==='move',point=!isMove&&aiming(v.s)==='point';
@@ -2009,19 +2258,19 @@ function battleFine(){
      const btn=(c,name)=>'<button class="tool-btn '+(c==='charge'?'neon-blue':c==='guard'?'neon-gray':'')+'" data-basic="'+c+'" '+(planValid(sel,{kind:c})?'disabled':'')+'>'+name+'</button>';
      panel+='<div class="actions">'+btn('move','이동')+btn('guard','방어')+btn('charge','PP 회복 +20')+'</div><div class="skill-grid">'+sel.skills.map(id=>{
        const s=SKILLS[id],err=planValid(sel,{kind:'skill',skillId:id});
-       return '<button class="skill-btn" data-fine="'+id+'" style="border-color:'+TYPE_COLOR[s.type]+';background:linear-gradient(160deg,'+TYPE_COLOR[s.type]+'33,var(--panel))" '+(err?'disabled':'')+'><span class="cost">'+s.cost+' PP</span><b>'+s.name+'</b><div class="meta">'+TYPE_KO[s.type]+' · '+PATTERN_KO[s.pattern]+(s.power?' · '+s.power:'')+'</div><div class="desc">'+(err||s.desc)+'</div></button>';
+       return '<button class="skill-btn" data-fine="'+id+'" style="border-color:'+TYPE_COLOR[s.type]+';background:linear-gradient(160deg,'+TYPE_COLOR[s.type]+'33,var(--panel))" '+(err?'disabled':'')+'><span class="cost">'+s.cost+' PP</span><b>'+s.name+'</b><div class="meta">'+TYPE_KO[s.type]+' · '+PATTERN_KO[s.pattern]+(s.power?' · '+s.power:'')+'</div><div class="desc">'+(err||((hint28(s)?hint28(s)+' · ':'')+s.desc))+'</div></button>';
      }).join('')+'</div>';
    }
  }else{
    panel='<div class="speed-row">'+[1,2,4,0].map(n=>'<button class="tool-btn '+(speedMode===n?'on':'')+'" data-rate="'+n+'">'+(n?n+'배속':'스킵')+'</button>').join('')+'</div>';
    info='슬롯 '+(slotIndex+1)+' · '+(battleLog.at(-1)?.msg||'');
  }
- app.innerHTML='<div class="battle-main fine"><section class="board-col"><div class="battle-head"><b>R'+round+' · '+title+'</b>'+envBadgesHTML()+'<button class="tool-btn" data-tool="sound">소리 '+(save.sound?'켬':'끔')+'</button><button class="tool-btn" data-tool="fx">연출 '+(save.fx?'켬':'끔')+'</button></div>'+hudHTML()+arenaHTML()+'<div class="aimInfo">'+esc(info)+'</div></section><section class="panel-col">'+panel+battleDetails()+'<div class="mapNote">'+ARENAS[gymIndex][3]+' '+hint+'<br>이동·공격은 보드에서도 조준할 수 있어.</div><div id="logBox" class="log-box"><div id="logLines"></div></div></section></div>';
+ app.innerHTML='<div class="battle-main fine"><section class="board-col"><div class="battle-head"><b>R'+round+' · '+title+'</b>'+envBadgesHTML()+'<button class="tool-btn" data-tool="sound">소리 '+(save.sound?'켬':'끔')+'</button><button class="tool-btn" data-tool="fx">연출 '+(save.fx?'켬':'끔')+'</button></div>'+hudHTML()+arenaHTML()+forecast()+'<div class="aimInfo">'+esc(info+coverageHint(v))+'</div></section><section class="panel-col">'+panel+battleDetails()+mapGuide()+'<div class="mapNote">'+ARENAS[gymIndex][3]+' '+hint+'<br>이동·공격은 보드에서도 조준할 수 있어.</div><div id="logBox" class="log-box"><div id="logLines"></div></div></section></div>';
  drawMap(v);fineTokens();renderLog();bindToolbar();
  const bind=(attr,fn)=>app.querySelectorAll('['+attr+']').forEach(b=>b.onclick=()=>fn(b.getAttribute(attr)));
  bind('data-rate',n=>{speedMode=+n;battleFine()});
  if(!planning)return;
- function book(c){if(planValid(sel,c))return;if(c.kind==='skill'&&aiming(SKILLS[c.skillId])==='point'){const fixed=aimPoint(predict(sel),c);c.tx=fixed.x;c.ty=fixed.y}list.push(c);review=-1;draft=null;sfx('select');battleFine()}
+ function book(c){if(planValid(sel,c))return;if(c.kind==='skill'&&aiming(SKILLS[c.skillId])==='point'){const fixed=aimPoint(predict(sel),c);c.tx=fixed.x;c.ty=fixed.y;c=lockGuide(predict(sel),SKILLS[c.skillId],c)}list.push(c);review=-1;draft=null;sfx('select');battleFine()}
  bind('data-plan-mon',n=>{planSelId=+n;draft=null;review=-1;battleFine()});
  bind('data-review',i=>{draft=null;review=+i;battleFine()});
  bind('data-basic',kind=>{
@@ -2125,6 +2374,7 @@ function showCast(m,s,cells,mask){
    const image=wrap.querySelector('img');
    if(image)for(let i=1;i<=3;i++){
     const ghost=image.cloneNode(false);ghost.alt='';ghost.style.cssText+=';animation:none;pointer-events:none;position:absolute;opacity:0;filter:brightness(1.7) drop-shadow(0 0 5px '+col+')';
+    if(fine&&wrap.classList.contains('flip'))ghost.style.transform='scaleX(-1)';
     if(!fine){ghost.style.width=wrap.offsetWidth+'px';ghost.style.height=wrap.offsetHeight+'px';ghost.style.top=wrap.offsetTop+'px';if(wrap.classList.contains('flip'))ghost.style.transform='scaleX(-1)'}
     wrap.before(ghost);
     const anim=ghost.animate([{opacity:0,translate:'0 0',offset:.21},{opacity:.44-i*.07,translate:dx*(1-i*.15)+'px '+dy*(1-i*.15)+'px',offset:.56},{opacity:0,translate:dx+'px '+dy+'px',offset:.7}],{duration});
@@ -2232,7 +2482,7 @@ function auraCast(m,s){
 
 function shot(title,id=null){
  if(!tactical())return;
- replayFrames.push({title,round,slotIndex,id,units:mons.map(({id,species,x,y,hp,maxHp,team,mana,status,toxic,sleepLeft,confuseLeft,bindLeft,leechFrom})=>({id,species,x,y,hp,maxHp,team,mana,status,toxic,sleepLeft,confuseLeft,bindLeft,leechFrom})),weather:weather&&{...weather},terrain:{...terrain},hazards:{...hazards},meteor,cast:lastCast.slice(),color:flashColor,log:battleLog.at(-1)?.msg});
+ replayFrames.push({title,round,slotIndex,id,units:mons.map(({id,species,x,y,hp,maxHp,team,mana,status,toxic,sleepLeft,confuseLeft,bindLeft,leechFrom})=>({id,species,x,y,hp,maxHp,team,mana,status,toxic,sleepLeft,confuseLeft,bindLeft,leechFrom})),weather:weather&&{...weather},ground:{...ground},terrain:{...terrain},hazards:{...hazards},meteor,cast:lastCast.slice(),color:flashColor,log:battleLog.at(-1)?.msg});
  lastCast=[];
 }
 function replayButton(){return replayFrames.length?'<button class="ghost-btn" id="replay">전투 리플레이 · '+replayFrames.length+'장면</button>':''}
@@ -2264,7 +2514,7 @@ function renderHome(){
   const g=gymLineup(save.gym);
   app.innerHTML=
     "<h1>포켓몬 <span class=\"accent\">그리드 카드 배틀</span></h1>"
-    +'<div class="lengths"><b>v2.6.1</b><button class="tool-btn '+(fineMode()?'on':'')+'" data-mode="fine">16×20 전술</button><button class="tool-btn '+(!fineMode()?'on':'')+'" data-mode="classic">4×5 클래식</button></div>'
+    +'<div class="lengths"><b>v2.8</b><button class="tool-btn '+(fineMode()?'on':'')+'" data-mode="fine">16×20 전술</button><button class="tool-btn '+(!fineMode()?'on':'')+'" data-mode="classic">4×5 클래식</button></div>'
     +toolbarHTML()+gymStripHTML()+giftStrip()
     +(has
       ?'<div class="home-hero"><p class="big">'+(save.cleared?"챔피언 등극!":"다음 체육관 — "+g.leader+" ("+TYPE_KO[g.type]+")")+"</p>"
@@ -2581,6 +2831,7 @@ function renderMaintEdit(keepFocus){
   document.getElementById("maintCancel").addEventListener("click",renderMaint);
 }
 function boardHTML(interactive,blind){
+  const reach=interactive?new Set():reachable(false);
   let cells="";
   for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){
     const k=key(x,y);
@@ -2596,6 +2847,8 @@ function boardHTML(interactive,blind){
     if(pathCells.some(c=>c.x===x&&c.y===y))cls+=" path";
     if(meteor&&meteor.cells.some(c=>c.x===x&&c.y===y))cls+=" meteor";
     let inner="";
+    if(ground[k]){const [,glyph,col]=surfaces[ground[k].kind];inner+='<span class="surface28" style="color:'+col+';background:'+col+'33">'+glyph+ground[k].left+'</span>'}
+    if(reach.has(k))inner+='<i class="reachDot"></i>';
     if(terrain[k])inner+='<div class="terrain" style="background:'+TERRAIN_BG[terrain[k].kind]+'"></div><div class="terrain-tag">'+TERRAIN_KO[terrain[k].kind]+" "+terrain[k].left+"</div>";
     if(hazards[k])inner+='<div class="hazard">'+(HAZARD_KO[hazards[k]]||"함정")+"</div>";
     cells+='<div class="'+cls+'" data-cell="'+x+","+y+'"'+style+">"+inner+"</div>";
@@ -2937,7 +3190,7 @@ function renderPlacement(){
   const g=GYMS[gymIndex];
   /* 블라인드 배치: 상대 포켓몬은 만들지도, 표시하지도 않는다. 배틀 시작 시 공개 */
   mons=teamPick.map((id,i)=>makeMon(id,"player",placementCols[i],ROWS-1));
-  weather=null;terrain={};hazards={};meteor=null;trickRoomLeft=0;flashCells=[];previewCells=[];pathCells=[];
+  weather=null;terrain={};ground={};hazards={};meteor=null;trickRoomLeft=0;flashCells=[];previewCells=[];pathCells=[];
   teamCond={player:{},enemy:{}};
   app.innerHTML=
     "<h1>초기 배치 <span class=\"accent\">— "+g.leader+"전</span></h1>"
@@ -2977,15 +3230,16 @@ function startBattle(){
   mons=teamPick.map((id,i)=>makeMon(id,"player",placementCols[i],ROWS-1))
     .concat(g.team.map((id,i)=>makeMon(id,"enemy",g.cols[i],0)));
   if(tactical())for(const m of mons){m.x=m.x*4+1;m.y=m.team==="player"?18:0;}
-  round=1;weather=null;terrain={};hazards={};meteor=null;trickRoomLeft=0;
+  round=1;weather=null;terrain={};ground={};hazards={};meteor=null;trickRoomLeft=0;
   screens={player:{phys:0,spec:0},enemy:{phys:0,spec:0}};
   teamCond={player:{},enemy:{}};
   battleLog=[];result=null;stolenId=null;actingId=null;actingColor=null;flashCells=[];speedMode=1;
-  entryTraits();beginRoundPlanning(true);shot("초기 배치");
+  entryTraits();climate();beginRoundPlanning(true);shot("초기 배치");
   log(g.leader+"과의 배틀이 시작됐다! 상대 배치가 공개됐다.","round-head");
   renderBattle();
 }
 function beginRoundPlanning(first){
+  enemyLocked=false;intel=false;
   draft=null;review=-1;slotIndex=0;
 
   phase="plan";plans={};previewCells=[];pathCells=[];flashCells=[];savedPreview={cells:[],color:null,path:[]};
@@ -3022,8 +3276,7 @@ function simulatePlan(m,extraCard){
   let x=m.x,y=m.y,mana=m.mana,speedUps=m.speedUps;
   const cards=(plans[m.id]||[]).concat(extraCard?[extraCard]:[]);
   for(const c of cards){
-    if(c.kind==="move"){const d=DIRS[c.dir],dist=moveDist({...m,speedUps,mana});
-      const p=clampBoard(x+d.x*dist,y+d.y*dist);x=p.x;y=p.y;}
+    if(c.kind==="move"){const state={...m,x,y,speedUps,mana},to=classicRoute(state,c.dir,moveDist(state)).at(-1);if(to){x=to.x;y=to.y;}}
     else if(c.kind==="charge"){mana=Math.min(100,mana+20);}
     else if(c.kind==="skill"){const s=SKILLS[c.skillId];mana-=manaOf(s);mana+=s.refund||0;
       if(s.speedUp)speedUps++;
@@ -3148,7 +3401,7 @@ function hudHTML(){
 function expectedHTML(sel,skill,sim){
   let range="";
   if(skill.power>0&&skill.pattern!=="self"&&skill.pattern!=="ally"){
-    const cells=patternCells(skill,sim.x,sim.y,sel.team);
+    const cells=classicRange(skill,sim.x,sim.y,sel.team);
     const targets=mons.filter(mm=>alive(mm)&&mm.id!==sel.id&&mm.team!==sel.team
       &&cells.some(c=>c.x===mm.x&&c.y===mm.y));
     let lo=null,hi=null;
@@ -3159,7 +3412,7 @@ function expectedHTML(sel,skill,sim){
     });
     if(hi!==null)range='<br><span class="expect">예상 피해 '+lo+"–"+hi+"</span>";
   }
-  const head=[];
+  const head=[];if(hint28(skill))head.push(hint28(skill));
   if(skill.power>0)head.push("위력 "+skill.power+(skill.hits?"×"+skill.hits:""));
   if(skill.pri)head.push("우선도 "+(skill.pri>0?"+":"")+skill.pri);
   return (head.length?'<span class="dim">'+head.join(" · ")+"</span>":"")
@@ -3167,6 +3420,7 @@ function expectedHTML(sel,skill,sim){
     +(skill.desc?'<span class="desc">'+esc(skill.desc)+"</span>":"");
 }
 function renderBattle(){
+  commitEnemy();
   if(tactical()&&phase!=="over")return battleFine();
 
   if(phase==="over")return; /* 결과 화면을 늦게 끝난 실행 단계가 덮지 않게 */
@@ -3236,10 +3490,10 @@ function renderBattle(){
     +'<button type="button" class="tool-btn'+(save.sound?" on":"")+'" data-tool="sound">소리 '+(save.sound?"켬":"끔")+"</button>"
     +'<button type="button" class="tool-btn'+(save.fx!==false?" on":"")+'" data-tool="fx">연출 '+(save.fx!==false?"켬":"끔")+"</button></div>"
     +hudHTML()
-    +boardHTML(false)
+    +boardHTML(false)+forecast()
     +"</div>"
     +'<div class="panel-col">'
-    +planPanel+battleDetails()
+    +planPanel+battleDetails()+mapGuide()
     +'<div class="log-box" id="logBox"><h4>배틀 로그</h4><div id="logLines"></div></div>'
     +"</div></div>";
   keepLayers.forEach(old=>{
@@ -3275,15 +3529,11 @@ function setPreviewForCard(m,card){
   const sim=simulatePlan(m);
   plans[m.id]=saved;
   if(card.kind==="move"){
-    const d=DIRS[card.dir];
-    for(let i=1;i<=sim.moveDist;i++){
-      const p=clampBoard(sim.x+d.x*i,sim.y+d.y*i);
-      if(!pathCells.some(c=>c.x===p.x&&c.y===p.y))pathCells.push(p);
-    }
+    pathCells=classicRoute({...m,x:sim.x,y:sim.y},card.dir,sim.moveDist);
   }else if(card.kind==="skill"){
     const s=SKILLS[card.skillId];
     if(s.pattern!=="self"&&s.pattern!=="ally"){
-      previewCells=patternCells(s,sim.x,sim.y,m.team);
+      previewCells=classicRange(s,sim.x,sim.y,m.team);
       previewColor=TYPE_COLOR[s.type];
     }
   }
@@ -3321,7 +3571,7 @@ function bindBattleEvents(){
         const sel=mons.find(m=>m.id===planSelId);if(!sel||phase!=="plan")return;
         const sim=simulatePlan(sel),s=SKILLS[previewId];
         if(s.pattern==="self"||s.pattern==="ally")return;
-        paintPreviewDOM(patternCells(s,sim.x,sim.y,sel.team),TYPE_COLOR[s.type],[]);
+        paintPreviewDOM(classicRange(s,sim.x,sim.y,sel.team),TYPE_COLOR[s.type],[]);
       });
       b.addEventListener("mouseleave",()=>{
         paintPreviewDOM(savedPreview.cells,savedPreview.color,savedPreview.path);
@@ -3529,6 +3779,7 @@ function applyStages(m,stageObj,verb,opts){
 }
 function triggerHazard(m,pathCells){
   if(!alive(m))return;
+  surfaceContact(m,pathCells,tactical());if(!alive(m))return;
   if(tactical()){land(m,pathCells);if(!alive(m))return;pathCells=pathCells.flatMap(cellsOf);}
   for(const c of pathCells){
     const k=key(c.x,c.y);
@@ -3650,6 +3901,7 @@ async function runActionStep(m,card,gen){
 }
 async function executeRound(){
   if(phase!=="plan")return;
+  commitEnemy();
   const gen=++resolveGen;
   phase="resolve";clearPreview();touchResolve();
   let staleChecks=0;
@@ -3662,7 +3914,7 @@ async function executeRound(){
     }else staleChecks=0;
   },1000);
   try{
-    planAI("enemy");
+
     renderBattle();
     log("— 라운드 "+round+" 실행 —","round-head");
     const banner=spawnRoundBanner(round);
@@ -3810,6 +4062,7 @@ async function endOfRound(){
       }
     }
   }
+  for(const m of mons)surfaceContact(m,[m],tactical());expireGround();
   for(const m of mons)if(alive(m))finishTraits(m);
   if(weather){weather.left--;if(weather.left<=0){log(WEATHER_KO[weather.kind]+"이(가) 끝났다.");weather=null;}}
   if(trickRoomLeft>0){trickRoomLeft--;if(trickRoomLeft<=0)log("트릭룸이 끝났다.");}
@@ -3915,13 +4168,7 @@ async function executeAction(m,card){
   }else if(card.kind==="move"){
     const dir=confusedNow?rotateDir(card.dir):card.dir;
     if(confusedNow)log(sp.name+" 혼란으로 방향을 헷갈렸다!",m.team==="player"?"bad":"good");
-    const d=DIRS[dir],dist=moveDist(m),path=[];
-    let nx=m.x,ny=m.y;
-    for(let i=0;i<dist;i++){
-      const tx=nx+d.x,ty=ny+d.y;
-      if(!inBoard(tx,ty))break;
-      nx=tx;ny=ty;path.push({x:nx,y:ny});
-    }
+    const path=classicRoute(m,dir,moveDist(m));
     log(sp.name+" "+DIRS[dir].label+"으로 "+path.length+"칸 이동.");
     sfx("move");
     /* 칸마다 미끄러지듯 이동 애니메이션.
@@ -4075,7 +4322,7 @@ async function executeSkill(m,card,confusedNow){
       floatText(m.x,m.y,"흑안개","info");
     }
     if(skill.clearField){
-      hazards={};terrain={};
+      hazards={};terrain={};ground={};
       screens={player:{phys:0,spec:0},enemy:{phys:0,spec:0}};
       log("함정·필드·장막이 모두 걷어졌다!");
       floatText(m.x,m.y,"안개제거","info");
@@ -4085,7 +4332,7 @@ async function executeSkill(m,card,confusedNow){
       log("함정이 걷어졌다!");
     }
     if(skill.weatherKind){
-      weather={kind:skill.weatherKind,left:3};
+      weather={kind:skill.weatherKind,left:3};climate();
       log(WEATHER_KO[skill.weatherKind]+"이(가) 시작됐다! (3라운드)");
       floatText(m.x,m.y,WEATHER_KO[skill.weatherKind],"info");
     }
@@ -4139,12 +4386,13 @@ async function executeSkill(m,card,confusedNow){
     log(sp.name+" 혼란으로 조준이 틀어졌다!",m.team==="player"?"bad":"good");
   }
   const mask=tactical()?maskFor({...m,x:cx,y:cy},skill,card):null;
-  const cells=mask?expandMask(mask):patternCells(skill,cx,cy,m.team);
+  const cells=mask?expandMask(mask):classicRange(skill,cx,cy,m.team);
   if(mask)lastCast=cells;
   flashCells=cells;flashColor=TYPE_COLOR[skill.type];renderBattle();
   castTitle(m,skill);
   showCast(m,skill,cells,mask);
   await wait(speedMode&&!fxReduced()&&(skill.power||skill.fixedDmg||skill.fracDmg||skill.endeavor||skill.finalGambit)?(mask?425:470):780);
+  paintGround(skill,cells,m);
   if(skill.terrainKind){
     cells.forEach(c=>{terrain[key(c.x,c.y)]={kind:skill.terrainKind,left:3};});
     log(TERRAIN_KO[skill.terrainKind]+"필드가 깔렸다. (3라운드)");
@@ -4433,7 +4681,7 @@ function aiEvalSkill(m,skillId,sim,plannedTargets){
     return score-cost*0.2;
   }
   if(skill.pattern==="ally")return 12-cost*0.2;
-  const cells=patternCells(skill,sim.x,sim.y,m.team);
+  const cells=classicRange(skill,sim.x,sim.y,m.team);
   const inCells=mm=>cells.some(c=>c.x===mm.x&&c.y===mm.y);
   if(skill.hazard||skill.hazardKind){
     const fresh=cells.filter(c=>!hazards[key(c.x,c.y)]).length;
@@ -4452,7 +4700,7 @@ function aiEvalSkill(m,skillId,sim,plannedTargets){
       if(dmg>=t.hp)score+=80;
       else if(t.hp<t.maxHp*0.4)score+=18;
       if(plannedTargets.has(t.id))score+=20;
-      if(skill.status&&!t.status)score+=skill.status.chance*36;
+      if(skill.status&&!t.status&&!statusImmune(t,skill.status.kind,skill))score+=skill.status.chance*36;
       if(skill.bind&&t.bindLeft<=0)score+=30;
       if(skill.flinch)score+=skill.flinch*26;
       if(skill.confuse&&t.confuseLeft<=0)score+=24;
@@ -4478,7 +4726,7 @@ function aiEvalSkill(m,skillId,sim,plannedTargets){
     if(foes.length===0)score-=26;
   }else{
     for(const t of foes){
-      if(skill.status&&!t.status)score+=skill.status.kind==="sleep"?62:skill.status.kind==="toxic"?48:44;
+      if(skill.status&&!t.status&&!statusImmune(t,skill.status.kind,skill))score+=skill.status.kind==="sleep"?62:skill.status.kind==="toxic"?48:44;
       if(skill.confuse&&t.confuseLeft<=0)score+=36;
       if(skill.leech&&!t.leechFrom)score+=34;
       if(skill.foeStage)score+=16;
@@ -4494,14 +4742,14 @@ function aiEvalSkill(m,skillId,sim,plannedTargets){
 }
 function aiEvalMove(m,dir,sim,plannedTargets,usedSkills){
   const d=DIRS[dir],dist=sim.moveDist;
-  const p=clampBoard(sim.x+d.x*dist,sim.y+d.y*dist);
+  const path=classicRoute({...m,x:sim.x,y:sim.y},dir,dist),p=path.at(-1)||sim;
   if(p.x===sim.x&&p.y===sim.y)return -70;
   const foes=mons.filter(mm=>mm.team===foeTeam(m)&&alive(mm));
   if(!foes.length)return 0;
   const nearest=Math.min.apply(null,foes.map(t=>Math.abs(t.x-p.x)+Math.abs(t.y-p.y)));
   let score=nearest===0?-6:nearest<=2?24-nearest*3:16-(nearest-2)*8;
   const stack=mons.filter(mm=>mm.team===m.team&&alive(mm)&&mm.id!==m.id&&mm.x===p.x&&mm.y===p.y).length;
-  score-=stack*18;
+  score-=stack*18;score-=risk(m,path,false);
   if(hazards[key(p.x,p.y)])score-=46;
   if(meteor&&meteor.cells.some(c=>c.x===p.x&&c.y===p.y))score-=60;
   if(m.hp<m.maxHp*0.35){
@@ -4532,7 +4780,7 @@ function planAI(team){
     for(let slot=0;slot<3;slot++){
       const sim=simulatePlan(m);
       const candidates=[];
-      for(const dir of Object.keys(DIRS))
+      if(!m.bindLeft)for(const dir of Object.keys(DIRS))
         candidates.push({card:{kind:"move",dir},score:aiEvalMove(m,dir,sim,plannedTargets,usedSkills)});
       const foesNear=mons.filter(mm=>mm.team===foeTeam(m)&&alive(mm)&&Math.abs(mm.x-sim.x)+Math.abs(mm.y-sim.y)<=2).length;
       if(!usedCommon.has("guard")){
@@ -4542,7 +4790,7 @@ function planAI(team){
           .reduce((a,t)=>a+Math.max(0,3-(Math.abs(t.x-sim.x)+Math.abs(t.y-sim.y))),0);
         let guardScore=6+foesNear*14+foeThreat*4+(1-m.hp/m.maxHp)*44;
         if(slot===0)guardScore+=6; /* 첫 슬롯 큰 기술을 통째로 지우는 값 */
-        candidates.push({card:{kind:"guard"},score:guardScore});
+        candidates.push({card:{kind:"guard"},score:guardScore+taste(null)});
       }
       if(!usedCommon.has("charge")){
         const chargeScore=sim.mana<22?36:sim.mana<40?20:sim.mana<60?5:-16;
@@ -4553,7 +4801,7 @@ function planAI(team){
         const s=SKILLS[id];
         if(sim.mana<manaOf(s))continue;
         if(s.pattern==="ally"&&!mons.some(mm=>mm.team===team&&mm.id!==m.id&&alive(mm)))continue;
-        candidates.push({card:{kind:"skill",skillId:id},score:aiEvalSkill(m,id,sim,plannedTargets)});
+        candidates.push({card:{kind:"skill",skillId:id},score:aiEvalSkill(m,id,sim,plannedTargets)+taste(s)});
       }
       candidates.sort((a,b)=>b.score-a.score);
       const r=Math.random();
@@ -4569,7 +4817,7 @@ function planAI(team){
         usedSkills.add(card.skillId);
         const s=SKILLS[card.skillId];
         if(s.power>0&&s.pattern!=="self"&&s.pattern!=="ally"){
-          const cells=patternCells(s,sim.x,sim.y,m.team);
+          const cells=classicRange(s,sim.x,sim.y,m.team);
           mons.filter(mm=>mm.team===foeTeam(m)&&alive(mm)&&cells.some(c=>c.x===mm.x&&c.y===mm.y))
             .forEach(t=>plannedTargets.add(t.id));
         }
