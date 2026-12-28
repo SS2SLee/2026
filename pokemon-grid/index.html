@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>포켓몬 그리드 카드 배틀 v3.3</title>
+<title>포켓몬 그리드 카드 배틀 v3.4</title>
 <meta name="description" content="16×20 전술 모드와 클래식 모드. 카드 3장을 예약하고 8개 체육관에 도전해 알을 부화시키자.">
 <meta property="og:title" content="포켓몬 그리드 카드 배틀">
 <meta property="og:description" content="카드 3장을 미리 골라 싸우는 그리드 배틀 팬 게임">
@@ -510,6 +510,109 @@ body:not(.no-fx) .reveal{animation:riseEgg .55s both}}
 .raidHP .hud-name{color:#ffdc91}.raidHP .hud-bar:not(.mp){height:9px}.raidHP .hud-bar:not(.mp) i{background:linear-gradient(90deg,#ff4b69,#ffb657)}
 .raidHP .hud-bar:not(.mp):after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.5%,#2c1326 49.5% 50.5%,transparent 50.5%);pointer-events:none}
 .raidHP .hud-bar{position:relative}.piece.giant:not(.active){z-index:0}.piece:not(.giant):not(.active){z-index:1}
+
+/* v3.4 — one viewport, separate planning and field tracks */
+.mon-card.sel .pick{position:static;width:max-content;margin:0 0 5px}
+.mode34,.recap34{padding:10px;background:#312039;color:var(--gold2);border-radius:12px;margin:6px auto;line-height:1.7;text-align:center}
+.details34{max-height:85dvh;overflow:auto;line-height:1.6;font-size:14px}
+.details34 #close34{float:right;position:sticky;top:0;background:var(--panel2)}
+.details34 .log-box{max-height:32dvh}
+html:has(.battle-main),body:has(.battle-main){overflow:hidden;overscroll-behavior:none;height:100dvh;margin:0;padding:0}
+body:has(.battle-main) footer{display:none}
+.battle-main{position:fixed;inset:0;z-index:35;background:radial-gradient(ellipse at top,#352138,#171019 68%);height:100dvh;display:grid;grid-template-columns:minmax(0,480px) minmax(0,520px);grid-template-rows:minmax(0,1fr);gap:18px;padding:8px;align-items:center;justify-content:center}
+.battle-main .board-col,.battle-main .panel-col{position:static;max-height:none;max-width:none;overflow:visible;min-width:0;min-height:0;z-index:auto;padding:0;margin:0;background:none}
+.battle-main .board-col{display:grid;height:min(100%,820px);grid-template-rows:32px 66px minmax(0,1fr) 54px;gap:5px;grid-template-columns:minmax(0,1fr)}
+.battle-main.fine .board-col{grid-template-rows:32px 66px minmax(0,1fr) 54px 43px}
+.battle-main .battle-head{margin:0;justify-content:space-between;flex-wrap:nowrap;gap:3px;font-size:14px;color:var(--gold2)}
+.battle-main .tool-btn{margin:0;padding:3px 7px;font-size:12px;min-height:31px;white-space:nowrap}
+.battle-main .hud{margin:0;gap:4px}
+.battle-main .hud-cell{padding:3px;overflow:hidden}
+.battle-main .hud-name{font-size:11px}
+.hud-name span:first-child,.hud-trait{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.battle-main .hud-bar{height:4px;margin:2px 0}
+.battle-main .hud-num{font:600 10px/13px system-ui;letter-spacing:-.45px;color:#fff}
+.battle-main .hud-status,.battle-main .hud-trait{font-size:10px;line-height:12px;min-height:0}
+.battle-main .board-wrap{align-self:center;justify-self:center;width:auto;height:auto;max-width:100%;max-height:100%;aspect-ratio:4/5;margin:0;min-height:0;min-width:0;height:100%;box-shadow:none}
+.battle-main .board{height:100%;width:100%}
+.battle-main .piece.allyEdge{z-index:8;border-color:#84faff}
+.allyEdge .sprite-wrap{filter:drop-shadow(1px 1px 0 #8cfbff) drop-shadow(-1px -1px 0 #fff) drop-shadow(0 0 3px #28aaff)}
+.intel34{display:flex;justify-content:space-between;align-items:center;gap:3px;text-align:left;color:#ffccd1;font-size:12px;line-height:1.35;letter-spacing:-.35px}
+.intel34 b{color:#ffde97}
+.battle-main .aimInfo{margin:0;background:#362337;padding:3px 5px;font-size:12px;line-height:1.35;align-content:center;overflow-wrap:anywhere}
+.aimInfo b{color:#ffc1b2}
+.battle-main .panel-col{display:flex;flex-direction:column;gap:8px}
+.battle-main .panel-col>*{margin:0}
+.battle-main .fineHeading,.battle-main #planTitle{font-size:14px;gap:4px;color:#b3dfff;padding:0;flex-wrap:nowrap;justify-content:flex-start}
+.fineHeading #undoBtn{margin-left:auto}
+.battle-main .slot{min-width:0;min-height:42px;padding:3px;font-size:13px;line-height:1.25}
+.battle-main .actions{flex-wrap:nowrap}
+.battle-main .actions button{min-height:38px;font-size:14px}
+.battle-main .skill-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.battle-main .skill-btn{display:block;padding:8px;min-height:94px;line-height:1.3;overflow:hidden}
+.battle-main .skill-btn:disabled{opacity:.79}
+.battle-main .skill-btn:disabled .desc,.battle-main .skill-btn:disabled .meta{color:#ffc2ae;font-weight:700}
+.battle-main .skill-btn .cn,.battle-main .skill-btn b{display:block;min-height:0;white-space:nowrap;padding-right:38px;font-size:14px;letter-spacing:-.5px}
+.battle-main .skill-btn .cost{top:8px;right:6px;font-size:11px;color:#a6dbff}
+.battle-main .skill-btn .mini-pattern,.battle-main .tchip,.battle-main .speed-row{display:none}
+.battle-main .big-btn,.battle-main #executeBtn{position:static;width:100%;padding:9px;font-size:15px;margin:0}
+.battle-main .aimBox{display:grid;grid-template-columns:122px 1fr;gap:6px;align-items:center;padding:5px;font-size:13px}
+.aimBox b,.aimBox .lengths,.aimBox #confirmAim{grid-column:2}
+.aimBox:not(:has(.compass)){display:block}
+.aimBox .compass{grid-column:1;grid-row:1/4;grid-template-columns:repeat(3,36px);margin:0}
+.aimBox .compass button{font-size:17px;min-height:36px}
+.aimBox .lengths{margin:0;gap:3px}
+.aimBox .lengths button{min-width:32px}
+.run34{text-align:center;color:var(--gold2)}
+.battle-main .pad-row{gap:6px}
+.battle-main .move-pad{grid-template-columns:repeat(3,42px);grid-template-rows:repeat(3,30px);gap:2px}
+.battle-main .common-btn{padding:2px 7px}
+.battle-main .panel-col:has(#nextPlan) :is(.pad-row,.skill-grid,#executeBtn),.battle-main .panel-col:has(#executeBtn:enabled) :is(.pad-row,.skill-grid){display:none}
+@media(max-width:810px){
+ .battle-main{grid-template-columns:minmax(0,500px);grid-template-rows:minmax(0,1fr) 340px;gap:5px;padding:max(5px,env(safe-area-inset-top)) 7px max(5px,env(safe-area-inset-bottom));align-items:start}
+ .battle-main.fine{grid-template-rows:minmax(0,1fr) 258px}
+ .battle-main .board-col{gap:3px}
+ .battle-main .panel-col{gap:5px}
+ .battle-main .skill-btn{padding:4px 6px;min-height:61px;height:61px}
+ .battle-main .skill-btn .cn,.battle-main .skill-btn b{font-size:13px}
+ .battle-main .skill-btn .cost{top:5px}
+ .battle-main .skill-btn .desc,.battle-main .skill-btn .meta{margin-top:2px;font-size:11px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .battle-main:not(.fine) .skill-btn .desc{display:none}
+ .battle-main .fineHeading,.battle-main #planTitle{font-size:12px;letter-spacing:-.3px}
+ .battle-main .actions button{min-height:34px;font-size:13px}
+ .battle-main .slot{min-height:38px;font-size:12px}
+ .battle-main .slot .cn,.battle-main .slot .no{font-size:11px}
+ .battle-main .forecast{font-size:11px;gap:2px;padding:0}
+ .battle-main .forecast small{display:none}
+}
+@media(max-height:700px) and (min-width:811px){
+ .battle-main .skill-btn{min-height:68px;padding:4px}
+ .battle-main .desc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+.lab-panel #party34{display:inline-block;width:18px;height:18px;margin:0 4px 0 0;accent-color:var(--gold);vertical-align:middle}
+.lab-panel label{display:block;margin:8px 0}
+.battle-main .pad-btn{min-height:0}
+.battle-main .cell:has(.reachDot){box-shadow:inset 0 0 14px #ff607d66}
+.battle-main .tok.allyEdge{z-index:10!important}
+.battle-main .tok.allyEdge .tname{color:#a1f4ff;background:#102839}
+.battle-main .skill-btn .cost{letter-spacing:-.3px}
+.battle-main .skill-btn b,.battle-main .skill-btn .cn{font-size:clamp(11px,3.2vw,14px)}
+.battle-main #advancePlan{padding:6px}
+.battle-main .board-col{container-type:size}
+.battle-main .board-wrap{height:min(100%,125cqw)}
+.battle-main .aimInfo{line-height:1.3}
+.battle-main .aimInfo:has(b){font-size:11.5px}
+.battle-main .forecast{align-content:center}
+.battle-main .forecast .tool-btn{min-height:26px}
+@media(max-width:810px){
+ .battle-main:not(.fine) .pad-row .common-btn{min-height:0}
+ .battle-main:not(.fine) .aimInfo{font-size:11px}
+ .battle-main:not(.fine) #executeBtn:disabled{display:none}
+ .battle-main .intel34{font-size:11.5px}
+ .battle-main.fine .skill-btn .desc{letter-spacing:-.35px}
+ .battle-main .hud-cell{padding:2px}
+ .battle-main .hud-name{font-size:10.5px}
+ .battle-main .skill-btn .cn,.battle-main .skill-btn b{letter-spacing:-.6px}
+}
 
 </style>
 </head>
@@ -1376,26 +1479,26 @@ function afterStrike(a,b,s){
  if(!alive(b)&&alive(a)&&trait(a)===153){proc(a);applyStages(a,{atk:1},'공격 ↑')}
  if(alive(b)&&trait(b)===82&&!b.ate&&b.hp*2<=b.maxHp){b.ate=true;proc(b);healMon(b,Math.ceil(b.maxHp/4))}
  if(!contactMoves.has(s))return;
- if(held(b,'helmet')&&alive(a)){log('울퉁불퉁멧 · 반사 피해');applyDamage(a,Math.ceil(a.maxHp/6),b,{ignoreGuard:true})}
+ if(held(b,'helmet')&&alive(a)){log(spOf(a).name+' · 울퉁불퉁멧 피해 '+ applyDamage(a,Math.ceil(a.maxHp/6),b,{ignoreGuard:true}))}
  const k=trait(b),state=({9:'para',49:'burn',38:'poison',27:'spore'})[k];
  if(state&&alive(a)&&!a.status&&Math.random()<.30&&tryStatus(a,state==='spore'?['para','sleep','poison'][Math.floor(Math.random()*3)]:state,null))proc(b);
  if(trait(a)===143&&alive(b)&&!b.status&&Math.random()<.30&&tryStatus(b,'poison',null))proc(a);
 }
 function finishTraits(m){
- if(held(m,'rice')&&m.hp<m.maxHp){healMon(m,Math.ceil(m.maxHp/16));log(spOf(m).name+' · 먹다남은음식 회복')}
+ if(held(m,'rice')&&m.hp<m.maxHp){healMon(m,Math.ceil(m.maxHp/16))}
  const k=trait(m),w=weather?.kind;
  if(k===3&&m.stages.spe<6){proc(m);applyStages(m,{spe:1},'가속')}
  if((k===93&&w==='rain'||[61,30].includes(k)&&m.status&&Math.random()<1/3)&&cureStatus(m))proc(m,'상태 회복');
  if((k===144||k===115&&w==='snow'||k===44&&w==='rain')&&m.hp<m.maxHp){proc(m);healMon(m,Math.ceil(m.maxHp/(k===144?16:8)))}
  if(k===123)for(const b of mons.filter(b=>b.team!==m.team&&alive(b)&&b.status==='sleep')){
-  proc(m);applyDamage(b,Math.ceil(b.maxHp/8),m,{ignoreGuard:true});
+  proc(m);log(spOf(b).name+' · 특성 피해 '+ applyDamage(b,Math.ceil(b.maxHp/8),m,{ignoreGuard:true}));
  }
 }
 const gifts={
  regen:['과사열매','라운드가 끝날 때 아군 PP 회복량이 15에서 20으로 증가해.','+5 PP','#74bdff'],
  step:['구애스카프','아군의 기본 이동 거리가 1칸 늘어나. 마비 시 전술 이동은 2칸으로 고정돼.','+1칸','#85f2df'],
  aim:['광각렌즈','전술 모드에서 1~3칸만 맞혀도 부분 피해가 25% 증가해. 전체 명중 피해를 넘지 않아.','+25%','#efa6ff'],
- guard:['기합의머리띠','아군 각자가 전투마다 처음 받는 직접 공격 피해를 30% 줄여. 방어·무효에는 소모되지 않아.','−30%','#97beff'],
+ guard:['기합의머리띠','아군 각자가 전투마다 처음 받는 직접 공격 피해를 30% 줄여. 완전 무효에는 소모되지 않아.','−30%','#97beff'],
  egg:['둥근부적','이번 승리의 알에 이어 미보유 동료 한 마리를 더 부화시켜.','+1마리','#ffe28c'],
  hp:['맥스업','아군의 최대 HP가 15% 증가해. 새로 부화하는 동료에게도 적용돼.','+15%','#fc918b'],
  start:['포인트업','아군의 전투 시작 PP가 40에서 55로 증가해.','+15 PP','#7ee4ff'],
@@ -1573,6 +1676,10 @@ function toolbarHTML(){
     +"</div>";
 }
 function bindToolbar(){
+  if(byId('layer34'))byId('layer34').onclick=()=>{layer34=(layer34+1)%3;renderBattle()};
+  if(byId('more34'))byId('more34').onclick=info34;
+  app.querySelectorAll('[data-pace]').forEach(b=>b.onclick=()=>{speedMode=+b.dataset.pace;app.querySelectorAll('[data-pace]').forEach(t=>t.classList.toggle('on',+t.dataset.pace===speedMode))});
+
   if(byId('reach28'))byId('reach28').onclick=()=>{intel=!intel;renderBattle()};
   app.querySelectorAll("[data-tool]").forEach(b=>b.addEventListener("click",()=>{
     const t=b.getAttribute("data-tool");
@@ -1645,7 +1752,7 @@ function rulesHTML(){
     +"<b>배치·정비</b> 초기 배치는 상대 배치를 보지 못하고 골라. 상대 배치는 배틀 시작 시 공개돼. 배틀 사이 정비에서는 포켓몬이 배울 수 있는 기술 중 4개를 자유롭게 골라 다음 배틀을 준비할 수 있어.<br>"
     +"<b>수치</b> 전원 Lv.50, 개체치 31, 노력치 0. 체력·위력은 본가 수치, 피해는 본가(쇼다운) 공식 — 자속 1.5배, 타입 상성, 급소 1/24, 난수 85–100%. 패턴이 여러 대상을 맞혀도 피해는 줄지 않고, 아군 오사만 절반.<br>"
     +"<b>PP</b> 시작 40, 최대 100, 라운드마다 +15, PP회복 +20. 기술마다 위력·범위·효과에 따라 PP를 정했어. 조건을 만족하면 해당 기술 위력이 15% 올라가. 거리는 대각선도 1칸으로 세고 전방은 상대 진영 방향이야. 기술·방어·PP회복은 한 라운드에 한 번씩만 쓸 수 있어.<br>"
-    +"<b>방어</b> 그 슬롯에서 가장 먼저 행동해, 그 슬롯 동안 받는 피해가 0이 돼. 슬롯이 끝나면 풀려서 다음 슬롯부터는 원래대로 맞아.<br>"
+    +"<b>방어</b> 기본 방어는 그 슬롯에 먼저 발동해 피해를 70% 줄여. 같은 포켓몬이 연속 라운드에 쓰면 두 번째 45%, 세 번째부터 25%야. 한 라운드 쉬면 70%로 돌아와. PP 반환은 없어.<br>"
     +"<b>날씨·필드·장막·트릭룸</b> 3라운드 지속. 날씨는 새것이 덮고, 필드는 겹치는 칸만 덮어.<br>"
     +"<b>기타</b> 내 포켓몬은 맨 아래 행, 상대는 맨 위 행에서 시작해. 같은 칸 겹침 가능, 이동 방해 없음. 잠듦 3슬롯, 얼음은 공격받으면 해제, 순간이동 완전 무작위, 11라운드부터 운석."
     +"</details>";
@@ -1656,7 +1763,7 @@ const TUTORIAL=[
 {t:"카드 3장을 미리 골라",p:"라운드마다 내 포켓몬마다 카드 3장을 순서대로 비공개로 정해. 슬롯 1→2→3 순서로 실행되고, 각 슬롯에서는 우선도가 높은 카드, 그다음 스피드가 빠른 포켓몬부터 한 마리씩 행동해."},
 {t:"이동과 패턴",p:"전술 모드에서는 이동 방향과 거리를 고르고, 기술은 방향이나 목표 지점을 지정해. 상대가 차지하는 네 칸 중 맞은 칸마다 25% 피해를 줘. 세 번째 슬롯 확인 후 다음 동료로 넘어가."},
 {t:"PP 운영",p:"PP는 40으로 시작해 라운드마다 +15, PP회복으로 +20 회복해. 기술마다 위력·범위·효과에 따라 PP를 정했어. 조건을 만족하면 해당 기술 위력이 15% 올라가. 거리는 대각선도 1칸으로 세고 전방은 상대 진영 방향이야. 각 기술과 방어, PP회복은 한 라운드에 한 번씩만 쓸 수 있어."},
-{t:"방어와 행동 순서",p:"방어 카드는 그 슬롯에서 가장 먼저 나가서, 아쿠아제트 같은 우선도 기술보다도 먼저 자세를 잡아. 그 슬롯 동안 받는 피해는 0이지만 슬롯이 끝나면 바로 풀리니까, 다음 슬롯 공격은 원래대로 맞아. 약점을 찌르면 한 방에 쓰러지는 게임이라, 어느 슬롯에 큰 기술이 올지 읽고 방어를 맞추는 판단이 중요해."},
+{t:"방어와 행동 순서",p:"기본 방어는 그 슬롯에 먼저 발동해 피해를 70% 줄여. 같은 포켓몬이 연속 라운드에 쓰면 두 번째 45%, 세 번째부터 25%야. 한 라운드 쉬면 70%로 돌아와. PP 반환은 없어."},
 {t:"체육관과 알",p:"첫 파트너를 선택한 뒤 알 2개를 깨고 셋 중 둘을 출전시켜. 체육관에서 승리하면 모으지 않은 최종진화형 중 한 마리가 같은 확률로 나와."}
 ];
 let tutorialStep=0;
@@ -1709,7 +1816,7 @@ function labArea(skill,scale,size,a,b){
     for(let y=top;y<top+scale;y++)for(let x=left;x<left+scale;x++)
       if(x>=0&&x<width&&y>=0&&y<height)area.add(x+y*width);
   }
-  let contact=0;
+  if(skill.hazard||skill.hazardKind){const kept=limited34(area,4);area.clear();kept.forEach(n=>area.add(n))}  let contact=0;
   for(let y=b.y;y<b.y+size;y++)for(let x=b.x;x<b.x+size;x++)if(area.has(x+y*width))contact++;
   return {width,height,area,contact};
 }
@@ -1718,6 +1825,8 @@ function openLab(){
     <div class="lab-panel"><div>
       <input type="search" id="findMove" placeholder="기술명 또는 타입 검색" aria-label="기술 검색">
       <select id="labSkill" aria-label="기술 선택"></select>
+      <label><input type="checkbox" id="party34"> 내 파티가 배운 기술만</label>
+      <select id="compare34" aria-label="비교할 기술"></select>
       <div class="pool-tabs"><button class="tool-btn on" id="small">4×5 · 1칸</button><button class="tool-btn" id="large">16×20 · 2×2</button></div>
       <div id="labInfo" aria-live="polite"></div>
       <p>놓을 대상을 고른 다음 보드를 눌러 봐.</p>
@@ -1725,17 +1834,20 @@ function openLab(){
       <small>전술 모드 기본 조준 방향으로 표시해. 한 칸마다 직접 피해 25%. 면역·방어·이동은 제외해.</small>
     </div><canvas id="labMap" width="640" height="800" aria-label="기술 범위와 두 유닛 위치"></canvas></div>`;
   const el=id=>document.getElementById(id),list=el("labSkill"),map=el("labMap"),ctx=map.getContext("2d");
-  let scale=1,size=1,a,b,placeA=false;
+  let scale=fineMode()?4:1,size=fineMode()?2:1,a,b,placeA=false;
+  const second=el('compare34'),party=el('party34'),known=new Set(save.roster.flatMap(id=>movesetFor(id)));
+  el('small').classList.toggle('on',scale===1);el('large').classList.toggle('on',scale===4);
+  party.onchange=filter;second.onchange=draw;
   function reset(){a={x:scale+Math.floor((scale-size)/2),y:ROWS*scale-size};b={x:a.x,y:0};draw();}
   function draw(){
     const s=SKILLS[list.value];
     ctx.clearRect(0,0,640,800);
     if(!s){el("labInfo").textContent="검색 결과 없음";return;}
     const {area,width,height,contact}=labArea(s,scale,size,a,b),unit=640/width;
-    const col=TYPE_COLOR[s.type];
+    const other=SKILLS[second.value],cmp=other&&labArea(other,scale,size,a,b),col=cmp?'#70ceff':TYPE_COLOR[s.type];
     for(let i=0;i<width*height;i++){
       const x=i%width,y=Math.floor(i/width);
-      ctx.fillStyle=area.has(i)?col+"ad":(x+y)%2?"#352739":"#413047";
+      ctx.fillStyle=cmp?.area.has(i)?(area.has(i)?"#ffdb73":"#cd84fc"):area.has(i)?col+"ad":(x+y)%2?"#352739":"#413047";
       ctx.fillRect(x*unit+1,y*unit+1,unit-2,unit-2);
     }
     for(const [pos,c,name] of [[a,"#79cbff","나"],[b,"#ff9288","적"]]){
@@ -1745,13 +1857,18 @@ function openLab(){
       ctx.fillStyle=c;ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="bold "+side*.33+"px sans-serif";ctx.fillText(name,x,y);
     }
     const verdict=s.pattern==="self"?"자기·팀·전장 효과":s.pattern==="ally"?"동료 대상":(s.terrainKind||s.hazard||s.hazardKind?"설치 영역":contact?"범위 안 "+contact+"/"+(size*size)+" · "+(contact*100/(size*size))+"%":"범위 밖");
-    el("labInfo").innerHTML='<b style="color:'+col+'">'+esc(s.name)+' · '+TYPE_KO[s.type]+'</b><p>'+PATTERN_KO[s.pattern]+' · '+styleFor(s)+' · PP '+s.cost+(s.power?' · 위력 '+s.power+(s.hits?' × '+s.hits:''):'')+'</p><p>'+esc(s.desc)+'</p><strong>'+verdict+' · '+area.size+' / '+width*height+'칸</strong>';
+    el("labInfo").innerHTML='<b style="color:'+col+'">'+esc(s.name)+' · '+TYPE_KO[s.type]+'</b><p>'+PATTERN_KO[s.pattern]+' · '+styleFor(s)+' · PP '+s.cost+(s.power?' · 위력 '+s.power+(s.hits?' × '+s.hits:''):'')+'</p><p>'+esc(s.desc)+'</p><strong>'+'대상 '+verdict+' · 기술 범위 '+area.size+' / '+width*height+'칸</strong>';
+    if(cmp)el('labInfo').innerHTML+='<p style="color:#dfadff"><b>'+esc(other.name)+' · PP '+other.cost+'</b><br>대상 '+(['self','ally'].includes(other.pattern)?'자기·동료':cmp.contact?'범위 안 '+cmp.contact+'/'+size**2:'범위 밖')+' · 기술 범위 '+cmp.area.size+' / '+width*height+'칸</p><b style="color:#ffdb73">공통 범위 '+[...area].filter(n=>cmp.area.has(n)).length+'칸</b>';
   }
   function filter(){
     const query=el("findMove").value.trim().toLowerCase();
-    list.innerHTML=Object.entries(SKILLS).filter(([id,s])=>(s.name+" "+TYPE_KO[s.type]+" "+id).toLowerCase().includes(query))
+    const prior=second.value,primary=list.value,available=Object.entries(SKILLS).filter(([id])=>!party.checked||known.has(id));
+    list.innerHTML=available.filter(([id,s])=>(s.name+" "+TYPE_KO[s.type]+" "+id).toLowerCase().includes(query))
       .sort((a,b)=>a[1].name.localeCompare(b[1].name,"ko"))
       .map(([id,s])=>'<option value="'+esc(id)+'">'+esc(s.name)+' · '+s.cost+' PP</option>').join("");
+    if([...list.options].some(o=>o.value===primary))list.value=primary;
+    second.innerHTML='<option value="">비교 안 함</option>'+available.sort((a,b)=>a[1].name.localeCompare(b[1].name,'ko')).map(([id,s])=>'<option value="'+id+'">'+esc(s.name)+'</option>').join('');
+    second.value=available.some(([id])=>id===prior)?prior:'';
     draw();
   }
   el("findMove").oninput=filter;list.onchange=draw;el("exitLab").onclick=renderHome;el("resetLab").onclick=reset;
@@ -1854,7 +1971,7 @@ function surfaceContact(m,path,fine){
   if(!['fire','gas','rift'].includes(kind)||safeOn(m,kind)||m['ground_'+kind]===round)continue;
   m['ground_'+kind]=round;
   if(kind==='rift'){
-   log(spOf(m).name+' 균열 피해');applyDamage(m,Math.ceil(m.maxHp*.08),null,{ignoreGuard:true});
+   log(spOf(m).name+' · 균열 피해 '+ applyDamage(m,Math.ceil(m.maxHp*.08),null,{ignoreGuard:true}));
    if(!alive(m))return;
   }else tryStatus(m,kind==='fire'?'burn':'poison',null);
  }
@@ -1873,7 +1990,7 @@ function connectWater(set,w,h){
 function classicRange(s,x,y,team,m){
  const mask=widen(new Set(patternCells(s,x,y,team).map(q=>q.y*COLS+q.x)),COLS,ROWS,m,s);
  if(s.type==='Electric'&&s.power)connectWater(mask,COLS,ROWS);
- return [...mask].map(n=>({x:n%COLS,y:Math.floor(n/COLS)}));
+ return [...(s.hazard||s.hazardKind?limited34(mask,4):mask)].map(n=>({x:n%COLS,y:Math.floor(n/COLS)}));
 }
 function stamp(x,y,kind,left=2){
  if(!(tactical()?inside:inBoard)(x,y))return;
@@ -1952,12 +2069,12 @@ function route(p,c){const [dx,dy]=vectors[c.angle??0];return stepRoute(p,dx,dy,M
 function land(m,path){
   if(!alive(m)||!path.length||!path.some(liveTile)||m.tileRound===round)return;
   m.tileRound=round;
-  if(gymIndex===0||gymIndex===2){const n=gymIndex===0?6:10;m.mana=Math.min(100,m.mana+n);floatText(m.x,m.y,'+'+n+' PP','pp');}
+  if(gymIndex===0||gymIndex===2){const n=Math.min(100-m.mana,gymIndex===0?6:10);m.mana+=n;log(spOf(m).name+' 지형 · PP +'+n);floatText(m.x,m.y,'+'+n+' PP','pp');}
   if(gymIndex===3)healMon(m,Math.ceil(m.maxHp*.08));
   if(held(m,'balloon')&&[4,6,7].includes(gymIndex))return;
   if(gymIndex===4)tryStatus(m,'poison',null);
   if(gymIndex===6)tryStatus(m,'burn',null);
-  if(gymIndex===7)applyDamage(m,Math.ceil(m.maxHp*.08),null,{});
+  if(gymIndex===7)log(spOf(m).name+' · 갈라진 틈 피해 '+ applyDamage(m,Math.ceil(m.maxHp*.08),null,{}));
 }
 const roundPatterns=new Set(['blast','ring','nova','quake','field','fieldWave','pack']);
 const pointed=new Set(['lob','orb','rain','meteor','fall','vortex','focus','trap','spike','tunnel','bolt','root']);
@@ -1968,7 +2085,7 @@ function aimPoint(p,c){
   const dx=x-p.x-1,dy=y-p.y-1,k=Math.min(1,14/Math.max(1,Math.hypot(dx,dy)));
   return {x:lim(Math.round(p.x+1+dx*k),0,15),y:lim(Math.round(p.y+1+dy*k),0,19)};
 }
-function maskFor(p,s,c={}){if(p.giant&&c.area)return new Set(c.area);const mask=widen(baseMask(p,s,c),16,20,p,s);return p.id!=null&&s.type==='Electric'&&s.power?connectWater(mask,16,20):mask}
+function maskFor(p,s,c={}){if(p.giant&&c.area)return new Set(c.area);const mask=widen(baseMask(p,s,c),16,20,p,s);if(s.hazard||s.hazardKind)return limited34(mask,12);return p.id!=null&&s.type==='Electric'&&s.power?connectWater(mask,16,20):mask}
 function baseMask(p,s,c={}){
   const out=new Set(),pat=s.pattern,add=(x,y)=>{if(inside(x,y))out.add(y*16+x)};
   const ox=p.x+1,oy=p.y+1;
@@ -2120,7 +2237,7 @@ function tacticalAI(team){
     }
    }
    if(!queue.some(c=>c.kind==='charge'))add({kind:'charge'},p.mana<Math.min(...m.skills.map(id=>SKILLS[id].cost))?42:p.mana<30?16:-5);
-   if(!queue.some(c=>c.kind==='guard'))add({kind:'guard'},(incoming>=p.hp?42:0)+(dist(p)<8?12:3)+taste(null)+(1-p.hp/p.maxHp)*12);
+   if(!queue.some(c=>c.kind==='guard'))add({kind:'guard'},guardRate(m)/70*((incoming>=p.hp?42:0)+(dist(p)<8?12:3)+taste(null)+(1-p.hp/p.maxHp)*12));
    queue.push(options.sort((a,b)=>b.score-a.score)[0]?.c||{kind:'move',angle:0,steps:1});
    future.push(predict(m));
   }
@@ -2146,11 +2263,80 @@ function intention(m){
  return '공격 '+(c.angle!=null?vectors[c.angle][2]:arrowTo(c.tx-m.x-1,c.ty-m.y-1));
 }
 function arrowTo(x,y){return !x&&!y?'◎':vectors[(Math.round(Math.atan2(x,-y)*4/Math.PI)+8)%8][2]}
+let trapOwner34={},layer34=0, tally34=null, summary34='';
+const trap34={stealthRock:['⬟','#ffb260'],spikes:['▲','#c2deff'],toxicSpikes:['✹','#ee91ff'],stickyWeb:['✳','#84ffd0']};
+function limited34(mask,n){
+ const cells=[...mask];
+ return cells.length<=n?mask:new Set(Array.from({length:n},(_,i)=>cells[Math.floor((i+.5)*cells.length/n)]));
+}
+function traps34(cells,kind,team){
+ const n=tactical()?12:4,keys=limited34(new Set(cells.map(c=>key(c.x,c.y))),n);
+ for(const k of keys){delete hazards[k];hazards[k]=kind;trapOwner34[k]=team}
+ while(Object.keys(hazards).length>n){const first=Object.keys(hazards)[0];delete hazards[first];delete trapOwner34[first]}
+ log(HAZARD_KO[kind]+' 설치 '+keys.size+'칸 · 전체 '+Object.keys(hazards).length+'/'+n+'칸');
+}
+function guardRate(m){return m.last34===round-1?(m.streak34>=2?25:45):70}
+function block34(m){
+ m.block34=guardRate(m);
+ m.streak34=m.last34===round-1?m.streak34+1:1;m.last34=round;
+ log(spOf(m).name+' 방어 · 이번 슬롯 피해 −'+m.block34+'% · PP 반환 0');
+}
+function track34(){
+ if(!tally34)return;
+ for(const m of mons){
+  const now=alive(m)?statusText(m).split(' · ').filter(x=>x&&!/^(이동|방어$|방어 −|4×4|위치 고정)/.test(x)).concat(m.flinch?['풀죽음']:[]):['기절'];
+  const prev=tally34.before[m.id];
+  if(prev){
+   for(const x of now)if(!prev.includes(x))tally34.notes.add(spOf(m).name+' '+x);
+   if(alive(m))for(const x of prev)if(!now.includes(x)&&x!=='풀죽음')tally34.notes.add(spOf(m).name+' '+x+' 해제');
+  }
+  tally34.before[m.id]=now;
+ }
+}
+function end34(){
+ if(!tally34)return;
+ track34();
+ const {out,incoming,notes}=tally34;
+ summary34='<div class="recap34"><b>R'+round+' · 준 피해 '+out+'</b><br>받은 피해 '+incoming+'<br>상태 변화 · '+esc([...notes].join(' / ')||'없음')+'</div>';
+ log('R'+round+' · 준 피해 '+out+' · 받은 피해 '+incoming+' · 상태 변화 '+([...notes].join(' / ')||'없음'),'round-head');
+ tally34=null;
+}
+function pp34(m,sim){
+ const spent=plans[m.id].reduce((n,c)=>n+(c.kind==='skill'?manaOf(SKILLS[c.skillId]):0),0),gain=sim.mana-m.mana+spent;
+ return '<strong>현재 PP '+m.mana+'</strong> · 예약 −'+spent+(gain?' · 회복 +'+gain:'')+' → 잔여 '+sim.mana;
+}
+function bar34(){
+ return '<header class="battle-head"><b>R'+round+'</b>'+[1,2,4,0].map(n=>'<button class="tool-btn '+(n===speedMode?'on':'')+'" data-pace="'+n+'">'+(n?n+'×':'스킵')+'</button>').join('')+'<button class="tool-btn" id="layer34">'+['지형 전체','함정만','지형 끔'][layer34]+'</button><button class="tool-btn" id="more34">상세·로그</button></header>';
+}
+function info34(){
+ const d=document.createElement('dialog'),m=mons.find(m=>m.id===planSelId);
+ d.className='playback details34';
+ d.innerHTML='<button class="tool-btn" id="close34">닫기 ×</button><h3>R'+round+' · '+(encounter||boss||GYMS[gymIndex]).leader+'전 · '+(tactical()?'16×20':'4×5')+'</h3>'+summary34+envBadgesHTML()+'<p>'+ARENAS[gymIndex][0]+' · '+ARENAS[gymIndex][1]+'</p><div id="logBox" class="log-box"><div id="logLines"></div></div>'+
+ '<p>'+Object.entries(trap34).map(([k,[g,c]])=>'<span style="color:'+c+'">'+g+' '+HAZARD_KO[k]+'</span>').join(' · ')+'<br>최대 '+(tactical()?12:4)+'칸 · 오래된 함정부터 사라져.</p>'+
+ mons.map(b=>'<div>'+spOf(b).name+' · HP '+Math.max(b.hp,0)+'/'+b.maxHp+' · 현재 PP '+b.mana+' · '+statusText(b)+'</div>').join('')+
+ (m?m.skills.map(id=>'<p><b>'+SKILLS[id].name+' · '+SKILLS[id].cost+' PP</b> '+esc(SKILLS[id].desc)+'</p>').join(''):'')+
+ (m&&phase==='plan'&&tactical()?'<p>'+esc(coverageHint(viewFor(m)))+'</p>':'')+battleDetails()+mapGuide()+'<button class="tool-btn">소리 '+(save.sound?'켬':'끔')+'</button> <button class="tool-btn">연출 '+(save.fx?'켬':'끔')+'</button> <button class="tool-btn">규칙</button>';
+ document.body.append(d);d.onclose=()=>d.remove();d.showModal();renderLog();
+ [null,toggleSound,toggleFx,showTutorial].forEach((fn,i)=>d.querySelectorAll('button')[i].onclick=()=>{d.close();if(fn)fn()});
+}
+function first34(){return !boss&&!encounter&&gymIndex===0&&round===1}
+function reveal34(c){
+ if(c.kind==='move'&&c.dir)return '이동'+DIRS[c.dir].arrow;
+ return fineLabel(c)+(c.tx!=null?' ('+(c.tx+1)+','+(c.ty+1)+')':'');
+}
 function forecast(){
  if(encounter?.raid)return threat33();
- if(phase!=='plan')return '';
- return '<div class="forecast"><b>상대 1슬롯</b>'+mons.filter(b=>b.team==='enemy'&&alive(b)).map(b=>'<span>'+spOf(b).name+' '+intention(b)+'</span>').join('')+'<button class="tool-btn '+(intel?'on':'')+'" id="reach28" aria-pressed="'+intel+'">이동권 '+(intel?'숨김':'표시')+'</button></div>';
+ if(phase!=='plan')return '<div class="forecast">슬롯 '+(slotIndex+1)+' 실행 중</div>';
+ const open=first34(),foes=mons.filter(m=>m.team==='enemy'&&alive(m));
+ return '<div class="intel34"><div><b>'+(open?'웅전 연습 · ① → ② → ③ 모두 공개':'상대 ① · '+foes.map(m=>spOf(m).name+' '+intention(m)).join(' / '))+'</b>'+
+ (open?foes.map(m=>'<div>'+spOf(m).name+' · '+plans[m.id].map(reveal34).join(' → ')+'</div>').join(''):'<div>붉은 그림자 · 한 번에 이동 가능한 칸</div>')+
+ '</div><button class="tool-btn" id="reach28" aria-pressed="'+intel+'">이동권 '+(intel?'켬':'끔')+'</button></div>';
 }
+
+
+
+
+
 function destinations(b,fine){
  if(b.giant)return [];
  if(b.bindLeft||['freeze','sleep'].includes(b.status))return [];
@@ -2184,7 +2370,7 @@ function coverageHint(v){
 }
 function mapGuide(){
  const summary=Object.entries(surfaces).filter(([k])=>Object.values(ground).some(g=>g.kind===k)).map(([k,[name,glyph,col]])=>'<span style="color:'+col+'">'+glyph+' '+name+' '+Math.max(...Object.values(ground).filter(g=>g.kind===k).map(g=>g.left))+'R</span>').join(' ');
- return '<details class="kit"><summary>지형 · '+(encounter?.raid?'거대 보스':styles28[gymIndex])+' '+summary+'</summary><p>'+(encounter?.raid?'보스는 각 라운드에 충전한 뒤 2·3슬롯 마지막에 공격해. 공격 예고 버튼으로 범위를 비교해 봐. 16칸 중 4칸 이상 맞히면 최대 피해를 줘.':'첫 슬롯은 상대의 계획 방향이야. 상태이상이나 밀치기로 바뀔 수 있어. 붉은 점은 한 번 이동해 차지할 수 있는 칸이야. 공격을 고르면 이동 가능한 위치 중 한 칸이라도 맞는 위치 수를 보여 줘. 약한 유도는 중심 2칸 안의 적을 조준하면 최대 2칸까지 따라가.')+' R은 해당 지형의 최장 잔여 라운드야.</p>'+Object.values(surfaces).map(([name,glyph,col,desc])=>'<div class="trait"><b style="color:'+col+'">'+glyph+' '+name+'</b> '+desc+'</div>').join('')+'<p>불은 얼음을 녹이고 물은 불을 꺼. 물이 용암이나 균열을 만나면 굳어. 비는 불길을 물로, 눈은 물을 빙판으로 바꿔. 쾌청은 물을 말리고 얼음을 녹여. 모래바람은 모래를 늘려. 폭풍은 불과 독안개를 퍼뜨려.</p><p>불·얼음·풀·땅 타입은 각각 불길·빙판·덩굴·균열에 강해. 지면에서 떠 있으면 독안개 외의 새 지면 효과를 피해.</p></details>';
+ return '<details class="kit"><summary>지형 · '+(encounter?.raid?'거대 보스':styles28[gymIndex])+' '+summary+'</summary><p>'+(encounter?.raid?'보스는 각 라운드에 충전한 뒤 2·3슬롯 마지막에 공격해. 공격 예고 버튼으로 범위를 비교해 봐. 16칸 중 4칸 이상 맞히면 최대 피해를 줘.':'첫 슬롯은 상대의 계획 방향이야. 상태이상이나 밀치기로 바뀔 수 있어. 붉은 그림자는 한 번 이동해 차지할 수 있는 칸이야. 공격을 고르면 이동 가능한 위치 중 한 칸이라도 맞는 위치 수를 상세 창에 보여 줘. 약한 유도는 중심 2칸 안의 적을 조준하면 최대 2칸까지 따라가.')+' R은 해당 지형의 최장 잔여 라운드야.</p>'+Object.values(surfaces).map(([name,glyph,col,desc])=>'<div class="trait"><b style="color:'+col+'">'+glyph+' '+name+'</b> '+desc+'</div>').join('')+'<p>불은 얼음을 녹이고 물은 불을 꺼. 물이 용암이나 균열을 만나면 굳어. 비는 불길을 물로, 눈은 물을 빙판으로 바꿔. 쾌청은 물을 말리고 얼음을 녹여. 모래바람은 모래를 늘려. 폭풍은 불과 독안개를 퍼뜨려.</p><p>불·얼음·풀·땅 타입은 각각 불길·빙판·덩굴·균열에 강해. 지면에서 떠 있으면 독안개 외의 새 지면 효과를 피해.</p></details>';
 }
 function hint28(s){
  if(!s)return '';
@@ -2235,16 +2421,16 @@ function fineTokens(units=mons,actor=actingId){
  const box=byId('tokens');if(!box)return;
  box.innerHTML=units.filter(alive).map(m=>{
   const active=actor===m.id,player=m.team==='player',face=faceUnits(m,units,16);
-  const stack=units.some(b=>b.id!==m.id&&alive(b)&&b.x===m.x&&b.y===m.y);
-  return '<div class="piece '+(player?'blue':'red')+(m.giant?(m.angry?' giant rage':' giant'):'')+(active?' active':'')+(m.y===0?' firstRow':'')+(m.x===0?' leftEdge':m.x===14?' rightEdge':'')+'" data-tok="'+m.id+'" style="left:'+m.x*6.25+'%;top:'+m.y*5+'%;--off:'+(stack?(m.id%2?'-22%':'22%'):'0%')+'">'+spriteHTML(m.species,face.back,'fineArt',face.flip)+conditionHTML(m)+'<i style="width:'+100*m.hp/m.maxHp+'%"></i></div>';
+  const stack=units.some(b=>b.id!==m.id&&alive(b)&&shares(m,b));
+  return '<div class="piece '+(player?(stack?'blue allyEdge':'blue'):'red')+(m.giant?(m.angry?' giant rage':' giant'):'')+(active?' active':'')+(m.y===0?' firstRow':'')+(m.x===0?' leftEdge':m.x===14?' rightEdge':'')+'" data-tok="'+m.id+'" style="left:'+m.x*6.25+'%;top:'+m.y*5+'%;--off:'+(stack?(m.id%2?'-22%':'22%'):'0%')+'">'+spriteHTML(m.species,face.back,'fineArt',face.flip)+conditionHTML(m)+'<i style="width:'+100*m.hp/m.maxHp+'%"></i></div>';
  }).join('');
 }
 function drawMap(v={},units=mons,arena=gymIndex,state=null){
  const canvas=byId('arena');if(!canvas)return;
  const ctx=canvas.getContext('2d'),[name,help,tint,sign]=ARENAS[arena];
  const signal=!state&&phase==='plan'&&encounter?.raid?plans[mons.find(m=>m.giant)?.id]?.[watch33]?.area:null;
- const surfaceMap=state?.ground||ground,reach=state?new Set():reachable(true);
- const field=state?.terrain||terrain,traps=state?.hazards||hazards,storm=state?state.meteor:meteor;
+ const surfaceMap=!state&&layer34?{}:state?.ground||ground,reach=state?new Set():reachable(true);
+ const field=!state&&layer34?{}:state?.terrain||terrain,traps=!state&&layer34===2?{}:state?.hazards||hazards,storm=state?state.meteor:meteor;
  const path=new Set((v.path||[]).flatMap(cellsOf).map(q=>q.y*16+q.x));
  const grad=ctx.createLinearGradient(0,0,410,800);grad.addColorStop(0,tint);grad.addColorStop(.52,'#17192a');grad.addColorStop(1,tint);
  ctx.fillStyle=grad;ctx.fillRect(0,0,640,800);
@@ -2252,15 +2438,15 @@ function drawMap(v={},units=mons,arena=gymIndex,state=null){
  for(let y=0;y<20;y++)for(let x=0;x<16;x++){
    const k=key(x,y),n=y*16+x,X=x*40,Y=y*40;
    ctx.fillStyle=(x+y)%2?'#ffffff0d':'#12091d30';ctx.fillRect(X+1,Y+1,38,38);
-   const land=tile(x,y)&&(!surfaceMap[k]||![1,4,6,7].includes(arena)),effect=field[k],warning=storm?.cells.some(c=>c.x===x&&c.y===y);
+   const land=(state||!layer34)&&tile(x,y)&&(!surfaceMap[k]||![1,4,6,7].includes(arena)),effect=field[k],warning=storm?.cells.some(c=>c.x===x&&c.y===y);
    if(land||effect||traps[k]||warning){
      ctx.fillStyle=warning?'#fa3e5a80':effect?'#59baff55':traps[k]?'#ff8b4140':['#f7cf6940','#6bebff70','#ffda4544','#73fca44a','#d56eff46','#ad9cff68','#ff572ba8','#fc97594d'][arena];
-     ctx.fillRect(X+1,Y+1,38,38);ctx.fillStyle='#fff9df';
-     ctx.fillText(warning?'!':traps[k]?'▲':effect?'◇':sign,X+20,Y+20);
+     ctx.fillRect(X+1,Y+1,38,38);ctx.fillStyle=!warning&&traps[k]?trap34[traps[k]][1]:'#fff9df';
+     ctx.fillText(warning?'!':traps[k]?trap34[traps[k]][0]:effect?'◇':sign,X+20,Y+20);
    }
    const patch=surfaceMap[k];if(patch&&!warning){const [,symbol,color]=surfaces[patch.kind];ctx.fillStyle=color+'62';ctx.fillRect(X+1,Y+1,38,38);if(!traps[k]&&!effect){ctx.fillStyle=color;ctx.fillText(symbol,X+20,Y+20)}}
    if(signal?.has(n)){ctx.fillStyle='#fe374453';ctx.fillRect(X+1,Y+1,38,38);ctx.beginPath();ctx.strokeStyle='#ff827e';ctx.lineWidth=3;ctx.moveTo(X+5,Y+35);ctx.lineTo(X+35,Y+5);ctx.stroke()}
-   if(reach.has(k)){ctx.fillStyle='#ff607d';ctx.fillRect(X+4,Y+4,9,9)}
+   if(reach.has(k)){ctx.fillStyle='#ff607d33';ctx.fillRect(X+1,Y+1,38,38);ctx.fillStyle='#ff8195';ctx.fillRect(X+4,Y+4,9,9)}
    if(v.mask?.has(n)||path.has(n)){
      ctx.fillStyle=path.has(n)?'#44dfff85':(TYPE_COLOR[v.s?.type]||v.color||'#ff9945')+'9c';
      ctx.fillRect(X+1,Y+1,38,38);
@@ -2282,6 +2468,7 @@ function drawMap(v={},units=mons,arena=gymIndex,state=null){
 function arenaHTML(w=weather){
  return '<div class="board-wrap fineBoard"><canvas id="arena" width="640" height="800" aria-label="16×20 전장"></canvas><div class="sky '+(fxReduced()?'':w?.kind||'')+'"></div><div id="tokens"></div><div id="fx"></div><div id="floats"></div></div>';
 }
+function hits34(v,sel){return mons.filter(b=>alive(b)&&b.id!==sel.id&&overlap(v.mask,b)).map(b=>(b.team===sel.team?'내 ':'')+spOf(b).name+' '+(b.giant?touched(v.mask,b)+'/16칸':overlap(v.mask,b)+'/4')+(v.s?.power?' 예상 '+projected(v.p,b,v.s,overlap(v.mask,b))+(v.s.hits?'×'+v.s.hits:''):'')).join(' · ')}
 function battleFine(){
  screen='battle';
  const planning=phase==='plan',sel=mons.find(m=>m.id===planSelId),list=sel?plans[sel.id]:[];
@@ -2290,33 +2477,35 @@ function battleFine(){
  let panel='',info='',v={mask:maskOf(flashCells),color:flashColor};
  if(planning&&sel){
    const sim=predict(sel);v=viewFor(sel);v.to=draft?predict(sel,list.concat(draft)):sim;
-   const hits=mons.filter(b=>alive(b)&&b.id!==sel.id&&overlap(v.mask,b)).map(b=>(b.team===sel.team?'아군 ':'')+spOf(b).name+' '+(b.giant?touched(v.mask,b)+'/16칸':overlap(v.mask,b)+'/4')+(v.s?.power?' · 예상 '+projected(v.p,b,v.s,overlap(v.mask,b))+(v.s.hits?'×'+v.s.hits:''):''));
-   info=(v.c?fineLabel(v.c)+' · ':'')+(hint28(v.s)?hint28(v.s)+' · ':'')+(v.c?.lock!=null?'포착 · ':'')+(v.path?.length&&risk(v.p,v.path,true)>0?'위험 경로 · ':'')+(v.mask.size?(hits.join(' · ')||'현재 범위에 대상 없음'):v.path?.length?'이동 '+v.path.length+'칸':'예약 후 PP '+sim.mana);
-   panel='<div class="fineHeading"><b>'+spOf(sel).name+'</b> 이동 '+sim.moveDist+'칸 · PP '+sim.mana+'<button class="tool-btn" id="undoBtn">되돌리기</button></div><div class="slots">'+[0,1,2].map((_,i)=>'<button'+(list[i]?cardSlotAttrs(list[i]):' class="slot"')+' data-review="'+i+'" '+(!list[i]?'disabled':'')+'><small>'+(i+1)+'</small> '+(list[i]?fineLabel(list[i]):'비어 있음')+'</button>').join('')+'</div>';
+   const hits=hits34(v,sel);
+   info=(v.c?fineLabel(v.c)+' · ':'')+(hint28(v.s)?hint28(v.s)+' · ':'')+(v.c?.lock!=null?'포착 · ':'')+(v.path?.length&&risk(v.p,v.path,true)>0?'위험 경로 · ':'')+(v.mask.size?(hits||'현재 범위에 대상 없음'):v.path?.length?'이동 '+v.path.length+'칸':(first34()?'이동하면 공격에 맞을 수 있어. 같은 슬롯에 방어하면 피해 −70%':'이동 '+sim.moveDist+'칸 · 카드를 골라 예약해.'));
+   panel='<div class="fineHeading">'+pp34(sel,sim)+'<button class="tool-btn" id="undoBtn">되돌리기</button></div><div class="slots">'+[0,1,2].map((_,i)=>'<button'+(list[i]?cardSlotAttrs(list[i]):' class="slot"')+' data-review="'+i+'" '+(!list[i]?'disabled':'')+'><small>'+(i+1)+'</small> '+(list[i]?fineLabel(list[i]):'비어 있음')+'</button>').join('')+'</div>';
    if(draft){
      const isMove=draft.kind==='move',point=!isMove&&aiming(v.s)==='point';
      panel+='<div class="aimBox"><b>'+(point?'보드에서 목표 칸 지정 · 사거리 14':isMove?'방향과 거리 선택':'방향 선택')+'</b>';
      if(!point)panel+='<div class="compass">'+[7,0,1,6,-1,2,5,4,3].map(i=>i<0?'<span>＋</span>':'<button class="tool-btn '+(i===draft.angle?'on':'')+'" data-dir="'+i+'">'+vectors[i][2]+'</button>').join('')+'</div>';
      if(isMove)panel+='<div class="lengths">'+Array.from({length:sim.moveDist},(_,i)=>'<button data-steps="'+(i+1)+'" class="tool-btn '+(draft.steps===i+1?'on':'')+'">'+(i+1)+'</button>').join('')+'</div>';
      panel+='<button id="confirmAim" class="big-btn" '+(isMove&&!v.path.length?'disabled':'')+'>슬롯 '+(list.length+1)+'에 예약</button></div>';
-   }else if(list.length===3){
-     panel+='<button class="big-btn" id="advancePlan">'+(next?spOf(next).name+' 계획으로 넘어가기':'라운드 실행')+'</button><p class="hint">슬롯을 누르면 예약한 범위를 다시 볼 수 있어.</p>';
    }else{
+     if(list.length===3)panel+='<button class="big-btn" id="advancePlan">'+(next?spOf(next).name+' 계획으로 넘어가기':'라운드 실행')+'</button>';
+
      const btn=(c,name)=>'<button class="tool-btn '+(c==='charge'?'neon-blue':c==='guard'?'neon-gray':'')+'" data-basic="'+c+'" '+(planValid(sel,{kind:c})?'disabled':'')+'>'+name+'</button>';
-     panel+='<div class="actions">'+btn('move','이동')+btn('guard','방어')+btn('charge','PP 회복 +20')+'</div><div class="skill-grid">'+sel.skills.map(id=>{
+     if(list.length<3)panel+='<div class="actions">'+btn('move','이동')+btn('guard','방어 −'+guardRate(sel)+'%')+btn('charge','PP 회복 +20')+'</div>';panel+='<div class="skill-grid">'+sel.skills.map(id=>{
        const s=SKILLS[id],err=planValid(sel,{kind:'skill',skillId:id});
-       return '<button class="skill-btn" data-fine="'+id+'" style="border-color:'+TYPE_COLOR[s.type]+';background:linear-gradient(160deg,'+TYPE_COLOR[s.type]+'33,var(--panel))" '+(err?'disabled':'')+'><span class="cost">'+s.cost+' PP</span><b>'+s.name+'</b><div class="meta">'+TYPE_KO[s.type]+' · '+PATTERN_KO[s.pattern]+(s.power?' · '+s.power:'')+'</div><div class="desc">'+(err||((hint28(s)?hint28(s)+' · ':'')+s.desc))+'</div></button>';
+       return '<button class="skill-btn" data-fine="'+id+'" style="border-color:'+TYPE_COLOR[s.type]+';background:linear-gradient(160deg,'+TYPE_COLOR[s.type]+'33,var(--panel))" '+(err?'disabled':'')+'><span class="cost">'+s.cost+' PP</span><b>'+s.name+'</b><div class="meta">'+TYPE_KO[s.type]+' · '+PATTERN_KO[s.pattern]+(s.power?' · '+s.power:'')+'</div><div class="desc">'+((list.length===3?'':err)||((hint28(s)?hint28(s)+' · ':'')+s.desc))+'</div></button>';
      }).join('')+'</div>';
    }
  }else{
-   panel='<div class="speed-row">'+[1,2,4,0].map(n=>'<button class="tool-btn '+(speedMode===n?'on':'')+'" data-rate="'+n+'">'+(n?n+'배속':'스킵')+'</button>').join('')+'</div>';
+    panel='<div class="run34">슬롯 '+(slotIndex+1)+' · 실행 중</div>';
    info='슬롯 '+(slotIndex+1)+' · '+(battleLog.at(-1)?.msg||'');
  }
- app.innerHTML='<div class="battle-main fine"><section class="board-col"><div class="battle-head"><b>R'+round+' · '+title+'</b>'+envBadgesHTML()+'<button class="tool-btn" data-tool="sound">소리 '+(save.sound?'켬':'끔')+'</button><button class="tool-btn" data-tool="fx">연출 '+(save.fx?'켬':'끔')+'</button></div>'+hudHTML()+arenaHTML()+forecast()+'<div class="aimInfo">'+esc(info+coverageHint(v))+'</div></section><section class="panel-col">'+panel+battleDetails()+mapGuide()+'<div class="mapNote">'+ARENAS[gymIndex][3]+' '+hint+'<br>이동·공격은 보드에서도 조준할 수 있어.</div><div id="logBox" class="log-box"><div id="logLines"></div></div></section></div>';
+ const warning=v.s?.power&&!encounter?.raid?'상대가 이동하면 빗나갈 수 있음':'';
+ if(warning){const hits=hits34(v,sel);info=hits?'예상 피해 · '+hits.replaceAll(' 예상 ', ' → '):'현재 범위에 대상 없음'}
+ app.innerHTML='<div class="battle-main fine"><section class="board-col">'+bar34()+hudHTML()+arenaHTML()+forecast()+'<div class="aimInfo" style="font-size:'+(info.length>42?'10px':'12px')+'">'+esc(info)+(warning?'<br><b>'+warning+'</b>':'')+'</div></section><section class="panel-col">'+panel+'</section></div>';
  drawMap(v);fineTokens();renderLog();bindToolbar();
  const bind=(attr,fn)=>app.querySelectorAll('['+attr+']').forEach(b=>b.onclick=()=>fn(b.getAttribute(attr)));
  bind('data-watch',n=>{watch33=+n;battleFine()});
- bind('data-rate',n=>{speedMode=+n;battleFine()});
+
  if(!planning)return;
  function book(c){if(planValid(sel,c))return;if(c.kind==='skill'&&aiming(SKILLS[c.skillId])==='point'){const fixed=aimPoint(predict(sel),c);c.tx=fixed.x;c.ty=fixed.y;c=lockGuide(predict(sel),SKILLS[c.skillId],c)}list.push(c);review=-1;draft=null;sfx('select');battleFine()}
  bind('data-plan-mon',n=>{planSelId=+n;draft=null;review=-1;battleFine()});
@@ -2741,7 +2930,7 @@ function renderHome(){
   const g=gymLineup(save.gym);
   app.innerHTML=
     "<h1>포켓몬 <span class=\"accent\">그리드 카드 배틀</span></h1>"
-    +'<div class="lengths"><b>v3.3</b><button class="tool-btn '+(fineMode()?'on':'')+'" data-mode="fine">16×20 전술</button><button class="tool-btn '+(!fineMode()?'on':'')+'" data-mode="classic">4×5 클래식</button></div>'
+    +'<div class="lengths"><b>v3.4</b><button class="tool-btn '+(fineMode()?'on':'')+'" data-mode="fine">16×20 전술</button><button class="tool-btn '+(!fineMode()?'on':'')+'" data-mode="classic">4×5 클래식</button></div>'
     +toolbarHTML()+gymStripHTML()+giftStrip()
     +(has
       ?'<div class="home-hero"><p class="big">'+(save.cleared?(save.hall?.length?"전당등록 트레이너":"리그 진출!"):"다음 체육관 — "+g.leader+" ("+TYPE_KO[g.type]+")")+"</p>"
@@ -3216,10 +3405,10 @@ function boardHTML(interactive,blind){
     if(pathCells.some(c=>c.x===x&&c.y===y))cls+=" path";
     if(meteor&&meteor.cells.some(c=>c.x===x&&c.y===y))cls+=" meteor";
     let inner="";
-    if(ground[k]){const [,glyph,col]=surfaces[ground[k].kind];inner+='<span class="surface28" style="color:'+col+';background:'+col+'33">'+glyph+ground[k].left+'</span>'}
+    if(!layer34&&ground[k]){const [,glyph,col]=surfaces[ground[k].kind];inner+='<span class="surface28" style="color:'+col+';background:'+col+'33">'+glyph+ground[k].left+'</span>'}
     if(reach.has(k))inner+='<i class="reachDot"></i>';
-    if(terrain[k])inner+='<div class="terrain" style="background:'+TERRAIN_BG[terrain[k].kind]+'"></div><div class="terrain-tag">'+TERRAIN_KO[terrain[k].kind]+" "+terrain[k].left+"</div>";
-    if(hazards[k])inner+='<div class="hazard">'+(HAZARD_KO[hazards[k]]||"함정")+"</div>";
+    if(!layer34&&terrain[k])inner+='<div class="terrain" style="background:'+TERRAIN_BG[terrain[k].kind]+'"></div><div class="terrain-tag">'+TERRAIN_KO[terrain[k].kind]+" "+terrain[k].left+"</div>";
+    if(layer34!==2&&hazards[k]){const [glyph,col]=trap34[hazards[k]];inner+='<div class="hazard" style="color:'+col+'">'+glyph+HAZARD_KO[hazards[k]]+'</div>'}
     cells+='<div class="'+cls+'" data-cell="'+x+","+y+'"'+style+">"+inner+"</div>";
   }
   return '<div class="board-wrap"><div class="board" id="board">'+cells+'</div><div id="tokens"></div><div id="fx"></div><div id="floats"></div></div>';
@@ -3230,7 +3419,7 @@ function tokenHTML(m,stackIdx,stackN){
   const badges=badgeHTML(m);
   const face=spriteFacing(m);
   const hpPct=Math.max(0,Math.round(m.hp/m.maxHp*100));
-  return '<div class="tok '+(m.team==="enemy"?"enemy":"")+(alive(m)?"":" dead")+(actingId===m.id&&actingColor?" acting":"")
+  return '<div class="tok '+(m.team==="enemy"?"enemy":stackN>1?"allyEdge":"")+(alive(m)?"":" dead")+(actingId===m.id&&actingColor?" acting":"")
     +'" data-tok="'+m.id+'" style="left:'+(m.x*25)+'%;top:'+(m.y*20)+'%;transform:translateX('+off+'px);z-index:'+(5+stackIdx)
     +(actingId===m.id&&actingColor?';--neon:'+actingColor:"")+'">'
     +badges+spriteHTML(m.species,face.back,"sprite",face.flip)
@@ -3240,7 +3429,7 @@ function tokenHTML(m,stackIdx,stackN){
 }
 function badgeHTML(m){
   let badges=conditionHTML(m);
-  if(m.guard&&alive(m))badges+='<span class="badge guard-badge">방어</span>';
+  if((m.guard||m.block34)&&alive(m))badges+='<span class="badge guard-badge">방어</span>';
   return badges;
 }
 function renderTokens(){
@@ -3263,7 +3452,7 @@ function renderTokens(){
       const off=st.length>1?(st.indexOf(m)-(st.length-1)/2)*30:0;
       el.style.left=(m.x*25)+"%";el.style.top=(m.y*20)+"%";
       el.style.transform="translateX("+off+"px)";
-      el.style.zIndex=5+st.indexOf(m);
+      el.style.zIndex=5+st.indexOf(m);el.classList.toggle('allyEdge',st.length>1&&m.team==='player');
       el.classList.toggle("dead",!alive(m));
       el.classList.toggle("acting",actingId===m.id&&!!actingColor);
       if(actingId===m.id&&actingColor)el.style.setProperty("--neon",actingColor);
@@ -3564,7 +3753,7 @@ function renderPlacement(){
   app.innerHTML=
     "<h1>초기 배치 <span class=\"accent\">— "+g.leader+"전</span></h1>"
     +toolbarHTML()
-    +'<div class="placement-layout"><div class="placement-board">'+boardHTML(true,true)
+    +'<div class="placement-layout"><div class="placement-board"><div class="mode34">'+(fineMode()?"16×20 전술 · 배치용 4×5 축소도":"4×5 클래식")+'</div>'+boardHTML(true,true)
     +'<p class="placement-note">상대 배치는 배틀이 시작되면 공개돼. 아래 행에서 열을 골라줘.</p></div>'
     +'<div class="placement-side">'
     +'<div class="team-row">'+teamPick.map((id,i)=>{const sp=SPECIES[id];
@@ -3593,6 +3782,7 @@ function renderPlacement(){
 
 /* ================= 배틀 / 계획 ================= */
 function startBattle(){
+  tally34=null;summary34='';layer34=0;trapOwner34={};
   screen="battle";replayFrames=[];lastCast=[];draft=null;review=-1;slotIndex=0;
 
   const g=gymLineup(gymIndex);
@@ -3613,7 +3803,7 @@ function startBattle(){
   renderBattle();
 }
 function beginRoundPlanning(first){
-  enemyLocked=false;intel=false;
+  enemyLocked=false;if(first)intel=true;
   draft=null;review=-1;slotIndex=0;
 
   phase="plan";plans={};previewCells=[];pathCells=[];flashCells=[];savedPreview={cells:[],color:null,path:[]};
@@ -3672,7 +3862,7 @@ function planValid(m,card){
     if(scarfBlock(m,s))return '구애스카프 · 공격 기술은 한 장만 가능';
     if(cur.some(c=>c.kind==="skill" &&c.skillId===card.skillId))return "이미 골랐어";
     const sim=simulatePlan(m);
-    if(sim.mana<manaOf(s))return "PP가 부족해";
+    if(sim.mana<manaOf(s))return "PP "+(manaOf(s)-sim.mana)+" 부족";
     if(s.pattern==="ally"&&!s.randomStage&&!mons.some(mm=>mm.team===m.team&&mm.id!==m.id&&alive(mm)))return "대상이 될 아군이 없어";
   }
   return null;
@@ -3749,7 +3939,7 @@ function statusText(m){
   if(m.magnetLeft>0)parts.push("전자부유");
   if(m.curse)parts.push("저주");
   if(m.yawnLeft>0)parts.push("하품");
-  if(m.guard)parts.push("방어");
+  if(m.block34)parts.push("방어 −"+m.block34+"%");if(m.guard)parts.push("방어");
   if(m.giant)parts.push("4×4 · 위치 고정");else if(tactical())parts.push("이동 "+movement(m)+"칸");else if(!m.speedUps&&moveDist(m)>1)parts.push('이동 '+moveDist(m)+'칸');else if(m.speedUps>0)parts.push("이동"+moveDist(m)+"칸·"+m.speedLeft+"라운드");
   for(const k of ["atk","def","spa","spd","spe"])if(m.stages[k]&&!(k==="spe"&&m.speedUps>0&&!tactical()))parts.push(STAGE_KO[k]+(m.stages[k]>0?"+":"")+m.stages[k]);
   return parts.join(" · ");
@@ -3767,9 +3957,9 @@ function hudHTML(){
       +'<div class="hud-name"><span>'+esc(sp.name)+'</span><span class="cards">'+cards+"</span></div>"
       +'<div class="hud-trait">◆ '+traitNames[trait(m)]+(gear[m.item]?' · '+gear[m.item][0]+(m.spent?' (사용)':''):'')+'</div>'
       +'<div class="hud-bar"><i class="'+(pct<=25?"low":pct<=50?"mid":"")+'" style="width:'+pct+'%"></i></div>'
-      +'<div class="hud-num">HP <b>'+Math.max(0,m.hp)+"</b>/"+m.maxHp+" ("+pct+"%)</div>"
-      +'<div class="hud-bar mp"><i style="width:'+m.mana+'%"></i></div>'
-      +'<div class="hud-num">PP <b>'+m.mana+"</b></div>"
+      +'<div class="hud-num"><b>'+Math.max(0,m.hp)+"</b>/"+m.maxHp+" · "+pct+"%</div>"
+
+
       +'<div class="hud-status">'+esc(statusText(m))+"</div>"
       +"</button>";
   }).join("")+"</div>";
@@ -3828,10 +4018,10 @@ function renderBattle(){
         +'<span class="cost">PP '+cost+"</span>"
         +'<div class="cn"><span class="tchip" style="background:'+TYPE_COLOR[s.type]+'">'+TYPE_KO[s.type]+"</span>"+esc(s.name)+"</div>"
         +miniPatternHTML(s)
-        +'<div class="meta">'+expectedHTML(sel,s,sel)+"</div></button>";
+        +'<div class="meta">'+(sim.mana<cost?'PP '+(cost-sim.mana)+' 부족':used?'이미 예약':!afford?'구애스카프 제한':expectedHTML(sel,s,sim))+"</div></button>";
     }).join("");
     planPanel=
-      '<div class="section-title" id="planTitle">'+esc(sp.name)+"</div>"
+      '<div class="section-title" id="planTitle">'+pp34(sel,sim)+"</div>"
       +'<div class="slots">'+slots+"</div>"
       +(planFull&&!allPlanned?'<button class="big-btn" id="nextPlan">다음 포켓몬으로 넘어가기</button>':'')
       +'<div class="plan-tools"><button type="button" class="ghost-btn" id="undoBtn" '+((plans[sel.id]||[]).length?"":"disabled")+">되돌리기</button>"
@@ -3841,7 +4031,7 @@ function renderBattle(){
       +'<div class="pad-center" style="grid-area:2/2">이동<br>'+sim.moveDist+"칸</div>"
       +padBtn("right","2/3")+padBtn("down","3/2")
       +'</div><div class="common-col">'
-      +'<button type="button" class="common-btn neon-gray" data-card="guard"'+((guardUsed||planFull)?" disabled":"")+'><div class="cn">방어</div><div class="meta">이번 슬롯 피해 무효</div></button>'
+      +'<button type="button" class="common-btn neon-gray" data-card="guard"'+((guardUsed||planFull)?" disabled":"")+'><div class="cn">방어</div><div class="meta">피해 −'+guardRate(sel)+'%</div></button>'
       +'<button type="button" class="common-btn neon-blue" data-card="charge"'+((chargeUsed||planFull)?" disabled":"")+'><div class="cn">PP회복</div><div class="meta">PP +20</div></button>'
       +"</div></div>"
       +'<div class="skill-grid">'+skillBtns+"</div>"
@@ -3860,18 +4050,18 @@ function renderBattle(){
     .map(id=>document.getElementById(id)).filter(Boolean);
   app.innerHTML=
     '<div class="battle-main"><div class="board-col">'
-    +'<div class="battle-head"><span class="round-badge">ROUND '+round+"</span>"
-    +envBadgesHTML()
-    +'<span class="phase-text">'+(encounter||boss||GYMS[gymIndex]).leader+"전</span>"
-    +'<button type="button" class="tool-btn" data-tool="help" style="margin-left:auto">? 도움말</button>'
-    +'<button type="button" class="tool-btn'+(save.sound?" on":"")+'" data-tool="sound">소리 '+(save.sound?"켬":"끔")+"</button>"
-    +'<button type="button" class="tool-btn'+(save.fx!==false?" on":"")+'" data-tool="fx">연출 '+(save.fx!==false?"켬":"끔")+"</button></div>"
-    +hudHTML()
+    +bar34()+hudHTML()
+
+
+
+
+
+
     +boardHTML(false)+forecast()
     +"</div>"
     +'<div class="panel-col">'
-    +planPanel+battleDetails()+mapGuide()
-    +'<div class="log-box" id="logBox"><h4>배틀 로그</h4><div id="logLines"></div></div>'
+    +planPanel+'<div class="aimInfo">예상 피해 · 상대가 이동하면 빗나갈 수 있음</div>'
+
     +"</div></div>";
   keepLayers.forEach(old=>{
     const ph=document.getElementById(old.id);
@@ -3881,7 +4071,7 @@ function renderBattle(){
 }
 function renderLog(){
   const box=document.getElementById("logLines");if(!box)return;
-  box.innerHTML=battleLog.slice(-40).map(l=>'<div class="'+l.cls+'">'+esc(l.msg)+"</div>").join("");
+  box.innerHTML=battleLog.slice(-200).map(l=>'<div class="'+l.cls+'">'+esc(l.msg)+"</div>").join("");
   const wrap=document.getElementById("logBox");if(wrap)wrap.scrollTop=wrap.scrollHeight;
 }
 function paintPreviewDOM(cells,color,path){
@@ -4043,8 +4233,9 @@ function applyDamage(target,amount,source,opts){
     floatText(target.x,target.y,"방어!","guard");
     return 0;
   }
+  if(target.block34&&!opts.ignoreGuard)amount=Math.max(1,Math.round(amount*(100-target.block34)/100));
   if(opts.attack&&hasGift(target,'guard')&&!target.shieldUsed){
-    target.shieldUsed=true;log(gifts.guard[0]+' · '+spOf(target).name+"의 첫 피해 감소");
+    target.shieldUsed=true;log(gifts.guard[0]+' · '+spOf(target).name+"의 첫 피해 −30%");
   }
   if(opts.attack&&sturdy(target)&&amount>=target.hp){
     amount=target.hp-1;if(held(target,'sash')&&trait(target)!==5){target.spent=true;log(spOf(target).name+' · 기합의띠로 버텼다!')}else proc(target,"HP 1로 버텼다!");
@@ -4054,10 +4245,14 @@ function applyDamage(target,amount,source,opts){
     floatText(target.x,target.y,"버텼다!","guard");
   }
   const dealt=Math.min(target.hp,amount);
+  if(tally34){
+    if(target.team==='player')tally34.incoming+=dealt;
+    else if((opts.origin||source?.team)==='player')tally34.out+=dealt;
+  }
   if(opts.attack&&dealt&&held(target,'balloon')){target.spent=true;log(spOf(target).name+' · 풍선이 터졌다!')}
   if(opts.attack&&source&&source.team!==target.team)source.damage30=(source.damage30||0)+dealt;
   target.hp-=amount;
-  floatText(target.x,target.y,(opts.crit?"급소! ":"")+"-"+amount,opts.crit?"crit":opts.ally?"ally":"");
+  floatText(target.x,target.y,(opts.crit?"급소! ":"")+"-"+dealt,opts.crit?"crit":opts.ally?"ally":"");
   const tok=document.querySelector('[data-tok="'+target.id+'"]');
   if(tok&&!opts.attack&&speedMode&&!fxReduced()){tok.classList.remove("shake");void tok.offsetWidth;tok.classList.add("shake");}
   if(target.status==="freeze"&&opts.attack){
@@ -4070,8 +4265,8 @@ function applyDamage(target,amount,source,opts){
     log(spOf(target).name+" 쓰러졌다!",target.team==="enemy"?"good":"bad");
     sfx("faint");
     if(target.destiny&&source&&source.id!==target.id&&alive(source)){
-      log("길동무! "+spOf(source).name+"도 함께 쓰러졌다!","bad");
-      source.hp=0;clearSpeedState(source);
+      log("길동무! "+spOf(source).name+" HP −"+source.hp+"","bad");
+      if(tally34)tally34[source.team==='player'?'incoming':'out']+=source.hp;      source.hp=0;clearSpeedState(source);
     }
   }
   renderTokens();
@@ -4080,7 +4275,7 @@ function applyDamage(target,amount,source,opts){
 function healMon(m,amount){
   if(!alive(m)||amount<=0)return;
   const real=Math.min(m.maxHp-m.hp,amount);
-  if(real<=0)return;
+  log(spOf(m).name+' · HP 회복 +'+Math.max(0,real));if(real<=0)return;
   m.hp+=real;
   floatText(m.x,m.y,"+"+real,"heal");
   sfx("heal");
@@ -4166,16 +4361,16 @@ function triggerHazard(m,pathCells){
     if(hazards[k]){
       const kind=hazards[k];
       if(kind!=="stealthRock"&&groundImmune(m))continue; /* 비행·부유는 땅 함정을 밟지 않는다 */
-      delete hazards[k];
+      const origin=trapOwner34[k];delete hazards[k];delete trapOwner34[k];
       if(kind==="stealthRock"){
         const eff=typeEff("Rock",spOf(m).types);
         const dmg=Math.max(1,Math.floor(m.maxHp/8*eff));
-        log(spOf(m).name+" 스텔스록을 밟았다! "+dmg+" 피해.",m.team==="player"?"bad":"good");
-        applyDamage(m,dmg,null,{});
+        log(spOf(m).name+" 스텔스록을 밟았다! "+applyDamage(m,dmg,null,{origin})+" 피해.",m.team==="player"?"bad":"good");
+
       }else if(kind==="spikes"){
         const dmg=Math.max(1,Math.floor(m.maxHp/8));
-        log(spOf(m).name+" 압정을 밟았다! "+dmg+" 피해.",m.team==="player"?"bad":"good");
-        applyDamage(m,dmg,null,{});
+        log(spOf(m).name+" 압정을 밟았다! "+applyDamage(m,dmg,null,{origin})+" 피해.",m.team==="player"?"bad":"good");
+
       }else if(kind==="toxicSpikes"){
         log(spOf(m).name+" 독압정을 밟았다!",m.team==="player"?"bad":"good");
         tryStatus(m,"poison",null);
@@ -4232,8 +4427,8 @@ function throwTarget(user,target,dist){
   }
   if(remaining>0&&alive(target)){
     const dmg=10+10*(tactical()?Math.ceil(remaining/3):remaining);
-    log(spOf(target).name+" 보드 끝에 부딪혔다! 충돌 "+dmg+" 피해.",target.team==="player"?"bad":"good");
-    applyDamage(target,dmg,user,{attack:true});
+    log(spOf(target).name+" 보드 끝에 부딪혔다! 충돌 "+applyDamage(target,dmg,user,{attack:true})+" 피해.",target.team==="player"?"bad":"good");
+
   }
 }
 
@@ -4284,6 +4479,7 @@ async function runActionStep(m,card,gen){
 async function executeRound(){
   if(phase!=="plan")return;
   commitEnemy();
+  tally34={before:{},notes:new Set(),out:0,incoming:0};track34();
   const gen=++resolveGen;
   phase="resolve";clearPreview();touchResolve();
   let staleChecks=0;
@@ -4320,12 +4516,12 @@ async function executeRound(){
         if(gen!==resolveGen)return;
         if(!alive(a.m))continue;
         if(!teamAlive("player")||!teamAlive("enemy"))break;
-        await runActionStep(a.m,a.card,gen);
+        await runActionStep(a.m,a.card,gen);track34();
         if(tactical())shot((slot+1)+" · "+spOf(a.m).name+" · "+fineLabel(a.card),a.m.id);
         if(gen!==resolveGen)return;
         await wait(400);touchResolve();
       }
-      mons.forEach(m=>{m.flinch=false;m.guard=false;m.endure=false;}); /* 방어·버티기는 그 슬롯에서만 유효 */
+      mons.forEach(m=>{m.flinch=false;m.guard=false;m.block34=0;m.endure=false;}); /* 방어·버티기는 그 슬롯에서만 유효 */
     }
     if(gen!==resolveGen)return;
     if(teamAlive("player")&&teamAlive("enemy")&&meteor){
@@ -4337,8 +4533,8 @@ async function executeRound(){
       mons.filter(alive).forEach(m=>{
         if(tactical()?overlap(maskOf(meteor.cells),m):meteor.cells.some(c=>c.x===m.x&&c.y===m.y)){
           const dmg=Math.round(m.maxHp*meteor.dmgPct/100);
-          log(spOf(m).name+" 운석에 맞았다! "+dmg+" 피해.",m.team==="player"?"bad":"good");
-          applyDamage(m,dmg,null,{});
+          log(spOf(m).name+" 운석에 맞았다! "+applyDamage(m,dmg,null,{})+" 피해.",m.team==="player"?"bad":"good");
+
         }
       });
       flashCells=[];flashColor=null;meteor=null;
@@ -4349,11 +4545,16 @@ async function executeRound(){
     await endOfRound();touchResolve();
     if(gen!==resolveGen)return;
     if(!teamAlive("player")||!teamAlive("enemy")){finishBattle();return;}
-    shot("라운드 종료");
+    end34();    shot("라운드 종료");
     round++;
     beginRoundPlanning(false);
     log("— 라운드 "+round+" 계획 —","round-head");
     renderBattle();
+    if(summary34&&document.querySelector('.battle-main')){
+      const d=document.createElement('dialog');d.className='playback details34';
+      d.innerHTML=summary34+'<button class="big-btn">R'+round+' 계획하기</button>';
+      d.onclose=()=>d.remove();document.body.append(d);d.querySelector('button').onclick=()=>d.close();d.showModal();
+    }
   }catch(e){
     console.error(e);
     recoverResolve(gen);
@@ -4369,46 +4570,46 @@ async function endOfRound(){
       let dmg;
       if(m.toxic){dmg=Math.max(1,Math.floor(m.maxHp*m.toxicTurns/16));m.toxicTurns++;}
       else dmg=Math.max(1,Math.floor(m.maxHp/(m.status==="burn"?16:8)));
-      log(spOf(m).name+" "+(m.toxic?"맹독":STATUS_KO[m.status])+" 피해 "+dmg+".",m.team==="player"?"bad":"good");
-      applyDamage(m,dmg,null,{});
+      log(spOf(m).name+" "+(m.toxic?"맹독":STATUS_KO[m.status])+" 피해 "+applyDamage(m,dmg,null,{})+".",m.team==="player"?"bad":"good");
+
     }
     if(alive(m)&&m.bindLeft>0){
       const dmg=Math.max(1,Math.floor(m.maxHp/8));
-      log(spOf(m).name+" 조이기 피해 "+dmg+".",m.team==="player"?"bad":"good");
-      applyDamage(m,dmg,null,{});
+      log(spOf(m).name+" 조이기 피해 "+applyDamage(m,dmg,null,{})+".",m.team==="player"?"bad":"good");
+
       m.bindLeft--;
       if(m.bindLeft<=0)log(spOf(m).name+" 조이기에서 풀려났다.");
     }
     if(alive(m)&&m.leechFrom){
       const src=mons.find(mm=>mm.id===m.leechFrom);
       const dmg=Math.max(1,Math.floor(m.maxHp/8));
-      log(spOf(m).name+" 씨뿌리기로 체력을 빼앗겼다 ("+dmg+").",m.team==="player"?"bad":"good");
-      applyDamage(m,dmg,src||null,{});
+      log(spOf(m).name+" 씨뿌리기로 체력을 빼앗겼다 ("+applyDamage(m,dmg,src||null,{})+").",m.team==="player"?"bad":"good");
+
       if(src&&alive(src))healMon(src,dmg);
     }
     if(alive(m)&&![98,142].includes(trait(m))&&weather&&weather.kind==="sand"){
       const sp=spOf(m);
       if(!sp.types.some(t=>t==="Rock"||t==="Ground"||t==="Steel")){
         const dmg=Math.max(1,Math.floor(m.maxHp/16));
-        log(spOf(m).name+" 모래바람 피해 "+dmg+".",m.team==="player"?"bad":"good");
-        applyDamage(m,dmg,null,{});
+        log(spOf(m).name+" 모래바람 피해 "+applyDamage(m,dmg,null,{})+".",m.team==="player"?"bad":"good");
+
       }
     }
     if(alive(m)&&m.ingrain){
       const amt=Math.max(1,Math.floor(m.maxHp/8));
-      log(spOf(m).name+" 뿌리박기로 "+amt+" 회복.");
+
       healMon(m,amt);
     }
     if(alive(m)&&m.curse){
       const dmg=Math.max(1,Math.floor(m.maxHp/4));
-      log(spOf(m).name+" 저주 피해 "+dmg+".",m.team==="player"?"bad":"good");
-      applyDamage(m,dmg,null,{});
+      log(spOf(m).name+" 저주 피해 "+applyDamage(m,dmg,null,{})+".",m.team==="player"?"bad":"good");
+
     }
     if(alive(m)&&m.nightmare){
       if(m.status==="sleep"){
         const dmg=Math.max(1,Math.floor(m.maxHp/4));
-        log(spOf(m).name+" 악몽 피해 "+dmg+".",m.team==="player"?"bad":"good");
-        applyDamage(m,dmg,null,{});
+        log(spOf(m).name+" 악몽 피해 "+applyDamage(m,dmg,null,{})+".",m.team==="player"?"bad":"good");
+
       }else m.nightmare=false;
     }
     if(alive(m)&&m.yawnLeft>0){
@@ -4421,7 +4622,7 @@ async function endOfRound(){
     if(alive(m)&&m.wishLeft>0){
       m.wishLeft--;
       if(m.wishLeft<=0){
-        log(spOf(m).name+" 소원이 이뤄져 회복했다.");
+        log(spOf(m).name+" 소원 발동");
         healMon(m,Math.floor(m.maxHp/2));
       }
     }
@@ -4454,10 +4655,10 @@ async function endOfRound(){
     if(teamCond[t][k]>0){teamCond[t][k]--;if(teamCond[t][k]<=0)log((t==="player"?"내 ":"상대 ")+TEAMCOND_KO[k]+"이(가) 끝났다.");}
   });});
   mons.filter(alive).forEach(m=>{
-    m.mana=Math.min(100,m.mana+(hasGift(m,'regen')?20:15));
+    const gain=Math.min(100-m.mana,hasGift(m,'regen')?20:15);m.mana+=gain;log(spOf(m).name+' 라운드 회복 · PP +'+gain);
     if(hasGift(m,'heal'))healMon(m,Math.ceil(m.maxHp*.05));
   });
-  log(save.perks?.includes('regen')?"아군 PP +20 · 상대 PP +15":"전원 PP +15.");
+
   renderBattle();
   await wait(600);
 }
@@ -4561,18 +4762,18 @@ async function executeAction(m,card){
     triggerHazard(m,path);
     await wait(140);
   }else if(card.kind==="guard"){
-    m.guard=true;
-    log(sp.name+" 방어! 이번 슬롯은 피해를 받지 않는다.");
+    block34(m);
+
     renderBattle();
     spawnShieldFX(m);
     floatText(m.x,m.y,"방어","guard");
     await wait(820);
   }else if(card.kind==="charge"){
-    m.mana=Math.min(100,m.mana+20);
-    log(sp.name+" PP회복. PP "+m.mana+".");
+    const gained=Math.min(20,100-m.mana);m.mana+=gained;
+    log(sp.name+" PP +"+gained+" · 현재 PP "+m.mana+".");
     renderBattle();
     spawnChargeFX(m);
-    floatText(m.x,m.y,"PP +20","pp");
+    floatText(m.x,m.y,"PP +"+gained,"pp");
     await wait(820);
   }else if(card.kind==="skill"){
     await executeSkill(m,card,confusedNow);
@@ -4583,7 +4784,7 @@ async function executeAction(m,card){
 async function executeSkill(m,card,confusedNow){
   const sp=spOf(m),skill=SKILLS[card.skillId],cost=manaOf(skill);
   if(m.mana<cost){
-    log(sp.name+" "+skill.name+" — PP가 부족해 실패했다!",m.team==="player"?"bad":"good");
+    log(sp.name+" "+skill.name+" — PP 부족 "+m.mana+"/"+cost+"!",m.team==="player"?"bad":"good");
     floatText(m.x,m.y,"PP 부족","pp");
     await wait(460);
     return;
@@ -4591,7 +4792,7 @@ async function executeSkill(m,card,confusedNow){
   const castMana=m.mana;
   m.mana-=cost;
   if(skill.refund)m.mana+=skill.refund;
-  log(sp.name+"의 "+skill.name+"!");
+  log(sp.name+"의 "+skill.name+"! PP −"+cost+(skill.refund?" · 반환 +"+skill.refund:""));
   if(skill.teleport){
     let nx=m.x,ny=m.y;
     do{nx=Math.floor(Math.random()*(tactical()?15:COLS));ny=Math.floor(Math.random()*(tactical()?19:ROWS));}while(nx===m.x&&ny===m.y);
@@ -4623,7 +4824,7 @@ async function executeSkill(m,card,confusedNow){
       applyStages(target,obj,"랭크 상승",{speedUp:k==="spe"});
     }else{
       if(skill.allyStage)applyStages(ally,skill.allyStage,"랭크 상승",{speedUp:!!skill.allyStage.spe});
-      if(skill.allyHeal){log(spOf(ally).name+" 체력을 회복했다.");healMon(ally,Math.floor(ally.maxHp*skill.allyHeal));}
+      if(skill.allyHeal){healMon(ally,Math.floor(ally.maxHp*skill.allyHeal));}
       if(skill.heal)healMon(m,Math.floor(m.maxHp*skill.heal));
       if(skill.allyCure&&cureStatus(ally))log(spOf(ally).name+" 상태이상이 치료됐다.");
       if(skill.cureSelf&&cureStatus(m))log(sp.name+" 상태이상이 치료됐다.");
@@ -4638,13 +4839,13 @@ async function executeSkill(m,card,confusedNow){
     if(skill.sunGrowth&&weather?.kind==="sunny")applyStages(m,{atk:1,spa:1},"쾌청 성장");
     if((skill.sunHeal&&weather?.kind==="sunny")||(skill.garden&&terrain[key(m.x,m.y)]?.kind==="grassy"))healMon(m,Math.floor(m.maxHp/6));
     if(skill.chip)for(const t of mons.filter(alive)){
-      if(!spOf(t).types.includes("Ice"))applyDamage(t,Math.max(1,Math.floor(t.maxHp/16)),null,{});
+      if(!spOf(t).types.includes("Ice"))log(spOf(t).name+' · 날씨 피해 '+ applyDamage(t,Math.max(1,Math.floor(t.maxHp/16)),null,{origin:m.team}));
     }
     if(skill.bellyDrum){
       if(m.hp<=Math.floor(m.maxHp/2)){log(sp.name+" 체력이 부족해 배북에 실패했다!");await wait(460);return;}
       m.hp-=Math.floor(m.maxHp/2);
       m.stages.atk=6;
-      log(sp.name+" 체력을 깎아 공격 랭크를 최대로 올렸다!");
+      log(sp.name+" HP −"+Math.floor(m.maxHp/2)+" · 공격 +6");
       floatText(m.x,m.y,"공격 최대","info");
       renderTokens();
     }
@@ -4676,19 +4877,19 @@ async function executeSkill(m,card,confusedNow){
     if(skill.critNext){m.critNext=true;log(sp.name+" 다음 기술이 반드시 급소에 맞는다!");floatText(m.x,m.y,"급소 확정","info");}
     if(skill.rest){
       cureStatus(m);
-      m.hp=m.maxHp;
+      healMon(m,m.maxHp);
       m.status="sleep";m.sleepLeft=3;
-      log(sp.name+" 체력을 전부 회복하고 잠들었다.");
+      log(sp.name+" 잠듦 3슬롯");
       floatText(m.x,m.y,"회복·잠듦","heal");
       renderTokens();
     }else if(skill.heal){
       const amt=Math.floor(m.maxHp*skill.heal);
-      log(sp.name+" 체력을 회복했다.");
+
       healMon(m,amt);
     }
     if(skill.wish){
       m.wishLeft=2;
-      log(sp.name+" 소원을 빌었다. 다음 라운드 끝에 회복한다.");
+      log(sp.name+" 소원을 빌었다. 다음 라운드 끝에 최대 HP의 50% 회복.");
       floatText(m.x,m.y,"소원","info");
     }
     if(skill.cureSelf&&cureStatus(m))log(sp.name+" 상태이상이 치료됐다.");
@@ -4704,14 +4905,14 @@ async function executeSkill(m,card,confusedNow){
       floatText(m.x,m.y,"흑안개","info");
     }
     if(skill.clearField){
-      hazards={};terrain={};ground={};
+      const count=Object.keys(hazards).length;hazards={};terrain={};ground={};
       screens={player:{phys:0,spec:0},enemy:{phys:0,spec:0}};
-      log("함정·필드·장막이 모두 걷어졌다!");
+      log("함정 "+count+"칸·필드·장막이 모두 걷어졌다!");
       floatText(m.x,m.y,"안개제거","info");
     }
     if(skill.clearHazards){
-      hazards={};
-      log("함정이 걷어졌다!");
+      const count=Object.keys(hazards).length;hazards={};
+      log("함정 "+count+"칸이 걷어졌다!");
     }
     if(skill.weatherKind){
       weather={kind:skill.weatherKind,left:3};climate();
@@ -4736,7 +4937,7 @@ async function executeSkill(m,card,confusedNow){
     }
     if(skill.ingrain){
       m.ingrain=true;
-      log(sp.name+" 라운드마다 회복하는 상태가 됐다.");
+      log(sp.name+" 라운드마다 최대 HP의 1/8을 회복하는 상태가 됐다.");
       floatText(m.x,m.y,"회복 상태","info");
     }
     if(skill.magnet){
@@ -4746,8 +4947,8 @@ async function executeSkill(m,card,confusedNow){
     }
     if(skill.selfDmgFrac&&alive(m)){
       const dmg=Math.max(1,Math.floor(m.maxHp*skill.selfDmgFrac));
-      log(sp.name+" 대가로 "+dmg+" 피해.",m.team==="player"?"bad":"good");
-      applyDamage(m,dmg,null,{ignoreGuard:true});
+      log(sp.name+" 대가로 "+applyDamage(m,dmg,null,{ignoreGuard:true})+" 피해.",m.team==="player"?"bad":"good");
+
     }
     if(skill.retreat&&alive(m)){
       const ny=clampBoard(m.x,m.y+(m.team==="player"?1:-1)*(tactical()?4:1)).y;
@@ -4782,8 +4983,8 @@ async function executeSkill(m,card,confusedNow){
   }
   if(skill.hazard||skill.hazardKind){
     const kind=skill.hazardKind||"stealthRock";
-    cells.forEach(c=>{hazards[key(c.x,c.y)]=kind;});
-    log("표시된 칸에 "+HAZARD_KO[kind]+"이(가) 깔렸다.");
+    traps34(cells,kind,m.team);
+
     await wait(500);flashCells=[];flashColor=null;renderBattle();return;
   }
   if(skill.curse&&!sp.types.includes("Ghost")){
@@ -4859,25 +5060,29 @@ async function executeSkill(m,card,confusedNow){
           if(mask)log(spOf(t).name+" "+(t.giant?touched(mask,t)+"/16칸":n+"/4칸")+(n<4&&(hasGift(m,"aim")||trait(m)===51)?" · 부분 피해 강화":""));
         }
         if(res.protected){
-          log(spOf(t).name+" 방어에 막혔다!");
+          log(spOf(t).name+" 방어에 막혔다! 피해 0");
           spawnShieldFX(t,true);
           floatText(t.x,t.y,"방어!","guard");
           continue;
         }
         if(res.dmg===0){
-          log(spOf(t).name+"에게는 효과가 없는 것 같다…");
+          log(spOf(t).name+"에게는 효과 없음 · 피해 0");
           floatText(t.x,t.y,"무효","info");
           continue;
         }
-        if(skill.breakGuard&&t.guard){t.guard=false;log(spOf(t).name+" 방어가 깨졌다!");}
-        log(spOf(t).name+" "+((sturdy(t)||t.endure)&&t.hp>1?Math.min(t.hp-1,res.dmg):res.dmg)+" 피해"+(isAlly?" (아군 오사)":"")
-          +(res.boosted?" 조건 강화!":"")+(res.crit?" 급소에 맞았다!":"")
-          +(res.eff>=2?" 효과가 굉장했다!":res.eff<1&&res.eff>0?" 효과가 별로인 듯하다.":""),
-          isAlly?"bad":(t.team==="enemy"?"good":"bad"));
+        if(skill.breakGuard)t.block34=0; if(skill.breakGuard&&t.guard){t.guard=false;log(spOf(t).name+" 방어가 깨졌다!");}
+
+
+
+
         if(hit===0&&res.factor&&res.factor!==1)log("◆ "+sp.name+" · 위력 ×"+Number(res.factor.toFixed(2))+(hasGift(m,"type"+skill.type)?" · "+gifts["type"+skill.type][0]:""));
         if(hitCount>1&&speedMode&&!fxReduced())chainSlash(t,hit,hitCount,skill);
         try{await contactBeat(m,t,skill,res,hitCount>1)}catch(e){console.warn("피격 연출 생략",e)}
         const dealt=applyDamage(t,res.dmg,m,{attack:true,ally:isAlly,crit:res.crit});
+        log(spOf(t).name+" "+dealt+" 피해"+(isAlly?" (아군 오사)":"")
+          +(res.boosted?" 조건 강화!":"")+(res.crit?" 급소에 맞았다!":"")
+          +(res.eff>=2?" 효과가 굉장했다!":res.eff<1&&res.eff>0?" 효과가 별로인 듯하다.":""),
+          isAlly?"bad":(t.team==="enemy"?"good":"bad"));
         totalDealt+=dealt;
         if(dealt){afterStrike(m,t,skill);if(held(t,'exit')&&alive(t))t.escape30=true}
         anyHit=true;
@@ -4897,7 +5102,7 @@ async function executeSkill(m,card,confusedNow){
           if(skill.foeStage&&Math.random()<(skill.foeStageChance||1))
             applyStages(t,skill.foeStage,"랭크 변화",{fromFoe:!isAlly});
           if(skill.bind&&t.bindLeft<=0&&!(terrain[key(t.x,t.y)]&&terrain[key(t.x,t.y)].kind==="misty")){
-            t.bindLeft=3;log(spOf(t).name+" 조여졌다! 이동 카드가 막힌다.");
+            t.bindLeft=3;log(spOf(t).name+" 조이기 3라운드! 이동 카드가 막힌다.");
           }
           if(skill.grounded){t.groundedLeft=3;log(spOf(t).name+" 땅에 떨어졌다!");}
           if(skill.resetTarget){
@@ -4919,17 +5124,17 @@ async function executeSkill(m,card,confusedNow){
           floatText(t.x,t.y,"방어!","guard");
           continue;
         }
-        if(skill.breakGuard&&t.guard)t.guard=false;
+        if(skill.breakGuard)t.block34=0; if(skill.breakGuard&&t.guard)t.guard=false;
         anyHit=true;
         if(skill.painSplit){
           const avg=Math.min(t.maxHp,Math.floor((m.hp+t.hp)/2));
           m.hp=Math.min(m.maxHp,avg);t.hp=avg;
-          log(sp.name+"와 "+spOf(t).name+" 체력을 나눴다.");
+          log(sp.name+"와 "+spOf(t).name+" 체력 분배 "+m.hp+" / "+t.hp+"");
           floatText(t.x,t.y,"아픔나누기","info");
           renderTokens();
         }
         if(skill.bind&&terrain[key(t.x,t.y)]?.kind!=="misty"){
-          t.bindLeft=3;log(spOf(t).name+" 실에 묶였다!");
+          t.bindLeft=3;log(spOf(t).name+" 실에 묶임 3라운드!");
         }
         if(skill.status)tryStatus(t,skill.status.kind,skill);
         if(skill.confuse)tryConfuse(t);
@@ -4972,8 +5177,8 @@ async function executeSkill(m,card,confusedNow){
   }
   flashCells=[];flashColor=null;
   if(skill.hazardAfter&&alive(m)){
-    for(let cy=0;cy<(tactical()?20:ROWS);cy++)hazards[key(m.x,cy)]=skill.hazardAfter;
-    log("내 열에 "+HAZARD_KO[skill.hazardAfter]+"이(가) 깔렸다.");
+    traps34(Array.from({length:tactical()?20:ROWS},(_,y)=>({x:m.x,y})),skill.hazardAfter,m.team);
+
   }
   if(skill.spin&&alive(m)){
     let cleared=0;
@@ -4983,7 +5188,7 @@ async function executeSkill(m,card,confusedNow){
     });
     if(m.leechFrom){m.leechFrom=null;cleared++;}
     if(m.bindLeft>0){m.bindLeft=0;cleared++;}
-    if(cleared)log(sp.name+" 스핀으로 함정·필드를 걷어냈다!");
+    if(cleared)log(sp.name+" 스핀으로 함정·필드를 제거 "+cleared+"칸");
     if(skill.speedUp)applyStages(m,{spe:1},"스피드 상승",{speedUp:true});
   }
   if(skill.selfStage&&anyHit&&alive(m)&&Math.random()<(skill.selfStageChance||1))
@@ -4992,8 +5197,8 @@ async function executeSkill(m,card,confusedNow){
     healMon(m,Math.max(1,Math.floor(totalDealt*skill.drain)));
   if(skill.crash&&!anyHit&&alive(m)){
     const dmg=Math.max(1,Math.floor(m.maxHp/2));
-    log(sp.name+" 아무에게도 맞지 않아 반동 "+dmg+" 피해!",m.team==="player"?"bad":"good");
-    applyDamage(m,dmg,null,{ignoreGuard:true});
+    log(sp.name+" 아무에게도 맞지 않아 반동 "+applyDamage(m,dmg,null,{ignoreGuard:true})+" 피해!",m.team==="player"?"bad":"good");
+
   }
   if(skill.retreat&&alive(m)){
     const ny=clampBoard(m.x,m.y+(m.team==="player"?1:-1)*(tactical()?4:1)).y;
@@ -5003,24 +5208,24 @@ async function executeSkill(m,card,confusedNow){
     log(sp.name+" 피로를 느껴 혼란에 빠졌다!");
     m.confuseLeft=3;
   }
-  if(held(m,'orb')&&totalDealt>0&&alive(m)){log(sp.name+' · 생명의구슬 반동');applyDamage(m,Math.ceil(m.maxHp/10),null,{ignoreGuard:true})}
+  if(held(m,'orb')&&totalDealt>0&&alive(m)){log(spOf(m).name+' · 생명의구슬 피해 '+ applyDamage(m,Math.ceil(m.maxHp/10),null,{ignoreGuard:true}))}
   if(trait(m)!==69&&skill.recoil&&totalDealt>0&&alive(m)){
     const rec=Math.max(1,Math.floor(totalDealt*skill.recoil));
-    log(sp.name+" 반동으로 "+rec+" 피해.",m.team==="player"?"bad":"good");
-    applyDamage(m,rec,null,{ignoreGuard:true});
+    log(sp.name+" 반동으로 "+applyDamage(m,rec,null,{ignoreGuard:true})+" 피해.",m.team==="player"?"bad":"good");
+
   }
   if(skill.selfDmgFrac&&alive(m)){
     const dmg=Math.max(1,Math.floor(m.maxHp*skill.selfDmgFrac));
-    log(sp.name+" 대가로 "+dmg+" 피해.",m.team==="player"?"bad":"good");
-    applyDamage(m,dmg,null,{ignoreGuard:true});
+    log(sp.name+" 대가로 "+applyDamage(m,dmg,null,{ignoreGuard:true})+" 피해.",m.team==="player"?"bad":"good");
+
   }
   if(skill.explosion&&alive(m)){
-    log(sp.name+" 폭발로 쓰러졌다!",m.team==="player"?"bad":"good");
+    log(sp.name+" 폭발로 쓰러졌다! HP −"+m.hp+"",m.team==="player"?"bad":"good");
     sfx("boom");
     m.hp=0;renderTokens();
   }
   if((skill.selfFaint||skill.finalGambit)&&alive(m)){
-    log(sp.name+" 쓰러졌다!",m.team==="player"?"bad":"good");
+    log(sp.name+" 쓰러졌다! HP −"+m.hp+"",m.team==="player"?"bad":"good");
     m.hp=0;renderTokens();
   }
   renderBattle();
@@ -5169,13 +5374,13 @@ function planAI(team){
         candidates.push({card:{kind:"move",dir},score:aiEvalMove(m,dir,sim,plannedTargets,usedSkills)});
       const foesNear=mons.filter(mm=>mm.team===foeTeam(m)&&alive(mm)&&Math.abs(mm.x-sim.x)+Math.abs(mm.y-sim.y)<=2).length;
       if(!usedCommon.has("guard")){
-        /* 방어는 그 슬롯 피해 0: 가까이 적이 있고 체력이 낮을수록, 큰 기술을 맞을 자리일수록 가치 상승.
+        /* 방어는 해당 슬롯 피해 감소: 가까이 적이 있고 체력이 낮을수록, 큰 기술을 맞을 자리일수록 가치 상승.
            운석은 라운드 끝 착탄이라 슬롯 방어로 막을 수 없어 보너스 없음. */
         const foeThreat=mons.filter(mm=>mm.team===foeTeam(m)&&alive(mm))
           .reduce((a,t)=>a+Math.max(0,3-(Math.abs(t.x-sim.x)+Math.abs(t.y-sim.y))),0);
         let guardScore=6+foesNear*14+foeThreat*4+(1-m.hp/m.maxHp)*44;
-        if(slot===0)guardScore+=6; /* 첫 슬롯 큰 기술을 통째로 지우는 값 */
-        candidates.push({card:{kind:"guard"},score:guardScore+taste(null)});
+        if(slot===0)guardScore+=6;
+        candidates.push({card:{kind:"guard"},score:guardScore*guardRate(m)/70+taste(null)});
       }
       if(!usedCommon.has("charge")){
         const chargeScore=sim.mana<22?36:sim.mana<40?20:sim.mana<60?5:-16;
@@ -5213,10 +5418,12 @@ function planAI(team){
 
 /* ================= 결과 / 캠페인 진행 ================= */
 function finishBattle(){
+  end34();
   phase="over";actingId=null;actingColor=null;flashCells=[];clearPreview();
   shot("최종 결과");result={win:!teamAlive("enemy")&&(!encounter?.raid||teamAlive("player"))};
   sfx(result.win?"win":"lose");
   renderResult();
+  if(summary34&&app.insertAdjacentHTML)app.insertAdjacentHTML('afterbegin',summary34);
 }
 function renderResult(){
   screen="result";
@@ -5226,7 +5433,7 @@ function renderResult(){
   if(result.win)return victory();
   app.innerHTML=
     '<div class="result-hero"><p class="big">'+g.leader+"에게 패배했다…</p>"
-    +"<p>불이익은 없어. 출전 포켓몬과 배치를 바꿔서 다시 도전할 수 있어.<br>팁: 약점을 찌르는 자속기는 한 방에 쓰러뜨릴 만큼 강해. 패턴이 둘을 맞혀도 피해는 줄지 않고, 방어는 그 슬롯의 피해를 0으로 만들어. 기술 카드의 위력과 예상 피해를 보고 KO 각을 계산해봐.</p></div>"
+    +"<p>불이익은 없어. 출전 포켓몬과 배치를 바꿔서 다시 도전할 수 있어.<br>팁: 약점을 찌르는 자속기는 한 방에 쓰러뜨릴 만큼 강해. 패턴이 둘을 맞혀도 피해는 줄지 않고, 기본 방어는 그 슬롯에 먼저 발동해 피해를 70% 줄여. 같은 포켓몬이 연속 라운드에 쓰면 두 번째 45%, 세 번째부터 25%야. 한 라운드 쉬면 70%로 돌아와. PP 반환은 없어. 기술 카드의 위력과 예상 피해를 보고 KO 각을 계산해봐.</p></div>"
     +toolbarHTML()
     +'<div class="btn-col"><button type="button" class="big-btn" id="retryBtn" style="margin-top:0">조합 바꿔서 다시 도전</button>'
     +'<button type="button" class="ghost-btn" id="homeBtn">홈으로</button></div>'
