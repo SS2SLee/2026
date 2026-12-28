@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>포켓몬 그리드 카드 배틀 v2.4</title>
+<title>포켓몬 그리드 카드 배틀 v2.6</title>
 <meta name="description" content="16×20 전술 모드와 클래식 모드. 카드 3장을 예약하고 8개 체육관에 도전해 알을 부화시키자.">
 <meta property="og:title" content="포켓몬 그리드 카드 배틀">
 <meta property="og:description" content="카드 3장을 미리 골라 싸우는 그리드 배틀 팬 게임">
@@ -464,6 +464,17 @@ body:not(.no-fx) .reveal{animation:riseEgg .55s both}}
 .dex-card .mon-head{margin:8px 0}.dex-data{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;padding:10px 0;font-size:12px;color:var(--sub)}.dex-data b{color:var(--ink)}
 #dexMore{width:100%;margin-top:12px}#dexMore[hidden]{display:none}
 @media(max-width:540px){#dexCards,#firstPick{grid-template-columns:1fr}.dex-filters select{font-size:13px;flex-basis:80px}}
+.trait{display:block;color:#e3d8e7;font-size:12px;line-height:1.55;border-radius:8px;padding:7px 9px;margin:6px 0;background:#110d1b80;word-break:keep-all}
+.trait b,.hud-trait{color:#8ce5de;font-weight:800}.trait b{margin-right:5px}
+.hud-trait{font-size:10px;line-height:1.3}
+.kit{font-size:13px;border:1px solid #6b5267;border-radius:11px;background:#1a1220;padding:9px 12px;margin:9px 0;color:var(--ink)}.kit summary{cursor:pointer;color:var(--gold);font-weight:800}.kit small{display:block;margin-top:8px;color:var(--sub)}
+.growth{max-width:890px;margin:5vh auto;padding:10px}.growth p{color:var(--sub);line-height:1.55;word-break:keep-all}
+.runline{display:flex;align-items:center;gap:15px}.runline h1{margin:4px 0;font-size:clamp(23px,5vw,36px)}.runline small{color:var(--gold);font-weight:800}
+.giftgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px auto}
+.gift{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:11px;color:var(--ink);border:1px solid var(--hue);border-radius:18px;padding:21px;background:linear-gradient(145deg,color-mix(in srgb,var(--hue) 16%,#201321),#18101e 80%);box-shadow:0 6px 20px #0004}
+.gift:hover,.gift:focus-visible{box-shadow:inset 0 0 25px color-mix(in srgb,var(--hue) 16%,transparent);outline:2px solid var(--hue)}
+.gift strong,.gift em,.gift small{color:var(--hue);font-style:normal;font-weight:800}.gift strong{font-size:30px;margin:16px 0 0}.gift b{font-size:19px}.gift span{font-size:14px;line-height:1.55;word-break:keep-all;color:#ebdfe9}.gift em{margin-top:auto;padding-top:16px}
+@media(max-width:680px){.growth{margin:0 auto;padding:4px}.giftgrid{grid-template-columns:1fr;gap:9px}.gift{display:grid;grid-template-columns:1fr auto;gap:6px;padding:14px}.gift strong{grid-area:1/2/3/3;margin:0;font-size:22px;align-self:center}.gift span{grid-column:1/-1;font-size:13px}.gift em{display:none}.gift b{font-size:17px}.hud-trait{font-size:9px}}
 </style>
 </head>
 <body>
@@ -1158,6 +1169,10 @@ function loadSave(){
     const raw=localStorage.getItem(SAVE_KEY);
     if(!raw)return;
     const s=JSON.parse(raw);
+    save.perks=validGifts(s?.perks);
+    const offer=validGifts(s?.offer).filter(k=>!save.perks.includes(k));
+    save.offer=offer.length===3?offer:null;
+    save.extraEgg=!!s?.extraEgg;
     if(Array.isArray(s?.lineups)&&s.lineups.length===8&&s.lineups.every(n=>[0,1,2].includes(n)))save.lineups=s.lineups;
     if(s&&Array.isArray(s.roster))save.roster=s.roster.filter(id=>SPECIES[id]);
     if(s){save.mode=s.mode==='classic'?'classic':'fine';save.egg=SPECIES[s.egg]&&!save.roster.includes(s.egg)?s.egg:null;}
@@ -1216,14 +1231,178 @@ function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;","
 function spOf(m){return SPECIES[m.species];}
 function alive(m){return m.hp>0;}
 function teamAlive(team){return mons.some(m=>m.team===team&&alive(m));}
-function effSpeed(m){let s=m.stats.spe*stageMult(m.stages.spe);if(m.status==="para")s*=0.5;
+// Fixed per species, based on the bundled roster and PokeAPI ability IDs.
+// Effects below use this game's slot, round and PP rules.
+const [abilityByDex,traitNames,contactIds]=[{"3": 65, "6": 66, "9": 67, "12": 110, "15": 68, "18": 51, "20": 62, "22": 97, "24": 22, "26": 9, "28": 146, "31": 38, "34": 38, "36": 98, "38": 70, "40": 172, "45": 34, "47": 27, "49": 110, "51": 159, "53": 101, "55": 33, "57": 72, "59": 22, "62": 11, "65": 39, "68": 62, "71": 34, "73": 44, "76": 5, "78": 18, "80": 20, "83": 39, "85": 48, "87": 115, "89": 143, "91": 75, "94": 26, "97": 39, "99": 75, "101": 9, "103": 34, "105": 4, "106": 7, "107": 39, "110": 26, "115": 39, "119": 33, "121": 30, "122": 101, "124": 12, "127": 153, "128": 22, "130": 22, "131": 11, "132": 7, "134": 11, "135": 10, "136": 18, "139": 33, "141": 33, "142": 46, "143": 47, "144": 46, "145": 9, "146": 49, "149": 39, "150": 46, "151": 28, "154": 65, "157": 66, "160": 67, "162": 51, "164": 15, "166": 68, "168": 68, "169": 39, "171": 11, "178": 28, "181": 9, "182": 34, "184": 47, "185": 5, "186": 2, "189": 34, "192": 34, "195": 11, "196": 28, "197": 39, "199": 20, "201": 26, "202": 140, "203": 39, "205": 5, "206": 32, "208": 5, "210": 22, "211": 22, "212": 68, "213": 5, "214": 68, "217": 62, "219": 49, "222": 144, "224": 97, "225": 15, "226": 11, "227": 5, "229": 18, "230": 33, "232": 5, "234": 22, "235": 101, "237": 22, "241": 47, "242": 30, "243": 39, "244": 39, "245": 39, "248": 45, "249": 46, "250": 46, "251": 30, "254": 65, "257": 3, "260": 67, "262": 22, "264": 82, "267": 68, "269": 14, "272": 33, "275": 34, "277": 62, "279": 2, "282": 28, "284": 22, "286": 101, "289": 54, "291": 3, "292": 25, "295": 43, "297": 62, "301": 147, "302": 51, "303": 22, "306": 5, "308": 140, "310": 9, "311": 31, "312": 10, "313": 68, "314": 110, "317": 82, "319": 3, "321": 41, "323": 116, "324": 70, "326": 47, "327": 20, "330": 26, "332": 11, "334": 30, "335": 17, "336": 61, "337": 26, "338": 26, "340": 93, "342": 75, "344": 26, "346": 114, "348": 33, "350": 63, "351": 59, "352": 168, "354": 15, "357": 34, "358": 26, "359": 46, "362": 115, "365": 115, "367": 33, "368": 33, "369": 5, "370": 33, "373": 22, "376": 29, "377": 5, "378": 115, "379": 29, "380": 26, "381": 26, "382": 2, "383": 70, "384": 76, "385": 32, "386": 46, "389": 65, "392": 66, "395": 67, "398": 22, "400": 86, "402": 68, "405": 22, "407": 101, "409": 125, "411": 5, "413": 142, "414": 68, "416": 46, "417": 10, "419": 33, "421": 122, "423": 159, "424": 101, "426": 84, "428": 7, "429": 26, "430": 15, "432": 47, "435": 51, "437": 26, "441": 51, "442": 46, "445": 8, "448": 39, "450": 45, "452": 4, "454": 143, "455": 26, "457": 33, "460": 117, "461": 46, "462": 5, "463": 20, "464": 116, "465": 34, "466": 72, "467": 49, "468": 55, "469": 3, "470": 34, "471": 115, "472": 8, "473": 47, "474": 91, "475": 292, "476": 5, "477": 46, "478": 81, "479": 26, "480": 26, "481": 26, "482": 26, "483": 46, "484": 46, "485": 18, "486": 112, "487": 46, "488": 26, "489": 93, "490": 93, "491": 123, "492": 30, "493": 121, "700": 182}, {"2": "잔비", "3": "가속", "4": "전투무장", "5": "옹골참", "7": "유연", "8": "모래숨기", "9": "정전기", "10": "축전", "11": "저수", "12": "둔감", "14": "복안", "15": "불면", "17": "면역", "18": "타오르는불꽃", "20": "마이페이스", "22": "위협", "25": "불가사의부적", "26": "부유", "27": "포자", "28": "싱크로", "29": "클리어바디", "30": "자연회복", "31": "피뢰침", "32": "하늘의은총", "33": "쓱쓱", "34": "엽록소", "38": "독가시", "39": "정신력", "41": "수의베일", "43": "방음", "44": "젖은접시", "45": "모래날림", "46": "프레셔", "47": "두꺼운지방", "48": "일찍기상", "49": "불꽃몸", "51": "날카로운눈", "54": "게으름", "55": "의욕", "59": "기분파", "61": "탈피", "62": "근성", "63": "이상한비늘", "65": "심록", "66": "맹화", "67": "급류", "68": "벌레의알림", "70": "가뭄", "72": "의기양양", "75": "조가비갑옷", "76": "에어록", "81": "눈숨기", "82": "먹보", "84": "곡예", "86": "단순", "91": "적응력", "93": "촉촉바디", "97": "스나이퍼", "98": "매직가드", "101": "테크니션", "110": "색안경", "112": "슬로스타트", "114": "마중물", "115": "아이스바디", "116": "하드록", "117": "눈퍼뜨리기", "121": "멀티타입", "122": "플라워기프트", "123": "나이트메어", "125": "우격다짐", "140": "텔레파시", "142": "방진", "143": "독수", "144": "재생력", "146": "모래헤치기", "147": "미라클스킨", "153": "자기과신", "159": "모래의힘", "168": "변환자재", "172": "승기", "182": "페어리스킨", "292": "예리함"}, ["vineWhip", "petalDance", "dragonClaw", "aquaJet", "quickAttack", "dynamicPunch", "lowSweep", "vitalThrow", "bind", "nightSlash", "rapidSpin", "powerWhip", "braveBird", "crossPoison", "icePunch", "flareBlitz", "extremeSpeed", "wildCharge", "suckerPunch", "megahorn", "acrobatics", "aerialace", "aquatail", "assurance", "astonish", "avalanche", "bite", "blazekick", "bodypress", "bodyslam", "bounce", "breakingswipe", "brickbreak", "brutalswing", "chipaway", "closecombat", "constrict", "covet", "crosschop", "crunch", "cut", "darkestlariat", "dig", "dive", "doubleedge", "doublehit", "doubleslap", "dragontail", "drainingkiss", "drainpunch", "drillrun", "dualchop", "dualwingbeat", "endeavor", "facade", "fakeout", "falseswipe", "firefang", "firepunch", "flamecharge", "flamewheel", "flipturn", "fly", "focuspunch", "foulplay", "frustration", "furyattack", "furycutter", "furyswipes", "gigaimpact", "grassknot", "grassyglide", "gyroball", "hammerarm", "headbutt", "heatcrash", "heavyslam", "highhorsepower", "hornattack", "icefang", "infestation", "ironhead", "irontail", "karatechop", "knockoff", "lastresort", "leechlife", "lick", "liquidation", "lowkick", "megakick", "megapunch", "metalclaw", "nuzzle", "outrage", "payback", "phantomforce", "playrough", "pluck", "poisonfang", "poisonjab", "pound", "poweruppunch", "psychicfangs", "rage", "razorshell", "retaliate", "return", "revenge", "reversal", "rockclimb", "rocksmash", "rollout", "scratch", "seismictoss", "shadowclaw", "shadowpunch", "skittersmack", "skullbash", "skydrop", "slam", "slash", "smartstrike", "solarblade", "spark", "steelroller", "steelwing", "stomp", "stompingtantrum", "strength", "submission", "superfang", "superpower", "tackle", "tailslap", "takedown", "thief", "thrash", "throatchop", "thunderfang", "thunderpunch", "uturn", "wakeupslap", "waterfall", "wingattack", "woodhammer", "wringout", "xscissor", "zenheadbutt"]];
+const contactMoves=new Set(contactIds.map(k=>SKILLS[k]));
+const passiveText={
+2:'등장 시 비 3라운드',70:'등장 시 쾌청 3라운드',45:'등장 시 모래바람 3라운드',117:'등장 시 눈 3라운드',
+3:'라운드 종료 시 스피드 +1랭크',146:'모래바람에서 스피드 2배, 이동 +2',33:'비가 오면 스피드 2배, 이동 +1',34:'쾌청하면 스피드 2배, 이동 +1',
+65:'HP ⅓ 이하에서 풀 위력 ×1.5',66:'HP ⅓ 이하에서 불꽃 위력 ×1.5',67:'HP ⅓ 이하에서 물 위력 ×1.5',68:'HP ⅓ 이하에서 벌레 위력 ×1.5',
+22:'등장 시 상대 전원 공격 −1랭크',26:'땅 기술과 지면 함정 무효. 스텔스록 제외',5:'HP가 가득 차면 직접 공격에 HP 1로 생존',
+9:'접촉을 받으면 30%로 상대 마비',49:'접촉을 받으면 30%로 상대 화상',38:'접촉을 받으면 30%로 상대 독',27:'접촉을 받으면 30%로 상대에게 독·마비·잠듦 중 하나',143:'접촉 공격 시 30%로 상대 독',
+101:'기본 위력 60 이하 기술 위력 ×1.5',11:'물 공격을 흡수해 최대 HP의 ¼ 회복',10:'전기 공격을 흡수해 최대 HP의 ¼ 회복',18:'불꽃 공격을 흡수하면 내 불꽃 위력 ×1.5',
+31:'전기 공격 흡수 시 특공 +1',114:'물 공격 흡수 시 특공 +1',115:'눈이 내리면 라운드마다 HP ⅛ 회복',44:'비가 오면 라운드마다 HP ⅛ 회복',
+29:'상대의 랭크 하락 효과 무효',39:'풀죽음과 위협 무효',62:'상태이상 시 물리 위력 ×1.5, 화상 약화 무시',47:'불꽃·얼음 공격 피해 절반',20:'혼란 무효',7:'마비 무효',15:'상대가 거는 잠듦 무효',41:'화상 무효',72:'상대가 거는 잠듦 무효',75:'급소 피해를 일반 피해로 받음',4:'급소 피해를 일반 피해로 받음',
+97:'급소 피해 추가 ×1.5',110:'효과가 별로인 공격 피해 ×2',153:'직접 쓰러뜨릴 때마다 공격 +1랭크',159:'모래바람에서 바위·땅·강철 위력 ×1.3',46:'등장 시 상대 전원 PP −5',182:'페어리·노말 위력 ×1.2',28:'상대 기술로 걸린 화상·독·마비를 상대에게도 전달',140:'아군의 직접 공격 피해 무효',
+144:'라운드 종료 시 HP 1/16 회복',82:'직접 피격 후 HP 절반 이하일 때 전투당 1회 HP ¼ 회복',69:'기술 반동 피해 무효',55:'물리 위력 ×1.2',51:'부분 명중 시 피해 ×1.2, 클래식에서는 위력 ×1.1',48:'상대에게 잠들면 1슬롯 만에 기상',93:'비가 오면 라운드 종료 시 상태이상 치료',30:'라운드 종료 시 ⅓ 확률로 상태이상 치료',95:'상태이상 시 스피드 ×1.5, 마비 속도 감소 무시',12:'위협과 혼란 무효',8:'모래바람에서 받는 공격 피해 −25%',
+98:'독·화상·모래바람 피해 무효',172:'상대가 랭크를 낮추면 특공 +2랭크',32:'공격 기술의 상태이상·풀죽음 확률 2배',14:'기본 위력 80 이하 기술 위력 ×1.2',54:'첫 슬롯 공격 위력 ×1.3, 세 번째 ×0.7',25:'전투당 1회 약점이 아닌 직접 공격 무효',43:'음파 패턴 공격 무효',147:'상대가 거는 주요 상태이상 50% 차단',116:'약점 공격 피해 −25%',17:'독·맹독 무효',61:'라운드 종료 시 ⅓ 확률로 상태이상 치료',63:'상태이상 시 물리 피해 −30%',59:'날씨가 있으면 기술 위력 ×1.3',168:'자속이 아닌 기술 위력 ×1.25',76:'등장 시 모든 날씨 제거',86:'받는 랭크 변동 2배',125:'물리 위력 ×1.2',142:'모래바람 피해와 수면가루 무효',122:'쾌청 시 아군 전체 물리 위력 ×1.3',84:'PP 20 이하에서 이동 +1',91:'자속 위력 추가 ×1.25',292:'베기·가로베기 위력 ×1.5',81:'눈이 내리면 받는 공격 피해 −25%',112:'첫 두 라운드 물리 위력 ×0.75, 이후 ×1.2',123:'라운드 종료 시 잠든 상대에게 최대 HP의 ⅛ 피해',121:'모든 타입의 공격 위력 ×1.15'
+};
+const trait=m=>m?.ability??abilityByDex[SPECIES[m?.species]?.dex];
+function traitLine(id){
+ const k=abilityByDex[SPECIES[id].dex];
+ return '<div class="trait"><b>◆ '+traitNames[k]+'</b> '+passiveText[k]+'</div>';
+}
+function proc(m,detail=''){
+ const label=traitNames[trait(m)];
+ log('◆ '+spOf(m).name+' · '+label+' '+detail,m.team==='player'?'good':'bad');
+ floatText(m.x,m.y,label,'info');
+}
+function entryTraits(){
+ for(const m of mons){
+  const k=trait(m),kind=({2:'rain',70:'sunny',45:'sand',117:'snow'})[k];
+  if(kind){weather={kind,left:3};proc(m,WEATHER_KO[kind]+' 3라운드')}
+  if(k===22||k===46){
+   proc(m,k===46?'상대 PP −5':'상대 공격 ↓');
+   for(const b of mons.filter(b=>b.team!==m.team)){
+    if(k===46)b.mana=Math.max(0,b.mana-5);
+    else if([12,39].includes(trait(b)))proc(b,'위협 차단');
+    else applyStages(b,{atk:-1},'위협',{fromFoe:true});
+   }
+  }
+ }
+ const clear=mons.find(m=>trait(m)===76);
+ if(clear&&weather){weather=null;proc(clear)}
+}
+function weatherStride(m){return !!weather&&({33:'rain',34:'sunny',146:'sand'})[trait(m)]===weather.kind}
+function stride(m){
+ const k=trait(m);
+ return (hasGift(m,'step')?1:0)+(weatherStride(m)?(k===146?2:1):0)+(k===84&&m.mana<=20?1:0);
+}
+function powerFactor(a,b,s,eff){
+ const k=trait(a),w=weather?.kind,own=spOf(a).types.includes(s.type),phys=s.cat==='phys';
+ let f=hasGift(a,'type'+s.type)?1.2:1;
+ if(({65:'Grass',66:'Fire',67:'Water',68:'Bug'})[k]===s.type&&a.hp*3<=a.maxHp)f*=1.5;
+ if(k===101&&s.power<=60)f*=1.5;
+ if(k===14&&s.power<=80)f*=1.2;
+ if(k===18&&a.ignited&&s.type==='Fire')f*=1.5;
+ if(k===62&&a.status&&phys)f*=1.5;
+ if(k===159&&w==='sand'&&['Ground','Rock','Steel'].includes(s.type))f*=1.3;
+ if(k===182&&['Normal','Fairy'].includes(s.type))f*=1.2;
+ if((k===55||k===125)&&phys)f*=1.2;
+ if(k===51&&!tactical())f*=1.1;
+ if(k===54)f*=[1.3,1,.7][phase==='plan'?(a.planSlot??plans[a.id]?.length??0):slotIndex]||1;
+ if(k===59&&w)f*=1.3;
+ if((k===168&&!own)||(k===91&&own))f*=1.25;
+ if(k===292&&['slice','cut'].includes(s.pattern))f*=1.5;
+ if(k===112&&phys)f*=round<3?.75:1.2;
+ if(k===121)f*=1.15;
+ if(phys&&w==='sunny'&&mons.some(x=>x.team===a.team&&alive(x)&&trait(x)===122))f*=1.3;
+ return f;
+}
+function blockTrait(a,b,s,eff){
+ const k=trait(b);
+ return k===140&&a.team===b.team||k===43&&s.pattern==='voice'||k===25&&!b.wardUsed&&eff<=1||
+ ({11:'Water',114:'Water',10:'Electric',31:'Electric',18:'Fire'})[k]===s.type;
+}
+function absorbHit(m){
+ const k=trait(m);proc(m,'공격 무효');
+ if(k===25)m.wardUsed=true;
+ if(k===10||k===11)healMon(m,Math.ceil(m.maxHp/4));
+ if(k===31||k===114)applyStages(m,{spa:1},'특공 ↑');
+ if(k===18)m.ignited=true;
+}
+function sturdy(m){return trait(m)===5&&m.hp===m.maxHp&&m.hp>1}
+function directDamage(a,b,s,d,n=4){
+ if(!d)return 0;
+ const k=trait(b),w=weather?.kind,eff=typeEff(s.type,spOf(b).types);
+ if(blockTrait(a,b,s,eff))return 0;
+ let f=1;
+ if(k===47&&['Fire','Ice'].includes(s.type))f*=.5;
+ if(k===116&&eff>1||k===8&&w==='sand'||k===81&&w==='snow')f*=.75;
+ if(k===63&&b.status&&s.cat==='phys')f*=.7;
+ if(hasGift(b,'guard')&&!b.shieldUsed)f*=.7;
+ if(n<4)f*=Math.min(4/n,(hasGift(a,'aim')?1.25:1)*(trait(a)===51?1.2:1));
+ return Math.max(1,Math.floor(d*f*n/4));
+}
+function projected(a,b,s,n=4,opts={expected:true}){
+ if(s.requiresSleep&&b.status!=="sleep")return 0;
+ const x=directDamage(a,b,s,calcDamage(a,b,s,opts).dmg,n);
+ return sturdy(b)||b.endure?Math.min(x,Math.max(1,b.hp-1)):x;
+}
+function afterStrike(a,b,s){
+ if(a.team===b.team)return;
+ if(!alive(b)&&alive(a)&&trait(a)===153){proc(a);applyStages(a,{atk:1},'공격 ↑')}
+ if(alive(b)&&trait(b)===82&&!b.ate&&b.hp*2<=b.maxHp){b.ate=true;proc(b);healMon(b,Math.ceil(b.maxHp/4))}
+ if(!contactMoves.has(s))return;
+ const k=trait(b),state=({9:'para',49:'burn',38:'poison',27:'spore'})[k];
+ if(state&&alive(a)&&!a.status&&Math.random()<.30&&tryStatus(a,state==='spore'?['para','sleep','poison'][Math.floor(Math.random()*3)]:state,null))proc(b);
+ if(trait(a)===143&&alive(b)&&!b.status&&Math.random()<.30&&tryStatus(b,'poison',null))proc(a);
+}
+function finishTraits(m){
+ const k=trait(m),w=weather?.kind;
+ if(k===3&&m.stages.spe<6){proc(m);applyStages(m,{spe:1},'가속')}
+ if((k===93&&w==='rain'||[61,30].includes(k)&&m.status&&Math.random()<1/3)&&cureStatus(m))proc(m,'상태 회복');
+ if((k===144||k===115&&w==='snow'||k===44&&w==='rain')&&m.hp<m.maxHp){proc(m);healMon(m,Math.ceil(m.maxHp/(k===144?16:8)))}
+ if(k===123)for(const b of mons.filter(b=>b.team!==m.team&&alive(b)&&b.status==='sleep')){
+  proc(m);applyDamage(b,Math.ceil(b.maxHp/8),m,{ignoreGuard:true});
+ }
+}
+const gifts={
+ regen:['충전 코일','라운드가 끝날 때 아군 PP 회복량이 15에서 20으로 증가해.','+5 PP','#74bdff'],
+ step:['질풍 부츠','아군의 기본 이동 거리가 1칸 늘어나. 마비 시 전술 이동은 2칸으로 고정돼.','+1칸','#85f2df'],
+ aim:['정밀 조준경','전술 모드에서 1~3칸만 맞혀도 부분 피해가 25% 증가해. 전체 명중 피해를 넘지 않아.','+25%','#efa6ff'],
+ guard:['첫빛 방패','아군 각자가 전투마다 처음 받는 직접 공격 피해를 30% 줄여. 방어·무효에는 소모되지 않아.','−30%','#97beff'],
+ egg:['쌍둥이 알','이번 승리의 알에 이어 미보유 동료 한 마리를 더 부화시켜.','+1마리','#ffe28c'],
+ hp:['생명의 열매','아군의 최대 HP가 15% 증가해. 새로 부화하는 동료에게도 적용돼.','+15%','#fc918b'],
+ start:['예비 배터리','아군의 전투 시작 PP가 40에서 55로 증가해.','+15 PP','#7ee4ff'],
+ heal:['회복의 씨앗','매 라운드가 끝날 때 살아 있는 아군이 최대 HP의 5%를 회복해.','+5% HP','#8ceda4']
+};
+for(const [type,name] of Object.entries(TYPE_KO))gifts['type'+type]=[name+'의 결정',name+' 타입 공격 기술의 위력이 20% 증가해. 고정 피해에는 적용되지 않아.','+20%',TYPE_COLOR[type]];
+const hasGift=(m,k)=>m?.team==='player'&&!!save.perks?.includes(k);
+const validGifts=xs=>Array.isArray(xs)?[...new Set(xs.filter(k=>typeof k==='string'&&Object.hasOwn(gifts,k)))]:[];
+function drawGifts(){
+ const seen=new Set(save.perks||[]),types=new Set();
+ for(const id of save.roster)for(const k of movesetFor(id))if(SKILLS[k].power)types.add('type'+SKILLS[k].type);
+ const available=Object.keys(gifts).filter(k=>!seen.has(k)&&(!k.startsWith('type')||types.has(k))&&(k!=='aim'||fineMode())&&(k!=='egg'||save.roster.length+1<allDex.length));
+ const result=[];
+ while(result.length<3&&available.length){
+  const n=Math.floor(Math.random()*available.length),key=available.splice(n,1)[0];result.push(key);
+  if(key.startsWith('type'))for(let i=available.length-1;i>=0;i--)if(available[i].startsWith('type'))available.splice(i,1);
+ }
+ for(const k of ['start','regen','hp','guard','heal','step','egg',...types,...Object.keys(gifts).filter(k=>k.startsWith("type"))])if(result.length<3&&!seen.has(k)&&!result.includes(k))result.push(k);
+ return result;
+}
+function giftStrip(){
+ if(!save.perks?.length)return '';
+ return '<details class="kit"><summary>이번 도전 · 성장 '+save.perks.length+'개</summary>'+save.perks.map(k=>'<div class="trait"><b style="color:'+gifts[k][3]+'">'+gifts[k][0]+'</b> '+(k==='egg'?'추가 부화 보상':gifts[k][1])+'</div>').join('')+'</details>';
+}
+function chooseGift(key){
+ if(!save.offer?.includes(key))return;
+ save.perks??=[];if(save.perks.includes(key))return;
+ save.perks.push(key);save.offer=null;save.extraEgg=key==='egg';
+ persist();sfx('select');if(save.egg)showEgg();else renderHome();
+}
+function rewardView(){
+ screen='growth';
+ app.innerHTML='<section class="growth"><div class="runline">'+badgeIconHTML(save.badges.at(-1),57)+'<div><small>배지 '+save.badges.length+' / 8 · 첫 승리 보상</small><h1>성장 보상 선택</h1></div></div><p>하나를 고른 뒤 승리의 알을 깨자. 팀 강화 효과는 이번 도전 내내 유지돼.</p><div class="giftgrid">'+save.offer.map((key,i)=>{
+  const [name,desc,value,color]=gifts[key];
+  return '<button class="gift" style="--hue:'+color+'" data-gift="'+key+'"><small>0'+(i+1)+' · '+(key==='egg'?'즉시 보상':'팀 강화')+'</small><strong>'+value+'</strong><b>'+name+'</b><span>'+desc+'</span><em>선택하기 →</em></button>';
+ }).join('')+'</div>'+giftStrip()+'</section>';
+ app.querySelectorAll('[data-gift]').forEach(el=>el.onclick=()=>chooseGift(el.dataset.gift));
+}
+function battleDetails(){
+ return '<details class="kit"><summary>양 팀 특성 · 내 성장 '+(save.perks?.length||0)+'개</summary>'+mons.map(m=>'<div><small>'+(m.team==='player'?'아군':'상대')+' · '+spOf(m).name+'</small>'+traitLine(m.species)+'</div>').join('')+giftStrip()+'</details>';
+}
+function effSpeed(m){let s=m.stats.spe*stageMult(m.stages.spe);if(trait(m)===95&&m.status)s*=1.5;else if(m.status==="para")s*=0.5;
+  if(weatherStride(m))s*=2;
   if(teamCond[m.team]&&teamCond[m.team].tailwind>0)s*=2;return s;}
 function moveDist(m){
   if(tactical())return movement(m);
-return 1+m.speedUps;}
+return 1+m.speedUps+stride(m)+(trait(m)===3?Math.max(0,m.stages.spe-m.speedStageGranted):0);}
 function groundImmune(m){const sp=spOf(m);
   if(m.groundedLeft>0)return false;
-  return !!sp.levitate||sp.types.includes("Flying")||m.magnetLeft>0;}
+  return trait(m)===26||!!sp.levitate||sp.types.includes("Flying")||m.magnetLeft>0;}
 function wait(ms){
   const sp=([0,2,4].includes(speedMode))?speedMode:1;
   const t=sp===0?8:ms/sp;
@@ -1236,7 +1415,8 @@ function clampBoard(x,y){
 return {x:Math.max(0,Math.min(COLS-1,x)),y:Math.max(0,Math.min(ROWS-1,y))};}
 function makeMon(species,team,x,y){
   const sp=SPECIES[species],st=statsOf(sp);
-  return {id:uid++,species,team,x,y,stats:st,maxHp:st.hp,hp:st.hp,mana:40,
+  if(hasGift({team},'hp'))st.hp=Math.round(st.hp*1.15);
+  return {id:uid++,species,team,x,y,ability:abilityByDex[sp.dex],stats:st,maxHp:st.hp,hp:st.hp,mana:hasGift({team},'start')?55:40,
     skills:team==="player"?movesetFor(species):sp.skills.slice(),
     status:null,sleepLeft:0,confuseLeft:0,leechFrom:null,bindLeft:0,toxic:false,toxicTurns:0,
     flinch:false,guard:false,destiny:false,endure:false,critBoost:false,critNext:false,
@@ -1431,11 +1611,12 @@ function monCardHTML(species,selected,pickLabel,attr,useSaved){
     +(selected?'<span class="pick">'+esc(pickLabel||"선택")+"</span>":"")
     +'<div class="mon-head">'+spriteHTML(species,false,"sprite-card")
     +'<div><div class="mon-name">'+esc(sp.name)+" "+rankTag(species)+'</div><div class="mon-role">'+esc(sp.role)+"</div>"+typeChips(sp)+"</div></div>"
-    +'<ul class="skill-list">'+skills.map(skillLineHTML).join("")+"</ul></button>";
+    +traitLine(species)+'<ul class="skill-list">'+skills.map(skillLineHTML).join("")+"</ul></button>";
 }
 function rulesHTML(){
   return '<details class="rules"><summary>규칙 요약</summary>'
     +(fineMode()?"<b>전술</b> 2×2 중 한 칸마다 25% 피해. 8방향 이동은 스피드 랭크 + 4칸, 최소 1칸. 마비는 2칸. 지형 보상과 균열은 한 라운드 한 번.<br>":"<b>클래식</b> 네 방향으로 한 칸씩 이동해.<br>")
+    +"<b>특성·성장</b> 각 포켓몬의 고정 특성은 그리드 전용 규칙으로 작동해. 배지를 처음 얻으면 성장 보상을 1개 고르고 알을 깨. 성장 효과는 새 게임에서 초기화돼.<br>"
     +"<b>배치·정비</b> 초기 배치는 상대 배치를 보지 못하고 골라. 상대 배치는 배틀 시작 시 공개돼. 배틀 사이 정비에서는 포켓몬이 배울 수 있는 기술 중 4개를 자유롭게 골라 다음 배틀을 준비할 수 있어.<br>"
     +"<b>수치</b> 전원 Lv.50, 개체치 31, 노력치 0. 체력·위력은 본가 수치, 피해는 본가(쇼다운) 공식 — 자속 1.5배, 타입 상성, 급소 1/24, 난수 85–100%. 패턴이 여러 대상을 맞혀도 피해는 줄지 않고, 아군 오사만 절반.<br>"
     +"<b>PP</b> 시작 40, 최대 100, 라운드마다 +15, PP회복 +20. 기술마다 위력·범위·효과에 따라 PP를 정했어. 조건을 만족하면 해당 기술 위력이 15% 올라가. 거리는 대각선도 1칸으로 세고 전방은 상대 진영 방향이야. 기술·방어·PP회복은 한 라운드에 한 번씩만 쓸 수 있어.<br>"
@@ -1591,7 +1772,7 @@ function tile(x,y){
   return patches.some(([u,v])=>[[x,y],[15-x,19-y]].some(([i,j])=>i>=u&&i<u+3&&j>=v&&j<v+2));
 }
 const onTile=p=>cellsOf(p).some(c=>tile(c.x,c.y));
-function movement(p){return p.status==='para'?2:Math.max(1,4+p.stages.spe)}
+function movement(p){return p.status==='para'?2:Math.max(1,4+p.stages.spe+stride(p))}
 function route(p,c){
   const [dx,dy]=vectors[c.angle??0],path=[];
   let x=p.x,y=p.y,n=Math.min(c.steps||movement(p),movement(p)),slid=false,was=onTile(p);
@@ -1674,7 +1855,7 @@ const expandMask=mask=>Array.from(mask,n=>({x:n%16,y:Math.floor(n/16)}));
 const maskOf=cells=>new Set(cells.map(c=>c.y*16+c.x));
 function scaledDamage(d,n){return n&&d?Math.max(1,Math.floor(d*n/4)):0}
 function predict(m,cards=plans[m.id]||[]){
-  const p={...m,stages:{...m.stages}};
+  const p={...m,planSlot:cards.length,stages:{...m.stages}};
   for(const c of cards){
     if(c.kind==='move'){
       const path=route(p,c);Object.assign(p,path.at(-1)||{});
@@ -1685,7 +1866,7 @@ function predict(m,cards=plans[m.id]||[]){
     if(c.kind==='charge')p.mana=Math.min(100,p.mana+20);
     if(c.kind==='skill'){
       const s=SKILLS[c.skillId];p.mana+= (s.refund||0)-s.cost;
-      if(s.stage?.spe)p.stages.spe=lim(p.stages.spe+s.stage.spe,-6,6);
+      if(s.stage?.spe)p.stages.spe=lim(p.stages.spe+s.stage.spe*(trait(p)===86?2:1),-6,6);
       if(s.retreat)p.y=lim(p.y+(p.team==='player'?4:-4),0,18);
       if(s.swap){const b=mons.find(b=>alive(b)&&b.team===p.team&&b.id!==m.id);if(b){p.x=b.x;p.y=b.y}}
     }
@@ -1710,7 +1891,7 @@ function tacticalAI(team){
           let score=s.pattern==='self'?(s.heal?(p.hp<p.maxHp*.6?55:-20):12):s.pattern==='ally'?11:s.terrainKind||s.hazard||s.hazardKind?10:0;
           for(const t of mons.filter(t=>alive(t)&&t.id!==m.id)){
             const n=overlap(mask,t);if(!n)continue;
-            const value=s.power?scaledDamage(calcDamage(p,t,s,{expected:true}).dmg,n)*(s.hits||1):23;
+            const value=s.power?projected(p,t,s,n)*(s.hits||1):23;
             score+=(t.team===team?-1:1)*(value+(value>=t.hp?40:0));
           }
           add(c,score-s.cost*.28-(s.explosion&&p.hp>p.maxHp*.25?65:0));
@@ -1812,7 +1993,7 @@ function battleFine(){
  let panel='',info='',v={mask:maskOf(flashCells),color:flashColor};
  if(planning&&sel){
    const sim=predict(sel);v=viewFor(sel);v.to=draft?predict(sel,list.concat(draft)):sim;
-   const hits=mons.filter(b=>alive(b)&&b.id!==sel.id&&overlap(v.mask,b)).map(b=>(b.team===sel.team?'아군 ':'')+spOf(b).name+' '+overlap(v.mask,b)+'/4');
+   const hits=mons.filter(b=>alive(b)&&b.id!==sel.id&&overlap(v.mask,b)).map(b=>(b.team===sel.team?'아군 ':'')+spOf(b).name+' '+overlap(v.mask,b)+'/4'+(v.s?.power?' · 예상 '+projected(v.p,b,v.s,overlap(v.mask,b))+(v.s.hits?'×'+v.s.hits:''):''));
    info=(v.c?fineLabel(v.c)+' · ':'')+(v.mask.size?(hits.join(' · ')||'현재 범위에 대상 없음'):v.path?.length?'이동 '+v.path.length+'칸':'예약 후 PP '+sim.mana);
    panel='<div class="fineHeading"><b>'+spOf(sel).name+'</b> 이동 '+sim.moveDist+'칸 · PP '+sim.mana+'<button class="tool-btn" id="undoBtn">되돌리기</button></div><div class="slots">'+[0,1,2].map((_,i)=>'<button'+(list[i]?cardSlotAttrs(list[i]):' class="slot"')+' data-review="'+i+'" '+(!list[i]?'disabled':'')+'><small>'+(i+1)+'</small> '+(list[i]?fineLabel(list[i]):'비어 있음')+'</button>').join('')+'</div>';
    if(draft){
@@ -1834,7 +2015,7 @@ function battleFine(){
    panel='<div class="speed-row">'+[1,2,4,0].map(n=>'<button class="tool-btn '+(speedMode===n?'on':'')+'" data-rate="'+n+'">'+(n?n+'배속':'스킵')+'</button>').join('')+'</div>';
    info='슬롯 '+(slotIndex+1)+' · '+(battleLog.at(-1)?.msg||'');
  }
- app.innerHTML='<div class="battle-main fine"><section class="board-col"><div class="battle-head"><b>R'+round+' · '+title+'</b>'+envBadgesHTML()+'<button class="tool-btn" data-tool="sound">소리 '+(save.sound?'켬':'끔')+'</button><button class="tool-btn" data-tool="fx">연출 '+(save.fx?'켬':'끔')+'</button></div>'+hudHTML()+arenaHTML()+'<div class="aimInfo">'+esc(info)+'</div></section><section class="panel-col">'+panel+'<div class="mapNote">'+ARENAS[gymIndex][3]+' '+hint+'<br>이동·공격은 보드에서도 조준할 수 있어.</div><div id="logBox" class="log-box"><div id="logLines"></div></div></section></div>';
+ app.innerHTML='<div class="battle-main fine"><section class="board-col"><div class="battle-head"><b>R'+round+' · '+title+'</b>'+envBadgesHTML()+'<button class="tool-btn" data-tool="sound">소리 '+(save.sound?'켬':'끔')+'</button><button class="tool-btn" data-tool="fx">연출 '+(save.fx?'켬':'끔')+'</button></div>'+hudHTML()+arenaHTML()+'<div class="aimInfo">'+esc(info)+'</div></section><section class="panel-col">'+panel+battleDetails()+'<div class="mapNote">'+ARENAS[gymIndex][3]+' '+hint+'<br>이동·공격은 보드에서도 조준할 수 있어.</div><div id="logBox" class="log-box"><div id="logLines"></div></div></section></div>';
  drawMap(v);fineTokens();renderLog();bindToolbar();
  const bind=(attr,fn)=>app.querySelectorAll('['+attr+']').forEach(b=>b.onclick=()=>fn(b.getAttribute(attr)));
  bind('data-rate',n=>{speedMode=+n;battleFine()});
@@ -2075,14 +2256,15 @@ function bindReplay(){
 }
 
 function renderHome(){
+  if(save.offer)return rewardView();
   if(save.egg)return showEgg();
   screen="home";gymIndex=save.gym;
   const has=save.roster.length>=2;
   const g=gymLineup(save.gym);
   app.innerHTML=
     "<h1>포켓몬 <span class=\"accent\">그리드 카드 배틀</span></h1>"
-    +'<div class="lengths"><b>v2.4</b><button class="tool-btn '+(fineMode()?'on':'')+'" data-mode="fine">16×20 전술</button><button class="tool-btn '+(!fineMode()?'on':'')+'" data-mode="classic">4×5 클래식</button></div>'
-    +toolbarHTML()+gymStripHTML()
+    +'<div class="lengths"><b>v2.6</b><button class="tool-btn '+(fineMode()?'on':'')+'" data-mode="fine">16×20 전술</button><button class="tool-btn '+(!fineMode()?'on':'')+'" data-mode="classic">4×5 클래식</button></div>'
+    +toolbarHTML()+gymStripHTML()+giftStrip()
     +(has
       ?'<div class="home-hero"><p class="big">'+(save.cleared?"챔피언 등극!":"다음 체육관 — "+g.leader+" ("+TYPE_KO[g.type]+")")+"</p>"
         +"<p>"+(save.cleared?"8개 배지를 모두 모았어. 비주기와 재대결하거나 새 게임을 시작할 수 있어."
@@ -2094,7 +2276,7 @@ function renderHome(){
         +'<button type="button" class="ghost-btn" id="maintBtn">기술 정비 (기술 4개 교체)</button>'
         +'<button type="button" class="ghost-btn" id="pokedexBtn">도감 보기</button>'
         +'<button type="button" class="ghost-btn" id="newGameBtn">새 게임 (진행 초기화)</button></div>'
-      :'<p class="lead">한 마리를 고르고 첫 알을 깨자. 2대2로 체육관 8곳에 도전하고 승리할 때마다 새로운 동료를 만나 봐.</p>'
+      :'<p class="lead">한 마리를 고르고 첫 알을 깨자. 2대2로 체육관 8곳에 도전하고 첫 승리마다 성장 보상을 고르고 알에서 동료를 만나 봐.</p>'
         +badgeCaseHTML(46)
         +'<div class="btn-col"><button type="button" class="big-btn" id="newGameBtn" style="margin-top:0">새 게임 시작</button><button type="button" class="ghost-btn" id="pokedexBtn">전체 도감 · 265종</button></div>')
     +'<button class="ghost-btn" style="display:block;margin:14px auto" id="goLab">기술 실험실 · 407종 범위 비교</button>'+rulesHTML();
@@ -2108,12 +2290,12 @@ function renderHome(){
   const maint=document.getElementById("maintBtn");
   if(maint)maint.addEventListener("click",()=>{maintBack="home";renderMaint();});
   document.getElementById("newGameBtn").addEventListener("click",()=>{
-    if(has)showConfirm("새 게임을 시작할까?","배지와 로스터, 현재 체육관 진행이 모두 초기화돼. 소리와 튜토리얼 설정은 남아.","초기화하고 시작",startNewGame);
+    if(has)showConfirm("새 게임을 시작할까?","성장 보상과 배지, 로스터, 현재 체육관 진행이 모두 초기화돼. 소리와 튜토리얼 설정은 남아.","초기화하고 시작",startNewGame);
     else startNewGame();
   });
 }
 function startNewGame(){
-  save.lineups=squadRoll();save.egg=null;save.roster=[];save.gym=0;save.badges=[];save.cleared=false;save.movesets={};persist();
+  save.perks=[];save.offer=null;save.extraEgg=false;save.lineups=squadRoll();save.egg=null;save.roster=[];save.gym=0;save.badges=[];save.cleared=false;save.movesets={};persist();
   pool="기본";pickedStarters=[];gymIndex=0;result=null;stolenId=null;
   renderStarter();
   if(!save.tutorialSeen)showTutorial();
@@ -2139,7 +2321,7 @@ function starterView(){
 }
 function dexView(){
  const filters=(label,id,items)=>'<select id="'+id+'" aria-label="'+label+'"><option value="">모든 '+label+'</option>'+items.map(([v,n])=>'<option value="'+v+'">'+n+'</option>').join('')+'</select>';
- return '<div class="dex-filters"><input type="search" id="dexQ" placeholder="이름 또는 도감 번호" aria-label="도감 검색">'+
+ return '<div class="dex-filters"><input type="search" id="dexQ" placeholder="이름 · 번호 · 특성" aria-label="도감 검색">'+
  filters('세대','dexG',[1,2,3,4,6].map(n=>[n,n===6?'6세대 · 님피아':n+'세대']))+
  filters('타입','dexT',Object.entries(TYPE_KO))+filters('등급','dexR',tiers.map(([n])=>[n,n]))+
  '<label><input id="dexMine" type="checkbox"> 보유만</label></div><div class="section-title"><span id="dexCount" aria-live="polite"></span><button class="tool-btn" id="dexReset">필터 초기화</button></div><div id="dexCards" class="starter-grid"></div><button id="dexMore" class="ghost-btn">더 보기</button>';
@@ -2152,7 +2334,7 @@ function bindDex(){
   const g=$('dexG').value,t=$('dexT').value,r=$('dexR').value;
   const list=allDex.filter(id=>{
    const s=SPECIES[id];
-   return (!g||genOf(id)===+g)&&(!t||s.types.includes(t))&&(!r||tiers[tierOf(id)][0]===r)&&(!$('dexMine').checked||save.roster.includes(id))&&(!q||s.name.includes(q)||id.toLowerCase().includes(q)||String(s.dex).padStart(3,'0').includes(q));
+   return (!g||genOf(id)===+g)&&(!t||s.types.includes(t))&&(!r||tiers[tierOf(id)][0]===r)&&(!$('dexMine').checked||save.roster.includes(id))&&(!q||s.name.includes(q)||traitNames[abilityByDex[s.dex]].includes(q)||id.toLowerCase().includes(q)||String(s.dex).padStart(3,'0').includes(q));
   });
   const from=append?count:0;count=from+24;
   $('dexCount').textContent=list.length+'종 / 전체 '+allDex.length+'종';
@@ -2161,7 +2343,7 @@ function bindDex(){
   if(!append)cards.innerHTML=list.length?'':'조건에 맞는 포켓몬이 없어.';
   cards.insertAdjacentHTML('beforeend',list.slice(from,count).map(id=>{
    const s=SPECIES[id],owned=save.roster.includes(id);
-   return '<details class="dex-card"><summary><small>No. '+String(s.dex).padStart(3,'0')+' · '+genOf(id)+'세대 '+(owned?' · 보유':'')+'</small><div class="mon-head">'+spriteHTML(id,false,'sprite-card')+'<div><b>'+esc(s.name)+'</b>'+typeChips(s)+'</div></div>'+rankTag(id)+'</summary><div class="dex-data">'+Object.entries(s.base).map(([k,v])=>'<span>'+({hp:'HP',atk:'공격',def:'방어',spa:'특공',spd:'특방',spe:'속도'})[k]+' <b>'+v+'</b></span>').join('')+'</div><small>'+esc(s.role)+'</small><ul class="skill-list">'+movesetFor(id).map(skillLineHTML).join('')+'</ul></details>';
+   return '<details class="dex-card"><summary><small>No. '+String(s.dex).padStart(3,'0')+' · '+genOf(id)+'세대 '+(owned?' · 보유':'')+'</small><div class="mon-head">'+spriteHTML(id,false,'sprite-card')+'<div><b>'+esc(s.name)+'</b>'+typeChips(s)+'</div></div>'+rankTag(id)+'</summary>'+traitLine(id)+'<div class="dex-data">'+Object.entries(s.base).map(([k,v])=>'<span>'+({hp:'HP',atk:'공격',def:'방어',spa:'특공',spd:'특방',spe:'속도'})[k]+' <b>'+v+'</b></span>').join('')+'</div><small>'+esc(s.role)+'</small><ul class="skill-list">'+movesetFor(id).map(skillLineHTML).join('')+'</ul></details>';
   }).join(''));
  }
  $('dexMore').onclick=()=>draw(true);
@@ -2183,7 +2365,7 @@ function rollEgg(roster,r=Math.random()){
 function renderStarter(){
  screen='starter';gymIndex=0;
  app.innerHTML='<h1>첫 파트너 <span class="accent">선택</span></h1>'+toolbarHTML()+
- '<p class="lead">한 마리를 고르면 첫 알을 받을 수 있어. 부화한 동료와 함께 첫 체육관에 도전해 봐.</p>'+
+ '<p class="lead">카드의 ◆ 특성을 확인하고 한 마리를 고르면 첫 알을 받을 수 있어. 부화한 동료와 함께 첫 체육관에 도전해 봐.</p>'+
  starterView();
  app.querySelectorAll('[data-group]').forEach(btn=>btn.onclick=()=>{
   const group=+btn.dataset.group;
@@ -2196,7 +2378,7 @@ function renderStarter(){
  });
 }
 function showEgg(){
- screen='egg';const id=save.egg;
+ if(save.offer)return rewardView();screen='egg';const id=save.egg;
  const first=save.roster.length===1;
  app.innerHTML='<section class="nursery"><small>'+(first?'첫 만남':save.badges.length+'번째 배지 · 승리 보상')+'</small><h1>알이 움직이고 있어!</h1>'+
  '<button id="hatch" aria-label="알 깨기"><span class="shell"></span></button><p>알을 눌러 새 동료를 만나 봐.</p><p>미보유 최종진화형 '+(Object.keys(SPECIES).length-save.roster.length)+'종 · 각 1/'+(Object.keys(SPECIES).length-save.roster.length)+'</p>'+
@@ -2205,11 +2387,11 @@ function showEgg(){
  btn.onclick=async()=>{
    if(!save.egg||btn.disabled)return;
    btn.disabled=true;sfx('select');btn.classList.add('breaking');if(!fxReduced())await wait(630);
-   save.roster.push(id);save.egg=null;persist();sfx('win');
+   save.roster.push(id);save.egg=save.extraEgg?rollEgg(save.roster):null;save.extraEgg=false;persist();sfx('win');
    if(first)teamPick=save.roster.slice();else teamPick=teamPick.filter(k=>save.roster.includes(k));
    app.innerHTML='<section class="nursery reveal"><small>'+rankTag(id)+'</small><h1>'+esc(SPECIES[id].name)+' 합류!</h1>'+spriteHTML(id,false,'newborn')+
-     '<div class="eggcard">'+monCardHTML(id,false,'','data-hatched')+'</div><button id="advance" class="big-btn">'+(save.cleared?'챔피언 기록 보기':first?'첫 대결 준비':'다음 체육관으로')+'</button></section>';
-   document.getElementById('advance').onclick=()=>{result=null;gymIndex=save.gym;if(save.cleared)renderHome();else renderTeamSelect()};
+     '<div class="eggcard">'+monCardHTML(id,false,'','data-hatched')+'</div><button id="advance" class="big-btn">'+(save.egg?'추가 알 깨기':save.cleared?'챔피언 기록 보기':first?'첫 대결 준비':'다음 체육관으로')+'</button></section>';
+   document.getElementById('advance').onclick=()=>{if(save.egg)return showEgg();result=null;gymIndex=save.gym;if(save.cleared)renderHome();else renderTeamSelect()};
  };
 }
 function victory(){
@@ -2218,10 +2400,10 @@ function victory(){
    const fresh=!save.badges.includes(gymIndex);
    if(fresh)save.badges.push(gymIndex);
    if(gymIndex===7){save.cleared=true;if(save.lineups)save.lineups[7]=(save.lineups[7]+1)%3;}
-   save.gym=Math.max(save.gym,Math.min(7,gymIndex+1));save.egg=rollEgg(save.roster);persist();
+   save.gym=Math.max(save.gym,Math.min(7,gymIndex+1));save.egg=rollEgg(save.roster);save.offer=fresh?drawGifts():null;persist();
  }
- app.innerHTML='<div class="result-hero">'+badgeIconHTML(gymIndex,true,100)+'<h1>'+(gymIndex===7?'챔피언 등극!':GYMS[gymIndex].leader+'전 승리!')+'</h1><p>'+GYMS[gymIndex].badge+' 획득 · '+round+'라운드</p></div><div class="btn-col"><button class="big-btn" id="reward">'+(save.egg?'승리의 알 깨기':'홈으로')+'</button>'+replayButton()+'</div><div class="log-box" id="logBox"><div id="logLines"></div></div>';
- document.getElementById('reward').onclick=()=>save.egg?showEgg():renderHome();bindReplay();renderLog();
+ app.innerHTML='<div class="result-hero">'+badgeIconHTML(gymIndex,true,100)+'<h1>'+(gymIndex===7?'챔피언 등극!':GYMS[gymIndex].leader+'전 승리!')+'</h1><p>'+GYMS[gymIndex].badge+' 획득 · '+round+'라운드</p></div><div class="btn-col"><button class="big-btn" id="reward">'+(save.offer?'성장 보상 3개 중 선택':save.egg?'승리의 알 깨기':'홈으로')+'</button>'+replayButton()+'</div><div class="log-box" id="logBox"><div id="logLines"></div></div>';
+ document.getElementById('reward').onclick=()=>save.offer?rewardView():save.egg?showEgg():renderHome();bindReplay();renderLog();
 }
 
 function renderTeamSelect(){
@@ -2230,7 +2412,7 @@ function renderTeamSelect(){
   teamPick=teamPick.filter(id=>save.roster.includes(id)).slice(0,2);
   app.innerHTML=
     "<h1>"+(gymIndex+1)+"번째 체육관 <span class=\"accent\">— "+g.leader+" ("+TYPE_KO[g.type]+")</span></h1>"
-    +toolbarHTML()+gymStripHTML()
+    +toolbarHTML()+gymStripHTML()+giftStrip()
     +'<div class="preview-box" style="margin-top:0"><h3>관장 팀</h3>'
     +(fineMode()?'<p class="mapNote">'+ARENAS[gymIndex][0]+' · '+ARENAS[gymIndex][1]+'</p>':'')
     +"<p>"+esc(g.gimmick)+". 초기 배치는 배틀 시작 시 공개돼. 이기면 "+g.badge+"와 알 하나를 받아.</p>"
@@ -2320,7 +2502,7 @@ function maintFilteredMoves(){
     const s=SKILLS[id];
     if(maintType&&s.type!==maintType)return false;
     if(!q)return true;
-    return s.name.toLowerCase().includes(q)||(s.en||"").toLowerCase().includes(q)||id.toLowerCase().includes(q);
+    return s.name.toLowerCase().includes(q)||(s.en||"").toLowerCase().includes(q)||traitNames[abilityByDex[s.dex]].includes(q)||id.toLowerCase().includes(q);
   }).sort((a,b)=>SKILLS[a].name.localeCompare(SKILLS[b].name,"ko"));
 }
 function maintSlotsHTML(){
@@ -2585,7 +2767,7 @@ function spawnTypeFX(cells,type,opts){
 let impactPauseAt=null, impactPausedMs=0;
 function impactClock(){return (impactPauseAt??performance.now())-impactPausedMs}
 function hitProfile(a,b,res,multi){
-  const out=res.dmg>=b.hp&&!(b.endure&&b.hp>1);
+  const out=res.dmg>=b.hp&&!sturdy(b)&&!(b.endure&&b.hp>1);
   const last=out&&a.team!==b.team&&!mons.some(m=>m.team===b.team&&m.id!==b.id&&alive(m));
   const weight=Math.min(1,Math.min(res.dmg,b.hp)/b.maxHp*1.8+(res.crit?.38:0)+(out?.28:0));
   const hard=weight>=.61||res.crit||out;
@@ -2798,7 +2980,7 @@ function startBattle(){
   screens={player:{phys:0,spec:0},enemy:{phys:0,spec:0}};
   teamCond={player:{},enemy:{}};
   battleLog=[];result=null;stolenId=null;actingId=null;actingColor=null;flashCells=[];speedMode=1;
-  beginRoundPlanning(true);shot("초기 배치");
+  entryTraits();beginRoundPlanning(true);shot("초기 배치");
   log(g.leader+"과의 배틀이 시작됐다! 상대 배치가 공개됐다.","round-head");
   renderBattle();
 }
@@ -2839,7 +3021,7 @@ function simulatePlan(m,extraCard){
   let x=m.x,y=m.y,mana=m.mana,speedUps=m.speedUps;
   const cards=(plans[m.id]||[]).concat(extraCard?[extraCard]:[]);
   for(const c of cards){
-    if(c.kind==="move"){const d=DIRS[c.dir],dist=1+speedUps;
+    if(c.kind==="move"){const d=DIRS[c.dir],dist=moveDist({...m,speedUps,mana});
       const p=clampBoard(x+d.x*dist,y+d.y*dist);x=p.x;y=p.y;}
     else if(c.kind==="charge"){mana=Math.min(100,mana+20);}
     else if(c.kind==="skill"){const s=SKILLS[c.skillId];mana-=manaOf(s);mana+=s.refund||0;
@@ -2848,7 +3030,7 @@ function simulatePlan(m,extraCard){
       if(s.swap){const a=mons.find(mm=>mm.team===m.team&&mm.id!==m.id&&alive(mm));if(a){x=a.x;y=a.y;}}
     }
   }
-  return {x,y,mana,speedUps,moveDist:1+speedUps};
+  return {x,y,mana,speedUps,moveDist:moveDist({...m,speedUps,mana})};
 }
 function planValid(m,card){
   const cur=plans[m.id]||[];
@@ -2937,7 +3119,7 @@ function statusText(m){
   if(m.curse)parts.push("저주");
   if(m.yawnLeft>0)parts.push("하품");
   if(m.guard)parts.push("방어");
-  if(tactical())parts.push("이동 "+movement(m)+"칸");else if(m.speedUps>0)parts.push("이동"+moveDist(m)+"칸·"+m.speedLeft+"라운드");
+  if(tactical())parts.push("이동 "+movement(m)+"칸");else if(!m.speedUps&&moveDist(m)>1)parts.push('이동 '+moveDist(m)+'칸');else if(m.speedUps>0)parts.push("이동"+moveDist(m)+"칸·"+m.speedLeft+"라운드");
   for(const k of ["atk","def","spa","spd","spe"])if(m.stages[k]&&!(k==="spe"&&m.speedUps>0&&!tactical()))parts.push(STAGE_KO[k]+(m.stages[k]>0?"+":"")+m.stages[k]);
   return parts.join(" · ");
 }
@@ -2952,6 +3134,7 @@ function hudHTML(){
     return '<button type="button" class="hud-cell'+(mine?"":" enemy")+(planSelId===m.id&&phase==="plan"?" sel":"")+(done?" done":"")+(alive(m)?"":" dead")
       +'" '+(mine&&phase==="plan"&&alive(m)?'data-plan-mon="'+m.id+'"':"disabled")+">"
       +'<div class="hud-name"><span>'+esc(sp.name)+'</span><span class="cards">'+cards+"</span></div>"
+      +'<div class="hud-trait">◆ '+traitNames[trait(m)]+'</div>'
       +'<div class="hud-bar"><i class="'+(pct<=25?"low":pct<=50?"mid":"")+'" style="width:'+pct+'%"></i></div>'
       +'<div class="hud-num">HP <b>'+Math.max(0,m.hp)+"</b>/"+m.maxHp+" ("+pct+"%)</div>"
       +'<div class="hud-bar mp"><i style="width:'+m.mana+'%"></i></div>'
@@ -2969,8 +3152,8 @@ function expectedHTML(sel,skill,sim){
       &&cells.some(c=>c.x===mm.x&&c.y===mm.y));
     let lo=null,hi=null;
     targets.forEach(t=>{
-      const a=calcDamage({...sel,x:sim.x,y:sim.y,mana:sim.mana},t,skill,{randFactor:.85}).dmg;
-      const b=calcDamage({...sel,x:sim.x,y:sim.y,mana:sim.mana},t,skill,{randFactor:1}).dmg;
+      const a=projected({...sel,x:sim.x,y:sim.y,mana:sim.mana},t,skill,4,{randFactor:.85});
+      const b=projected({...sel,x:sim.x,y:sim.y,mana:sim.mana},t,skill,4,{randFactor:1});
       if(b>0){lo=lo===null?a:Math.min(lo,a);hi=hi===null?b:Math.max(hi,b);}
     });
     if(hi!==null)range='<br><span class="expect">예상 피해 '+lo+"–"+hi+"</span>";
@@ -3055,7 +3238,7 @@ function renderBattle(){
     +boardHTML(false)
     +"</div>"
     +'<div class="panel-col">'
-    +planPanel
+    +planPanel+battleDetails()
     +'<div class="log-box" id="logBox"><h4>배틀 로그</h4><div id="logLines"></div></div>'
     +"</div></div>";
   keepLayers.forEach(old=>{
@@ -3177,7 +3360,7 @@ function calcDamage(attacker,target,skill,opts){
   if(target.guard&&!skill.breakGuard)return {dmg:0,crit:false,eff:eff,protected:true};
   const lucky=teamCond[target.team]&&teamCond[target.team].luckychant>0;
   const critChance=lucky?0:(skill.critAlways||attacker.critNext)?1:(skill.critRatio||attacker.critBoost)?1/8:1/24;
-  const crit=!opts.expected&&opts.randFactor===undefined&&Math.random()<critChance;
+  const crit=![4,75].includes(trait(target))&&!opts.expected&&opts.randFactor===undefined&&Math.random()<critChance;
   let atkKey=skill.cat==="phys"?"atk":"spa";
   let defKey=skill.cat==="phys"?"def":"spd";
   if(skill.useDef)atkKey="def";
@@ -3191,7 +3374,8 @@ function calcDamage(attacker,target,skill,opts){
   if(weather&&weather.kind==="sand"&&tsp.types.includes("Rock")&&skill.cat==="spec")D=Math.floor(D*1.5);
   if(weather&&weather.kind==="snow"&&tsp.types.includes("Ice")&&skill.cat==="phys")D=Math.floor(D*1.5);
   const boosted=zoneBonus(attacker,target,skill);
-  const power=boosted?Math.round(skill.power*1.15):skill.power;
+  const factor=powerFactor(attacker,target,skill,eff);
+  const power=Math.round(skill.power*(boosted?1.15:1)*factor);
   let dmg=Math.floor(Math.floor(22*power*A/D)/50)+2;
   if(weather&&weather.kind==="sunny"){
     if(skill.type==="Fire")dmg=pokeRound(dmg*1.5);
@@ -3207,20 +3391,20 @@ function calcDamage(attacker,target,skill,opts){
   if(atkTerrain&&atkTerrain.kind==="psychic"&&skill.type==="Psychic")dmg=pokeRound(dmg*1.3);
   if(skill.type==="Electric"&&teamCond[target.team]&&teamCond[target.team].mudsport>0)dmg=pokeRound(dmg*0.5);
   if(skill.type==="Fire"&&teamCond[target.team]&&teamCond[target.team].watersport>0)dmg=pokeRound(dmg*0.5);
-  if(crit)dmg=Math.floor(dmg*1.5);
+  if(crit)dmg=Math.floor(dmg*(trait(attacker)===97?2.25:1.5));
   if(opts.expected)dmg=Math.floor(dmg*0.925);
   else if(opts.randFactor!==undefined)dmg=Math.floor(dmg*opts.randFactor);
   else dmg=Math.floor(dmg*(85+Math.floor(Math.random()*16))/100);
   if(asp.types.includes(skill.type))dmg=pokeRound(dmg*1.5);
-  dmg=Math.floor(dmg*eff);
-  if(attacker.status==="burn"&&skill.cat==="phys")dmg=pokeRound(dmg*0.5);
+  dmg=Math.floor(dmg*eff*(eff<1&&trait(attacker)===110?2:1));
+  if(attacker.status==="burn"&&skill.cat==="phys"&&trait(attacker)!==62)dmg=pokeRound(dmg*0.5);
   const tgtTerrain=terrain[key(target.x,target.y)];
   if(tgtTerrain&&tgtTerrain.kind==="misty"&&skill.type==="Dragon")dmg=pokeRound(dmg*0.5);
   if(tgtTerrain&&tgtTerrain.kind==="grassy"&&skill.name==="지진")dmg=pokeRound(dmg*0.5);
   if(!crit&&attacker.team!==target.team&&screens[target.team][skill.cat]>0)dmg=pokeRound(dmg*0.5);
   if(attacker.team===target.team&&attacker.id!==target.id)dmg=pokeRound(dmg*0.5);
   if(opts.mult)dmg=pokeRound(dmg*opts.mult);
-  return {dmg:Math.max(1,dmg),crit,eff,boosted};
+  return {dmg:Math.max(1,dmg),crit,eff,boosted,factor};
 }
 function applyDamage(target,amount,source,opts){
   opts=opts||{};
@@ -3230,7 +3414,12 @@ function applyDamage(target,amount,source,opts){
     floatText(target.x,target.y,"방어!","guard");
     return 0;
   }
-  if(target.endure&&target.hp>1&&amount>=target.hp){
+  if(opts.attack&&hasGift(target,'guard')&&!target.shieldUsed){
+    target.shieldUsed=true;log("첫빛 방패 · "+spOf(target).name+"의 첫 피해 감소");
+  }
+  if(opts.attack&&sturdy(target)&&amount>=target.hp){
+    amount=target.hp-1;proc(target,"HP 1로 버텼다!");
+  }else if(target.endure&&target.hp>1&&amount>=target.hp){
     amount=target.hp-1;
     log(spOf(target).name+" 버티기로 체력 1을 남기고 버텼다!");
     floatText(target.x,target.y,"버텼다!","guard");
@@ -3267,6 +3456,8 @@ function healMon(m,amount){
   renderTokens();
 }
 function statusImmune(target,kind,skill){
+  const k=trait(target);
+  if((kind==='sleep'&&([15,72].includes(k)||k===142&&skill?.name==='수면가루'))||(kind==='burn'&&k===41)||(kind==='para'&&k===7)||(['poison','toxic'].includes(kind)&&k===17))return true;
   const sp=spOf(target);
   if(teamCond[target.team]&&teamCond[target.team].safeguard>0)return true;
   const terr=terrain[key(target.x,target.y)];
@@ -3282,9 +3473,12 @@ function statusImmune(target,kind,skill){
 function tryStatus(target,kind,skill){
   if(!alive(target)||target.status)return false;
   if(statusImmune(target,kind,skill))return false;
+  if(trait(target)===147&&skill&&Math.random()<.5){proc(target);return false}
   if(kind==="toxic"){target.status="poison";target.toxic=true;target.toxicTurns=1;}
   else target.status=kind;
-  if(kind==="sleep")target.sleepLeft=3;
+  if(kind==="sleep")target.sleepLeft=trait(target)===48?1:3;
+  const src=mons.find(x=>x.id===actingId);
+  if(skill&&trait(target)===28&&src&&src.team!==target.team&&['para','burn','poison','toxic'].includes(kind)&&tryStatus(src,kind,null))proc(target);
   log(spOf(target).name+" "+(kind==="toxic"?"맹독":STATUS_KO[kind])+" 상태가 됐다!",target.team==="enemy"?"good":"bad");
   floatText(target.x,target.y,kind==="toxic"?"맹독":STATUS_KO[kind],"info");
   sfx("status");
@@ -3292,7 +3486,7 @@ function tryStatus(target,kind,skill){
   return true;
 }
 function tryConfuse(target){
-  if(!alive(target)||target.confuseLeft>0)return false;
+  if([20,12].includes(trait(target))||!alive(target)||target.confuseLeft>0)return false;
   const terr=terrain[key(target.x,target.y)];
   if(terr&&terr.kind==="misty")return false;
   target.confuseLeft=3;
@@ -3317,15 +3511,17 @@ function applyStages(m,stageObj,verb,opts){
   opts=opts||{};
   const misted=opts.fromFoe&&teamCond[m.team]&&teamCond[m.team].mist>0;
   for(const k of Object.keys(stageObj)){
+    if(opts.fromFoe&&trait(m)===29&&stageObj[k]<0){proc(m,'랭크 하락 무효');continue}
     if(misted&&stageObj[k]<0){
       log(spOf(m).name+" 흰안개로 랭크 하락을 막았다!");
       continue;
     }
     const before=m.stages[k];
-    m.stages[k]=Math.max(-6,Math.min(6,m.stages[k]+stageObj[k]));
+    m.stages[k]=Math.max(-6,Math.min(6,m.stages[k]+stageObj[k]*(trait(m)===86?2:1)));
     const delta=m.stages[k]-before;
     if(delta!==0)
       log(spOf(m).name+" "+STAGE_KO[k]+" 랭크가 "+(stageObj[k]>0?"올랐다":"떨어졌다")+"! ("+(m.stages[k]>0?"+":"")+m.stages[k]+")");
+    if(opts.fromFoe&&delta<0&&trait(m)===172){proc(m);applyStages(m,{spa:2},"승기")}
     if(k==="spe"&&delta>0&&opts.speedUp)grantSpeedUp(m,delta);
   }
   floatText(m.x,m.y,verb||"랭크 변화","info");
@@ -3534,7 +3730,7 @@ async function executeRound(){
 }
 async function endOfRound(){
   for(const m of mons.filter(alive)){
-    if(m.status==="burn"||m.status==="poison"){
+    if(trait(m)!==98&&(m.status==="burn"||m.status==="poison")){
       let dmg;
       if(m.toxic){dmg=Math.max(1,Math.floor(m.maxHp*m.toxicTurns/16));m.toxicTurns++;}
       else dmg=Math.max(1,Math.floor(m.maxHp/(m.status==="burn"?16:8)));
@@ -3555,7 +3751,7 @@ async function endOfRound(){
       applyDamage(m,dmg,src||null,{});
       if(src&&alive(src))healMon(src,dmg);
     }
-    if(alive(m)&&weather&&weather.kind==="sand"){
+    if(alive(m)&&![98,142].includes(trait(m))&&weather&&weather.kind==="sand"){
       const sp=spOf(m);
       if(!sp.types.some(t=>t==="Rock"||t==="Ground"||t==="Steel")){
         const dmg=Math.max(1,Math.floor(m.maxHp/16));
@@ -3613,6 +3809,7 @@ async function endOfRound(){
       }
     }
   }
+  for(const m of mons)if(alive(m))finishTraits(m);
   if(weather){weather.left--;if(weather.left<=0){log(WEATHER_KO[weather.kind]+"이(가) 끝났다.");weather=null;}}
   if(trickRoomLeft>0){trickRoomLeft--;if(trickRoomLeft<=0)log("트릭룸이 끝났다.");}
   Object.keys(terrain).forEach(k=>{terrain[k].left--;if(terrain[k].left<=0)delete terrain[k];});
@@ -3620,8 +3817,11 @@ async function endOfRound(){
   ["player","enemy"].forEach(t=>{Object.keys(teamCond[t]).forEach(k=>{
     if(teamCond[t][k]>0){teamCond[t][k]--;if(teamCond[t][k]<=0)log((t==="player"?"내 ":"상대 ")+TEAMCOND_KO[k]+"이(가) 끝났다.");}
   });});
-  mons.filter(alive).forEach(m=>{m.mana=Math.min(100,m.mana+15);});
-  log("전원 PP +15.");
+  mons.filter(alive).forEach(m=>{
+    m.mana=Math.min(100,m.mana+(hasGift(m,'regen')?20:15));
+    if(hasGift(m,'heal'))healMon(m,Math.ceil(m.maxHp*.05));
+  });
+  log(save.perks?.includes('regen')?"아군 PP +20 · 상대 PP +15":"전원 PP +15.");
   renderBattle();
   await wait(600);
 }
@@ -3982,7 +4182,7 @@ async function executeSkill(m,card,confusedNow){
       }
     }
   }
-  const hitCount=skill.hits||1;
+  const hitCount=skill.hits||1,blockedTargets=new Set(),chance=trait(m)===32?2:1;
   let totalDealt=0,anyHit=false;
   m._sapHealed=false;
   const condMultFor=t=>{
@@ -4021,9 +4221,11 @@ async function executeSkill(m,card,confusedNow){
         }else{
           res=calcDamage({...m,mana:castMana},t,skill,{mult:condMultFor(t)});
         }
-        if(mask&&res.dmg>0){
-          const n=overlap(mask,t);res.dmg=scaledDamage(res.dmg,n);
-          log(spOf(t).name+" "+n+"/4칸 · "+(25*n)+"%");
+        if(res.dmg>0){
+          const n=mask?overlap(mask,t):4;
+          if(blockTrait(m,t,skill,typeEff(skill.type,spOf(t).types))){absorbHit(t);blockedTargets.add(t.id);continue;}
+          res.dmg=directDamage(m,t,skill,res.dmg,n);
+          if(mask)log(spOf(t).name+" "+n+"/4칸"+(n<4&&(hasGift(m,"aim")||trait(m)===51)?" · 부분 피해 강화":""));
         }
         if(res.protected){
           log(spOf(t).name+" 방어에 막혔다!");
@@ -4037,13 +4239,16 @@ async function executeSkill(m,card,confusedNow){
           continue;
         }
         if(skill.breakGuard&&t.guard){t.guard=false;log(spOf(t).name+" 방어가 깨졌다!");}
-        log(spOf(t).name+" "+res.dmg+" 피해"+(isAlly?" (아군 오사)":"")
+        log(spOf(t).name+" "+((sturdy(t)||t.endure)&&t.hp>1?Math.min(t.hp-1,res.dmg):res.dmg)+" 피해"+(isAlly?" (아군 오사)":"")
           +(res.boosted?" 조건 강화!":"")+(res.crit?" 급소에 맞았다!":"")
           +(res.eff>=2?" 효과가 굉장했다!":res.eff<1&&res.eff>0?" 효과가 별로인 듯하다.":""),
           isAlly?"bad":(t.team==="enemy"?"good":"bad"));
+        if(hit===0&&res.factor&&res.factor!==1)log("◆ "+sp.name+" · 위력 ×"+Number(res.factor.toFixed(2))+(hasGift(m,"type"+skill.type)?" · "+gifts["type"+skill.type][0]:""));
         if(hitCount>1&&speedMode&&!fxReduced())chainSlash(t,hit,hitCount,skill);
         try{await contactBeat(m,t,skill,res,hitCount>1)}catch(e){console.warn("피격 연출 생략",e)}
-        totalDealt+=applyDamage(t,res.dmg,m,{attack:true,ally:isAlly,crit:res.crit});
+        const dealt=applyDamage(t,res.dmg,m,{attack:true,ally:isAlly,crit:res.crit});
+        totalDealt+=dealt;
+        if(dealt)afterStrike(m,t,skill);
         anyHit=true;
 
         if(skill.siphon&&!siphoned&&!isAlly&&res.dmg>0){
@@ -4052,12 +4257,12 @@ async function executeSkill(m,card,confusedNow){
           log(sp.name+" PP "+take+" 흡수!");
         }
         if(alive(t)&&hit===0){
-          if(skill.status&&Math.random()<skill.status.chance)tryStatus(t,skill.status.kind,skill);
-          if(skill.statusRandom&&Math.random()<skill.statusChance)
+          if(skill.status&&Math.random()<skill.status.chance*chance)tryStatus(t,skill.status.kind,skill);
+          if(skill.statusRandom&&Math.random()<skill.statusChance*chance)
             tryStatus(t,skill.statusRandom[Math.floor(Math.random()*skill.statusRandom.length)],skill);
           if(skill.confuse)tryConfuse(t);
           if(skill.confuseChance&&Math.random()<skill.confuseChance)tryConfuse(t);
-          if(skill.flinch&&Math.random()<skill.flinch){t.flinch=true;log(spOf(t).name+" 풀죽었다!");}
+          if(skill.flinch&&trait(t)!==39&&Math.random()<skill.flinch*chance){t.flinch=true;log(spOf(t).name+" 풀죽었다!");}
           if(skill.foeStage&&Math.random()<(skill.foeStageChance||1))
             applyStages(t,skill.foeStage,"랭크 변화",{fromFoe:!isAlly});
           if(skill.bind&&t.bindLeft<=0&&!(terrain[key(t.x,t.y)]&&terrain[key(t.x,t.y)].kind==="misty")){
@@ -4128,7 +4333,7 @@ async function executeSkill(m,card,confusedNow){
   }
   if(m.critNext&&anyHit)m.critNext=false;
   for(const t of targets){
-    if(!alive(t)||t.guard)continue;
+    if(!alive(t)||t.guard||blockedTargets.has(t.id))continue;
     if(skill.power&&(!typeEff(skill.type,spOf(t).types)||(skill.type==="Ground"&&groundImmune(t))))continue;
     if(skill.pull)pullTarget(m,t,skill.pull*(tactical()?3:1));
     if(skill.throwAway)throwTarget(m,t,skill.throwAway);
@@ -4166,7 +4371,7 @@ async function executeSkill(m,card,confusedNow){
     log(sp.name+" 피로를 느껴 혼란에 빠졌다!");
     m.confuseLeft=3;
   }
-  if(skill.recoil&&totalDealt>0&&alive(m)){
+  if(trait(m)!==69&&skill.recoil&&totalDealt>0&&alive(m)){
     const rec=Math.max(1,Math.floor(totalDealt*skill.recoil));
     log(sp.name+" 반동으로 "+rec+" 피해.",m.team==="player"?"bad":"good");
     applyDamage(m,rec,null,{ignoreGuard:true});
@@ -4240,7 +4445,7 @@ function aiEvalSkill(m,skillId,sim,plannedTargets){
   let score=0;
   if(skill.power>0){
     for(const t of foes){
-      const dmg=calcDamage({...m,x:sim.x,y:sim.y,mana:sim.mana},t,skill,{expected:true}).dmg;
+      const dmg=projected({...m,x:sim.x,y:sim.y,mana:sim.mana},t,skill);
       if(dmg===0){score-=6;continue;}
       score+=dmg*0.55;
       if(dmg>=t.hp)score+=80;
@@ -4251,13 +4456,13 @@ function aiEvalSkill(m,skillId,sim,plannedTargets){
       if(skill.flinch)score+=skill.flinch*26;
       if(skill.confuse&&t.confuseLeft<=0)score+=24;
       if(skill.hits)score+=dmg*0.4;
-      if(skill.recoil)score-=dmg*skill.recoil*0.5;
+      if(trait(m)!==69&&skill.recoil)score-=dmg*skill.recoil*0.5;
       if(skill.drain)score+=dmg*skill.drain*0.35;
       if(skill.selfStage&&skill.selfStage.spe)score+=14;
       if(skill.requiresSleep&&t.status!=="sleep")score-=40;
     }
     for(const t of allies){
-      const dmg=calcDamage({...m,x:sim.x,y:sim.y,mana:sim.mana},t,skill,{expected:true}).dmg;
+      const dmg=projected({...m,x:sim.x,y:sim.y,mana:sim.mana},t,skill);
       score-=dmg*0.8;
       if(dmg>=t.hp)score-=100;
     }
