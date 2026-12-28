@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>포켓몬 그리드 카드 배틀 v2.2.1</title>
+<title>포켓몬 그리드 카드 배틀 v2.2.2</title>
 <meta name="description" content="16×20 전술 모드와 클래식 모드. 카드 3장을 예약하고 8개 체육관에 도전해 알을 부화시키자.">
 <meta property="og:title" content="포켓몬 그리드 카드 배틀">
 <meta property="og:description" content="카드 3장을 미리 골라 싸우는 그리드 배틀 팬 게임">
@@ -165,9 +165,9 @@ details.rules b{color:var(--ink)}
 .common-btn .cn{font-weight:900;font-size:14.5px}
 .common-btn .meta{font-size:11px;color:var(--sub)}
 .common-btn:disabled{opacity:.35;cursor:not-allowed}
-.common-btn.neon-blue{border-color:#4da3ff;background:linear-gradient(160deg,rgba(77,163,255,.34),rgba(20,50,95,.8));box-shadow:0 0 13px rgba(77,163,255,.7),inset 0 0 10px rgba(77,163,255,.3);color:#dff0ff}
+.actions .tool-btn.neon-blue,.common-btn.neon-blue{border-color:#4da3ff;background:linear-gradient(160deg,rgba(77,163,255,.34),rgba(20,50,95,.8));box-shadow:0 0 13px rgba(77,163,255,.7),inset 0 0 10px rgba(77,163,255,.3);color:#dff0ff}
 .common-btn.neon-blue .meta{color:#a9d4ff}
-.common-btn.neon-gray{border-color:#c3c9d4;background:linear-gradient(160deg,rgba(195,201,212,.32),rgba(62,66,74,.85));box-shadow:0 0 13px rgba(205,212,224,.6),inset 0 0 10px rgba(205,212,224,.28);color:#f2f4f8}
+.actions .tool-btn.neon-gray,.common-btn.neon-gray{border-color:#c3c9d4;background:linear-gradient(160deg,rgba(195,201,212,.32),rgba(62,66,74,.85));box-shadow:0 0 13px rgba(205,212,224,.6),inset 0 0 10px rgba(205,212,224,.28);color:#f2f4f8}
 .common-btn.neon-gray .meta{color:#cfd4de}
 .skill-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
 .skill-btn{border:2px solid var(--line);border-radius:13px;padding:9px 11px;text-align:left;position:relative;width:100%;background:var(--panel2)}
@@ -378,7 +378,7 @@ body.no-fx *{animation:none!important;transition:none!important}
 .fineHeading{justify-content:space-between}.actions button{flex:1}
 .fine .skill-btn{display:block;text-align:left;padding:10px;min-height:84px}
 .fine .skill-btn b{display:block;padding-right:44px;font-size:14px}.fine .skill-btn .desc{font-size:12px}
-.fine .slot{font-size:13px;overflow-wrap:anywhere}
+.fine .actions .tool-btn{white-space:nowrap;padding-inline:4px}.fine .slot{font-size:13px;overflow-wrap:anywhere}
 .aimInfo,.mapNote,.hint{font-size:13px;padding:8px 10px;color:var(--gold2);text-align:center;line-height:1.45}
 .aimInfo{background:#302335;border-radius:10px;margin-top:6px}.mapNote,.hint{color:var(--sub)}
 .aimBox{text-align:center;border:1px solid var(--line);border-radius:16px;padding:10px;background:var(--panel)}
@@ -414,6 +414,9 @@ body:not(.no-fx) .reveal{animation:riseEgg .55s both}}
 .fineBoard .sky.rain{background:linear-gradient(112deg,transparent 46%,#a2deff75 48% 49%,transparent 52%) 0 0/28px 40px;animation-duration:.43s}
 .fineBoard .sky.snow{background-size:35px 40px}
 @media(max-height:650px){.fine .board-col{position:relative;max-height:none;overflow:visible}}
+ 
+.cast-title{position:absolute;left:50%;z-index:24;pointer-events:none;display:flex;align-items:center;gap:8px;white-space:nowrap;transform:translateX(-50%);border:1px solid var(--tone);background:linear-gradient(110deg,#161424f5,#261d32f5);box-shadow:0 3px 12px #08051388;border-radius:20px;padding:4px 12px 4px 5px;color:white;font-size:clamp(14px,4vw,18px);font-weight:900;text-shadow:0 1px 3px #000}
+.cast-title span{font-size:11px;line-height:20px;border-radius:12px;padding:0 7px;background:var(--tone);color:var(--typeInk);text-shadow:none}
 </style>
 </head>
 <body>
@@ -1733,7 +1736,7 @@ function battleFine(){
    const sim=predict(sel);v=viewFor(sel);v.to=draft?predict(sel,list.concat(draft)):sim;
    const hits=mons.filter(b=>alive(b)&&b.id!==sel.id&&overlap(v.mask,b)).map(b=>(b.team===sel.team?'아군 ':'')+spOf(b).name+' '+overlap(v.mask,b)+'/4');
    info=(v.c?fineLabel(v.c)+' · ':'')+(v.mask.size?(hits.join(' · ')||'현재 범위에 대상 없음'):v.path?.length?'이동 '+v.path.length+'칸':'예약 후 PP '+sim.mana);
-   panel='<div class="fineHeading"><b>'+spOf(sel).name+'</b> 이동 '+sim.moveDist+'칸 · PP '+sim.mana+'<button class="tool-btn" id="undoBtn">되돌리기</button></div><div class="slots">'+[0,1,2].map((_,i)=>'<button class="slot '+(list[i]?'filled':'')+'" data-review="'+i+'" '+(!list[i]?'disabled':'')+'><small>'+(i+1)+'</small> '+(list[i]?fineLabel(list[i]):'비어 있음')+'</button>').join('')+'</div>';
+   panel='<div class="fineHeading"><b>'+spOf(sel).name+'</b> 이동 '+sim.moveDist+'칸 · PP '+sim.mana+'<button class="tool-btn" id="undoBtn">되돌리기</button></div><div class="slots">'+[0,1,2].map((_,i)=>'<button'+(list[i]?cardSlotAttrs(list[i]):' class="slot"')+' data-review="'+i+'" '+(!list[i]?'disabled':'')+'><small>'+(i+1)+'</small> '+(list[i]?fineLabel(list[i]):'비어 있음')+'</button>').join('')+'</div>';
    if(draft){
      const isMove=draft.kind==='move',point=!isMove&&aiming(v.s)==='point';
      panel+='<div class="aimBox"><b>'+(point?'보드에서 목표 칸 지정 · 사거리 14':isMove?'방향과 거리 선택':'방향 선택')+'</b>';
@@ -1743,10 +1746,10 @@ function battleFine(){
    }else if(list.length===3){
      panel+='<button class="big-btn" id="advancePlan">'+(next?spOf(next).name+' 계획으로 넘어가기':'라운드 실행')+'</button><p class="hint">슬롯을 누르면 예약한 범위를 다시 볼 수 있어.</p>';
    }else{
-     const btn=(c,name)=>'<button class="tool-btn" data-basic="'+c+'" '+(planValid(sel,{kind:c})?'disabled':'')+'>'+name+'</button>';
-     panel+='<div class="actions">'+btn('move','이동')+btn('guard','방어')+btn('charge','PP +20')+'</div><div class="skill-grid">'+sel.skills.map(id=>{
+     const btn=(c,name)=>'<button class="tool-btn '+(c==='charge'?'neon-blue':c==='guard'?'neon-gray':'')+'" data-basic="'+c+'" '+(planValid(sel,{kind:c})?'disabled':'')+'>'+name+'</button>';
+     panel+='<div class="actions">'+btn('move','이동')+btn('guard','방어')+btn('charge','PP 회복 +20')+'</div><div class="skill-grid">'+sel.skills.map(id=>{
        const s=SKILLS[id],err=planValid(sel,{kind:'skill',skillId:id});
-       return '<button class="skill-btn" data-fine="'+id+'" style="border-color:'+TYPE_COLOR[s.type]+'" '+(err?'disabled':'')+'><span class="cost">'+s.cost+' PP</span><b>'+s.name+'</b><div class="meta">'+TYPE_KO[s.type]+' · '+PATTERN_KO[s.pattern]+(s.power?' · '+s.power:'')+'</div><div class="desc">'+(err||s.desc)+'</div></button>';
+       return '<button class="skill-btn" data-fine="'+id+'" style="border-color:'+TYPE_COLOR[s.type]+';background:linear-gradient(160deg,'+TYPE_COLOR[s.type]+'33,var(--panel))" '+(err?'disabled':'')+'><span class="cost">'+s.cost+' PP</span><b>'+s.name+'</b><div class="meta">'+TYPE_KO[s.type]+' · '+PATTERN_KO[s.pattern]+(s.power?' · '+s.power:'')+'</div><div class="desc">'+(err||s.desc)+'</div></button>';
      }).join('')+'</div>';
    }
  }else{
@@ -1793,6 +1796,23 @@ function fineImpact(m,color,crit=false){
  fxLayer().append(el);
  const anim=el.animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:1},{transform:'translate(-50%,-50%) scale('+(crit?2:1.15)+')',opacity:0}],{duration:(crit?740:450)/speedMode});
  anim.onfinish=()=>el.remove();
+}
+function castTitle(m,s){
+ if(!speedMode)return;
+ const board=document.querySelector('.board-wrap');
+ if(!board)return;
+ board.querySelector('.cast-title')?.remove();
+ const title=document.createElement('div'),chip=document.createElement('span'),tone=TYPE_COLOR[s.type];
+ title.className='cast-title';
+ title.style[m.y<(tactical()?10:ROWS/2)?'bottom':'top']='6px';
+ title.style.setProperty('--tone',tone);
+ const rgb=parseInt(tone.slice(1),16);
+ title.style.setProperty('--typeInk',((rgb>>16)*299+((rgb>>8)&255)*587+(rgb&255)*114)>142000?'#111021':'white');
+ chip.textContent=TYPE_KO[s.type];
+ title.append(chip,s.name);
+ board.append(title);
+ if(!fxReduced())title.animate([{opacity:.55,transform:'translateX(-50%) scale(.87)'},{opacity:1,transform:'translateX(-50%) scale(1.05)'},{transform:'translateX(-50%) scale(1)'}],{duration:145/speedMode,easing:'ease-out'});
+ setTimeout(()=>title.remove(),880/speedMode);
 }
 function fineCast(m,s,mask){
  if(!speedMode||fxReduced()||!fxLayer())return;
@@ -1894,7 +1914,7 @@ function renderHome(){
   const g=GYMS[save.gym];
   app.innerHTML=
     "<h1>포켓몬 <span class=\"accent\">그리드 카드 배틀</span></h1>"
-    +'<div class="lengths"><b>v2.2.1</b><button class="tool-btn '+(fineMode()?'on':'')+'" data-mode="fine">16×20 전술</button><button class="tool-btn '+(!fineMode()?'on':'')+'" data-mode="classic">4×5 클래식</button></div>'
+    +'<div class="lengths"><b>v2.2.2</b><button class="tool-btn '+(fineMode()?'on':'')+'" data-mode="fine">16×20 전술</button><button class="tool-btn '+(!fineMode()?'on':'')+'" data-mode="classic">4×5 클래식</button></div>'
     +toolbarHTML()+gymStripHTML()
     +(has
       ?'<div class="home-hero"><p class="big">'+(save.cleared?"챔피언 등극!":"다음 체육관 — "+g.leader+" ("+TYPE_KO[g.type]+")")+"</p>"
@@ -3609,6 +3629,7 @@ async function executeSkill(m,card,confusedNow){
     let nx=m.x,ny=m.y;
     do{nx=Math.floor(Math.random()*(tactical()?15:COLS));ny=Math.floor(Math.random()*(tactical()?19:ROWS));}while(nx===m.x&&ny===m.y);
     floatText(m.x,m.y,"순간이동!","info");
+    castTitle(m,skill);
     spawnTypeFX([{x:m.x,y:m.y}],"Psychic",{px:9});
     await wait(330);
     moveMonTo(m,nx,ny,[{x:nx,y:ny}]);
@@ -3642,6 +3663,7 @@ async function executeSkill(m,card,confusedNow){
       if(skill.allyCritBoost){ally.critBoost=true;log(spOf(ally).name+" 급소에 맞기 쉬워졌다!");floatText(ally.x,ally.y,"급소 상승","info");}
     }
     renderBattle();
+    castTitle(m,skill);
     spawnTypeFX([{x:m.x,y:m.y}].concat(ally?[{x:ally.x,y:ally.y}]:[]),skill.type,{px:9});
     await wait(560);return;
   }
@@ -3765,6 +3787,7 @@ async function executeSkill(m,card,confusedNow){
       if(ny!==m.y){moveMonTo(m,m.x,ny,[{x:m.x,y:ny}]);log(sp.name+" 뒤로 빠졌다.");}
     }
     renderBattle();
+    castTitle(m,skill);
     spawnTypeFX([{x:m.x,y:m.y}],skill.type,{px:9});
     if(skill.guardSelf)spawnShieldFX(m);
     await wait(560);return;
@@ -3781,6 +3804,7 @@ async function executeSkill(m,card,confusedNow){
   const cells=mask?expandMask(mask):patternCells(skill,cx,cy,m.team);
   if(mask)lastCast=cells;
   flashCells=cells;flashColor=TYPE_COLOR[skill.type];renderBattle();
+  castTitle(m,skill);
   if(mask)fineCast(m,skill,mask);else castFX(m,skill,cells);
   await wait(speedMode&&!fxReduced()&&(skill.power||skill.fixedDmg||skill.fracDmg||skill.endeavor||skill.finalGambit)?(mask?425:470):780);
   if(skill.terrainKind){
