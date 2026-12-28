@@ -181,7 +181,7 @@ details.rules b{color:var(--ink)}
 .mini-pattern{display:grid;grid-template-columns:repeat(4,9px);grid-template-rows:repeat(5,9px);gap:1.5px;margin:6px 0 1px}
 .mini-pattern i{border-radius:2px;background:rgba(255,255,255,.10)}
 .mini-pattern i.self{background:#fff;border-radius:50%}
-.speed-row{display:flex;gap:7px;margin:10px 0}
+.speed-row{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
 .speed-row button{flex:1}
 .log-box{background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:14px;max-height:250px;overflow-y:auto}
 .log-box h4{margin:0 0 8px;font-size:13px;color:var(--gold2)}
@@ -351,6 +351,20 @@ details.rules b{color:var(--ink)}
   .log-box{max-height:190px;margin-top:10px}
 }
 body.no-fx *{animation:none!important;transition:none!important}
+/* Keep the original pixel art crisp and facing the correct direction. */
+.tok .sprite{image-rendering:pixelated}
+.tok .sprite-wrap::before{content:"";position:absolute;inset:80% 13% 1%;background:radial-gradient(ellipse,#120919b0,transparent 70%);pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.no-fx) #tokens:not(.instant) .tok:not(.dead):not(.acting) .sprite{animation:floatIdle 2.3s ease-in-out infinite}
+ #tokens .tok:nth-child(even) .sprite{animation-delay:-1.1s}
+}
+@keyframes floatIdle{50%{translate:0 -4%}}
+.pool-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.lab-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:18px;max-width:790px;margin:12px auto;line-height:1.55}
+.lab-panel select,.lab-panel input{display:block;width:100%;color:var(--ink);background:var(--panel);padding:10px;border:1px solid var(--line);border-radius:9px;font-size:16px;margin-bottom:8px}
+.lab-panel small{color:var(--sub)}#labInfo{border:1px solid var(--line);padding:12px;border-radius:12px;background:var(--panel)}#labInfo p{margin:5px 0}#labInfo strong{color:var(--gold)}
+#labMap{width:100%;max-width:390px;justify-self:center;border-radius:12px;cursor:crosshair}
+@media(max-width:600px){.lab-panel{grid-template-columns:1fr;font-size:13px;gap:8px}.lab-panel p{margin:4px 0}#labMap{max-width:280px}}
 </style>
 </head>
 <body>
@@ -381,43 +395,77 @@ Dark:{Fighting:.5,Psychic:2,Ghost:2,Dark:.5,Fairy:.5},
 Steel:{Fire:.5,Water:.5,Electric:.5,Ice:2,Rock:2,Steel:.5,Fairy:2},
 Fairy:{Fire:.5,Fighting:2,Poison:.5,Dragon:2,Dark:2,Steel:.5}};
 function typeEff(atkType,defTypes){let m=1;for(const t of defTypes){const row=CHART[atkType]||{};if(row[t]!==undefined)m*=row[t];}return m;}
-const PATTERN_KO={row:"행 전체",column:"열 전체",around:"주변 1칸",cross:"십자",x:"X자",i:"I모양",h:"H모양",
-  rowBand:"행 주변 1칸",up3:"전방 직선",down3:"후방 부채꼴",diamond:"마름모",checker:"체크무늬",
-  fan:"부채꼴",z:"Z모양",n:"N모양",t:"T모양",self:"자기",ally:"아군"};
-function inBoard(x,y){return x>=0&&x<COLS&&y>=0&&y<ROWS;}
-/* 방향 패턴 오프셋은 내 진영 기준(전방=위쪽). 상대가 쓰면 180도 회전해 전방이 아래쪽이 된다.
-   대상 지정 패턴은 전부 최소 4칸 템플릿이다 (자기/아군 제외). */
+// Offsets use the player's view. Rotate by 180 degrees for the opposite side.
+const PATTERN_KO={"self":"자기","ally":"아군","lash":"채찍","lob":"곡사탄","mist":"분말구름","ring":"회전","flame":"화염분사","wing":"날개칼날","cut":"가로베기","beam":"관통포","jet":"선제돌파","tide":"밀려오는파도","bolt":"낙뢰","arc":"전류고리","voice":"음파","orb":"구체폭발","ray":"광선","gaze":"시선","nova":"섬광","fist":"정권","trip":"하단휩쓸기","throw":"잡아던지기","focus":"염력집중","returnPath":"왕복궤도","club":"내려치기","quake":"지반진동","trap":"진입로봉쇄","grip":"붙잡기","rain":"낙석","pulse":"파동","blast":"폭심","spike":"솟구침","ambush":"기습","pierce":"관통찌르기","dive":"급강하","rush":"돌파","slice":"대각참","tail":"꼬리휩쓸기","pounce":"덮치기","fall":"낙하","burst":"연사","pack":"포위","slam":"압박","chop":"교차베기","spray":"물보라","bite":"물기","storm":"광역폭풍","whisper":"속삭임","kiss":"접촉","slap":"연타","tunnel":"지하급습","meteor":"유성낙하","net":"그물","spark":"전기불꽃","fieldWave":"지면확산","breeze":"돌풍","star":"별모양","vortex":"소용돌이","root":"뿌리확산","ram":"박치기","dart":"투척","kick":"발차기","field":"영역전개"};
 const PATTERN_OFFSETS={
-  around:[[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[-1,1],[0,1],[1,1]],
-  h:[[-1,-1],[-1,0],[-1,1],[1,-1],[1,0],[1,1],[0,0]],
-  i:[[0,-2],[0,-1],[0,0],[0,1]],
-  up3:[[0,-1],[0,-2],[0,-3],[0,-4]],
-  down3:[[-1,1],[0,1],[1,1],[0,2],[0,3]],
-  fan:[[0,-1],[-1,-2],[0,-2],[1,-2],[-1,-3],[0,-3],[1,-3]],
-  z:[[-1,-1],[0,-1],[1,-1],[0,0],[-1,1],[0,1],[1,1]],
-  n:[[-1,-1],[-1,0],[-1,1],[0,0],[1,-1],[1,0],[1,1]],
-  t:[[-1,-2],[0,-2],[1,-2],[0,-1],[0,0],[0,1]]
+"lash":[[0,-1],[-1,-2],[0,-2],[1,-2],[-1,-3],[0,-3],[1,-3],[0,0]],
+"lob":[[0,-2],[-1,-3],[0,-3],[1,-3],[0,-4]],
+"mist":[[-1,-1],[0,-1],[1,-1],[-1,-2],[0,-2],[1,-2],[0,0]],
+"ring":[[-1,0],[1,0],[-1,-1],[0,-1],[1,-1],[-1,1],[0,1],[1,1],[0,0]],
+"flame":[[0,-1],[0,-2],[-1,-3],[0,-3],[1,-3],[-1,-4],[0,-4],[1,-4],[0,0]],
+"wing":[[-1,0],[1,0],[-1,-1],[0,-1],[1,-1],[-1,-2],[1,-2],[-1,-3],[1,-3],[0,0]],
+"cut":[[-1,0],[1,0],[-1,-1],[0,-1],[1,-1],[0,-2],[0,0]],
+"beam":[[0,-4],[0,-3],[0,-2],[0,-1],[0,0]],
+"jet":[[-1,-1],[0,-1],[1,-1],[0,-2],[0,-3],[0,0]],
+"tide":[[-2,-1],[-1,-1],[0,-1],[1,-1],[2,-1],[-2,-2],[-1,-2],[0,-2],[1,-2],[2,-2],[-2,-3],[-1,-3],[0,-3],[1,-3],[2,-3],[0,0]],
+"bolt":[[0,-1],[0,-2],[0,-3],[-1,-4],[0,-4],[1,-4],[0,0]],
+"arc":[[-1,0],[1,0],[-1,-1],[0,-1],[1,-1],[0,-2],[0,-3],[-1,1],[0,1],[1,1]],
+"voice":[[-1,-1],[0,-1],[1,-1],[-1,-2],[0,-2],[1,-2],[-2,-3],[-1,-3],[0,-3],[1,-3],[2,-3],[0,0]],
+"orb":[[0,-1],[0,-2],[-1,-3],[0,-3],[1,-3],[0,-4]],
+"ray":[[0,0],[0,-1],[0,-2],[0,-3],[0,-4]],
+"gaze":[[-1,-1],[0,-1],[1,-1],[0,-2],[0,-3],[0,0]],
+"nova":[[-2,0],[-1,0],[0,0],[1,0],[2,0],[-1,-1],[0,-1],[1,-1],[0,-2],[-1,1],[0,1],[1,1],[0,2]],
+"fist":[[-1,-1],[0,-1],[1,-1],[0,-2],[0,0]],
+"trip":[[-1,0],[1,0],[-1,-1],[0,-1],[1,-1],[-1,1],[0,1],[1,1],[0,0]],
+"throw":[[-1,0],[1,0],[0,-1],[0,0]],
+"focus":[[-1,-2],[0,-2],[1,-2],[-1,-3],[0,-3],[1,-3]],
+"returnPath":[[-2,0],[-1,0],[0,0],[1,0],[2,0],[-1,-1],[1,-1],[-1,-2],[1,-2],[0,-3],[0,-4]],
+"club":[[-1,-1],[0,-1],[1,-1],[0,-2],[0,0]],
+"quake":[[-2,0],[-1,0],[0,0],[1,0],[2,0],[-2,-1],[-1,-1],[0,-1],[1,-1],[2,-1],[-1,-2],[0,-2],[1,-2],[0,-3],[-1,1],[0,1],[1,1],[0,2]],
+"trap":[[-1,-2],[0,-2],[1,-2],[-2,-3],[-1,-3],[0,-3],[1,-3],[2,-3]],
+"grip":[[-1,0],[1,0],[-1,-1],[0,-1],[1,-1],[-1,1],[0,1],[1,1],[0,0]],
+"rain":[[-1,-2],[0,-2],[1,-2],[-1,-3],[0,-3],[1,-3],[-1,-4],[0,-4],[1,-4]],
+"pulse":[[0,-1],[-1,-2],[0,-2],[1,-2],[-1,-3],[0,-3],[1,-3],[0,-4],[0,0]],
+"blast":[[-1,0],[1,0],[-1,-1],[0,-1],[1,-1],[-1,1],[0,1],[1,1],[0,0]],
+"spike":[[0,-1],[0,-2],[-1,-3],[0,-3],[1,-3],[0,-4]],
+"ambush":[[-1,0],[1,0],[-1,-1],[0,-1],[1,-1],[0,-2],[-1,1],[0,1],[1,1],[0,0]],
+"pierce":[[0,-1],[0,-2],[0,-3],[0,0]],
+"dive":[[-1,-1],[1,-1],[-1,-2],[1,-2],[-1,-3],[0,-3],[1,-3],[0,-4]],
+"rush":[[-1,-1],[0,-1],[1,-1],[0,-2],[0,-3],[0,0]],
+"slice":[[-1,-1],[1,-1],[-1,-2],[1,-2],[-2,-3],[2,-3],[0,0]],
+"tail":[[-2,0],[-1,0],[0,0],[1,0],[2,0],[-1,-1],[0,-1],[1,-1],[-1,1],[0,1],[1,1]],
+"pounce":[[-1,-1],[0,-1],[1,-1],[-1,-2],[0,-2],[1,-2],[0,0]],
+"fall":[[-1,-2],[0,-2],[1,-2],[-2,-3],[-1,-3],[0,-3],[1,-3],[2,-3]],
+"burst":[[0,-1],[0,-2],[0,-3],[-1,-4],[0,-4],[1,-4],[0,0]],
+"pack":[[-1,0],[1,0],[-1,-1],[0,-1],[1,-1],[-1,-2],[1,-2],[-1,1],[0,1],[1,1]],
+"slam":[[-1,0],[1,0],[-1,-1],[0,-1],[1,-1],[-1,1],[0,1],[1,1],[0,0]],
+"chop":[[-1,0],[1,0],[-1,-1],[0,-1],[1,-1],[-1,-2],[1,-2],[0,0]],
+"spray":[[0,-1],[-1,-2],[0,-2],[1,-2],[-1,-3],[0,-3],[1,-3],[0,0]],
+"bite":[[-1,0],[1,0],[-1,-1],[0,-1],[1,-1],[-1,1],[0,1],[1,1],[0,0]],
+"storm":[[0,-1],[-1,-2],[0,-2],[1,-2],[-2,-3],[-1,-3],[0,-3],[1,-3],[2,-3],[-2,-4],[-1,-4],[0,-4],[1,-4],[2,-4]],
+"whisper":[[-1,0],[1,0],[-1,-1],[0,-1],[1,-1],[0,-2],[0,0]],
+"kiss":[[-1,0],[1,0],[-1,-1],[0,-1],[1,-1],[-1,1],[0,1],[1,1],[0,0]],
+"slap":[[-1,0],[1,0],[-1,-1],[0,-1],[1,-1],[-1,1],[0,1],[1,1],[0,0]],
+"tunnel":[[0,-2],[-1,-3],[0,-3],[1,-3],[0,-4]],
+"meteor":[[-1,-2],[0,-2],[1,-2],[-2,-3],[-1,-3],[0,-3],[1,-3],[2,-3],[-1,-4],[0,-4],[1,-4]],
+"net":[[-1,-1],[0,-1],[1,-1],[-1,-2],[0,-2],[1,-2],[-1,-3],[0,-3],[1,-3]],
+"spark":[[-1,0],[1,0],[-1,-1],[0,-1],[1,-1],[0,-2],[0,0]],
+"fieldWave":[[-2,0],[-1,0],[0,0],[1,0],[2,0],[-1,-1],[0,-1],[1,-1],[-1,-2],[0,-2],[1,-2],[-1,1],[0,1],[1,1],[0,2]],
+"breeze":[[0,-1],[-1,-2],[0,-2],[1,-2],[-2,-3],[-1,-3],[0,-3],[1,-3],[2,-3],[0,0]],
+"star":[[-1,0],[1,0],[-1,-1],[0,-1],[1,-1],[-1,-2],[1,-2],[-1,-3],[1,-3],[0,-4],[-1,1],[0,1],[1,1],[0,2]],
+"vortex":[[-1,-2],[0,-2],[1,-2],[-1,-3],[0,-3],[1,-3],[0,-4]],
+"root":[[-1,-1],[0,-1],[1,-1],[0,-2],[-1,-3],[0,-3],[1,-3],[0,-4]],
+"ram":[[0,-1],[0,-2],[0,0]],
+"dart":[[0,-1],[0,-2],[0,-3],[0,-4],[0,0]],
+"kick":[[-1,0],[1,0],[-1,-1],[0,-1],[1,-1],[0,-2],[0,0]],
+"field":[[-1,0],[0,0],[1,0],[-1,-1],[0,-1],[1,-1],[-1,1],[0,1],[1,1]]
 };
+function inBoard(x,y){return x>=0&&x<COLS&&y>=0&&y<ROWS;}
 function patternCells(skill,x,y,team){
-  const out=[];const seen=new Set();
-  const add=(cx,cy)=>{if(inBoard(cx,cy)&&!seen.has(cx+","+cy)){seen.add(cx+","+cy);out.push({x:cx,y:cy});}};
-  const pat=skill.pattern;
-  if(pat==="row"){for(let cx=0;cx<COLS;cx++)add(cx,y);}
-  else if(pat==="column"){for(let cy=0;cy<ROWS;cy++)add(x,cy);}
-  else if(pat==="cross"){for(let cx=0;cx<COLS;cx++)add(cx,y);for(let cy=0;cy<ROWS;cy++)add(x,cy);}
-  else if(pat==="x"){for(let d=-4;d<=4;d++){add(x+d,y+d);add(x+d,y-d);}}
-  else if(pat==="rowBand"){for(let cy=y-1;cy<=y+1;cy++)for(let cx=0;cx<COLS;cx++)add(cx,cy);}
-  else if(pat==="diamond"){for(let dx=-2;dx<=2;dx++)for(let dy=-2;dy<=2;dy++){const m=Math.abs(dx)+Math.abs(dy);if(m>=1&&m<=2)add(x+dx,y+dy);}}
-  else if(pat==="checker"){ /* 체크무늬: 내 칸과 반대 색 칸 전부 (10칸) */
-    for(let cy=0;cy<ROWS;cy++)for(let cx=0;cx<COLS;cx++)if((cx+cy)%2!==(x+y)%2)add(cx,cy);
-  }
-  else if(PATTERN_OFFSETS[pat]){
-    const flip=team==="enemy"?-1:1;
-    for(const o of PATTERN_OFFSETS[pat])add(x+o[0]*flip,y+o[1]*flip);
-  }
-  return out;
+  const sign=team==="enemy"?-1:1;
+  return (PATTERN_OFFSETS[skill.pattern]||[]).map(([dx,dy])=>({x:x+sign*dx,y:y+sign*dy})).filter(c=>inBoard(c.x,c.y));
 }
-function manaOf(skill){return Math.max(5,Math.round(46-1.2*skill.pp));}
+function manaOf(skill){return skill.cost;}
 /* 기술: 위력·PP·우선도는 본가 수치, 패턴은 위력·PP 비용에 맞춰 배정 (넓을수록 약하고 싸게) */
 const SKILLS={
 vineWhip:{name:"덩굴채찍",type:"Grass",cat:"phys",power:45,pp:25,pattern:"fan",pull:2,desc:"맞은 상대를 내 쪽으로 당긴다."},
@@ -495,36 +543,448 @@ megahorn:{name:"메가혼",type:"Bug",cat:"phys",power:120,pp:10,pattern:"up3",d
 /* 배우는 기술 데이터: 쇼다운 learnset + 본가 수치 (한글 이름은 PokeAPI). 패턴은 위력·PP 기준 자동 배정, 기본 세트 기술은 위 SKILLS의 수제 정의를 쓴다. */
 const GEN_SKILLS={"absorb":["흡수","Grass","spec",20,25,"diamond","준 피해의 절반을 회복한다.",{"drain":0.5,"en":"Absorb"}],"acidspray":["애시드봄","Poison","spec",40,20,"rowBand","상대 특수방어 -2 랭크.",{"foeStage":{"spd":-2},"foeStageChance":1,"en":"Acid Spray"}],"acrobatics":["애크러뱃","Flying","phys",55,15,"around","주변 1칸 범위를 공격한다.",{"en":"Acrobatics"}],"aerialace":["제비반환","Flying","phys",60,20,"around","주변 1칸 범위를 공격한다.",{"en":"Aerial Ace"}],"aircutter":["에어커터","Flying","spec",60,25,"rowBand","급소에 맞기 쉽다 (1/8).",{"critRatio":1,"en":"Air Cutter"}],"alluringvoice":["매혹의보이스","Fairy","spec",80,10,"column","열 전체 범위를 공격한다.",{"en":"Alluring Voice"}],"amnesia":["망각술","Psychic","status",0,20,"self","특수방어 +2 랭크.",{"stage":{"spd":2},"en":"Amnesia"}],"ancientpower":["원시의힘","Rock","spec",60,5,"around","10% 확률로 자신 공격 +1·방어 +1·특수공격 +1·특수방어 +1·스피드 +1 랭크. 이동 거리 +1 (2라운드).",{"selfStage":{"atk":1,"def":1,"spa":1,"spd":1,"spe":1},"selfStageChance":0.1,"speedUp":true,"en":"Ancient Power"}],"aquatail":["아쿠아테일","Water","phys",90,10,"x","X자 범위를 공격한다.",{"en":"Aqua Tail"}],"assurance":["승부굳히기","Dark","phys",60,10,"around","주변 1칸 범위를 공격한다.",{"en":"Assurance"}],"astonish":["놀래키기","Ghost","phys",30,15,"diamond","30% 확률로 풀죽음.",{"flinch":0.3,"en":"Astonish"}],"aurasphere":["파동탄","Fighting","spec",80,20,"h","H모양 범위를 공격한다.",{"en":"Aura Sphere"}],"autotomize":["바디퍼지","Steel","status",0,15,"self","스피드 +2 랭크. 이동 거리 +1 (2라운드).",{"stage":{"spe":2},"speedUp":true,"en":"Autotomize"}],"avalanche":["눈사태","Ice","phys",60,10,"around","주변 1칸 범위를 공격한다.",{"pri":-4,"en":"Avalanche"}],"babydolleyes":["초롱초롱눈동자","Fairy","status",0,30,"rowBand","상대 공격 -1 랭크.",{"pri":1,"foeStage":{"atk":-1},"en":"Baby-Doll Eyes"}],"barrage":["구슬던지기","Normal","phys",15,20,"row","행 전체 범위를 공격한다.",{"hits":3,"en":"Barrage"}],"barrier":["배리어","Psychic","status",0,20,"self","방어 +2 랭크.",{"stage":{"def":2},"en":"Barrier"}],"beatup":["집단구타","Dark","phys",60,10,"around","주변 1칸 범위를 공격한다.",{"en":"Beat Up"}],"belch":["트림","Poison","spec",120,10,"down3","아래 3칸 범위를 공격한다.",{"en":"Belch"}],"bellydrum":["배북","Normal","status",0,10,"self","체력 절반을 잃고 공격 랭크를 최대로 올린다.",{"bellyDrum":true,"en":"Belly Drum"}],"bite":["물기","Dark","phys",60,25,"diamond","30% 확률로 풀죽음.",{"flinch":0.3,"en":"Bite"}],"blastburn":["블라스트번","Fire","spec",150,5,"up3","반동 턴 없이 바로 쓴다.",{"en":"Blast Burn"}],"blazekick":["블레이즈킥","Fire","phys",85,10,"x","10% 확률로 화상. 급소에 맞기 쉽다 (1/8).",{"critRatio":1,"status":{"kind":"burn","chance":0.1},"en":"Blaze Kick"}],"blizzard":["눈보라","Ice","spec",110,5,"around","10% 확률로 얼음.",{"status":{"kind":"freeze","chance":0.1},"en":"Blizzard"}],"bodypress":["바디프레스","Fighting","phys",80,10,"h","방어 능력치로 공격한다.",{"useDef":true,"en":"Body Press"}],"bodyslam":["누르기","Normal","phys",85,15,"x","30% 확률로 마비.",{"status":{"kind":"para","chance":0.3},"en":"Body Slam"}],"bonerush":["본러시","Ground","phys",25,10,"row","행 전체 범위를 공격한다.",{"hits":3,"en":"Bone Rush"}],"bounce":["뛰어오르기","Flying","phys",85,5,"h","30% 확률로 마비. 모으는 턴 없이 바로 나간다.",{"status":{"kind":"para","chance":0.3},"en":"Bounce"}],"breakingswipe":["와이드브레이커","Dragon","phys",60,15,"rowBand","상대 공격 -1 랭크.",{"foeStage":{"atk":-1},"foeStageChance":1,"en":"Breaking Swipe"}],"brickbreak":["깨뜨리다","Fighting","phys",75,15,"around","상대 장막을 깨뜨린다.",{"breakScreens":true,"en":"Brick Break"}],"brine":["소금물","Water","spec",65,10,"around","상대 체력이 절반 이하이면 위력 2배.",{"condMult":"targetHalf","en":"Brine"}],"brutalswing":["세차게휘두르기","Dark","phys",60,20,"rowBand","행 주변 1칸 범위를 공격한다.",{"en":"Brutal Swing"}],"bubble":["거품","Water","spec",40,30,"rowBand","10% 확률로 상대 스피드 -1 랭크.",{"foeStage":{"spe":-1},"foeStageChance":0.1,"en":"Bubble"}],"bubblebeam":["거품광선","Water","spec",65,20,"cross","10% 확률로 상대 스피드 -1 랭크.",{"foeStage":{"spe":-1},"foeStageChance":0.1,"en":"Bubble Beam"}],"bulldoze":["땅고르기","Ground","phys",60,20,"rowBand","상대 스피드 -1 랭크.",{"foeStage":{"spe":-1},"foeStageChance":1,"en":"Bulldoze"}],"bulletseed":["씨기관총","Grass","phys",25,30,"cross","십자 범위를 공격한다.",{"hits":3,"en":"Bullet Seed"}],"burningjealousy":["질투의불꽃","Fire","spec",70,5,"diamond","마름모 범위를 공격한다.",{"en":"Burning Jealousy"}],"burnup":["불사르기","Fire","spec",130,5,"i","I모양 범위를 공격한다.",{"en":"Burn Up"}],"calmmind":["명상","Psychic","status",0,20,"self","특수공격 +1·특수방어 +1 랭크.",{"stage":{"spa":1,"spd":1},"en":"Calm Mind"}],"captivate":["유혹","Normal","status",0,20,"h","상대 특수공격 -2 랭크.",{"foeStage":{"spa":-2},"en":"Captivate"}],"charge":["충전","Electric","status",0,20,"self","특수방어 +1 랭크.",{"stage":{"spd":1},"en":"Charge"}],"chargebeam":["차지빔","Electric","spec",50,10,"around","70% 확률로 자신 특수공격 +1 랭크.",{"selfStage":{"spa":1},"selfStageChance":0.7,"en":"Charge Beam"}],"charm":["애교부리기","Fairy","status",0,20,"h","상대 공격 -2 랭크.",{"foeStage":{"atk":-2},"en":"Charm"}],"chillingwater":["찬물끼얹기","Water","spec",50,20,"around","상대 공격 -1 랭크.",{"foeStage":{"atk":-1},"foeStageChance":1,"en":"Chilling Water"}],"chipaway":["야금야금","Normal","phys",70,20,"around","상대 방어 랭크 상승을 무시한다.",{"ignoreDefStage":true,"en":"Chip Away"}],"clearsmog":["클리어스모그","Poison","spec",50,15,"around","맞은 상대 랭크 변화를 없앤다.",{"resetTarget":true,"en":"Clear Smog"}],"closecombat":["인파이트","Fighting","phys",120,5,"i","자신 방어 -1·특수방어 -1 랭크.",{"selfStage":{"def":-1,"spd":-1},"selfStageChance":1,"en":"Close Combat"}],"coaching":["코칭","Fighting","status",0,10,"ally","아군 공격 +1·방어 +1 랭크.",{"allyStage":{"atk":1,"def":1},"en":"Coaching"}],"confide":["비밀이야기","Normal","status",0,20,"diamond","상대 특수공격 -1 랭크.",{"foeStage":{"spa":-1},"en":"Confide"}],"confusion":["염동력","Psychic","spec",50,25,"diamond","10% 확률로 혼란.",{"confuseChance":0.1,"en":"Confusion"}],"constrict":["휘감기","Normal","phys",10,35,"diamond","10% 확률로 상대 스피드 -1 랭크.",{"foeStage":{"spe":-1},"foeStageChance":0.1,"en":"Constrict"}],"cosmicpower":["코스믹파워","Psychic","status",0,20,"self","방어 +1·특수방어 +1 랭크.",{"stage":{"def":1,"spd":1},"en":"Cosmic Power"}],"covet":["탐내다","Normal","phys",60,25,"around","주변 1칸 범위를 공격한다.",{"en":"Covet"}],"crosschop":["크로스촙","Fighting","phys",100,5,"column","급소에 맞기 쉽다 (1/8).",{"critRatio":1,"en":"Cross Chop"}],"crunch":["깨물어부수기","Dark","phys",80,15,"x","20% 확률로 상대 방어 -1 랭크.",{"foeStage":{"def":-1},"foeStageChance":0.2,"en":"Crunch"}],"curse":["저주","Ghost","status",0,10,"up3","저주를 걸어 라운드마다 최대 체력 1/4 피해. 고스트가 아니면 공격·방어 +1, 스피드 -1.",{"curse":true,"en":"Curse"}],"cut":["풀베기","Normal","phys",50,30,"diamond","마름모 범위를 공격한다.",{"en":"Cut"}],"darkestlariat":["DD래리어트","Dark","phys",85,10,"h","상대 방어 랭크 상승을 무시한다.",{"ignoreDefStage":true,"en":"Darkest Lariat"}],"darkpulse":["악의파동","Dark","spec",80,15,"x","20% 확률로 풀죽음.",{"flinch":0.2,"en":"Dark Pulse"}],"defensecurl":["웅크리기","Normal","status",0,40,"self","방어 +1 랭크.",{"stage":{"def":1},"en":"Defense Curl"}],"defog":["안개제거","Flying","status",0,15,"self","함정·필드·장막을 모두 걷어낸다.",{"clearField":true,"en":"Defog"}],"detect":["판별","Fighting","status",0,5,"self","이번 슬롯 피해를 받지 않는다.",{"pri":4,"guardSelf":true,"en":"Detect"}],"dig":["구멍파기","Ground","phys",80,10,"column","모으는 턴 없이 바로 나간다.",{"en":"Dig"}],"disarmingvoice":["차밍보이스","Fairy","spec",40,15,"rowBand","행 주변 1칸 범위를 공격한다.",{"en":"Disarming Voice"}],"discharge":["방전","Electric","spec",80,15,"diamond","30% 확률로 마비.",{"status":{"kind":"para","chance":0.3},"en":"Discharge"}],"dive":["다이빙","Water","phys",80,10,"x","모으는 턴 없이 바로 나간다.",{"en":"Dive"}],"doubleedge":["이판사판태클","Normal","phys",120,15,"down3","준 피해의 1/3 반동.",{"recoil":0.33,"en":"Double-Edge"}],"doublehit":["더블어택","Normal","phys",35,10,"row","행 전체 범위를 공격한다.",{"hits":2,"en":"Double Hit"}],"doubleslap":["연속뺨치기","Normal","phys",15,10,"cross","십자 범위를 공격한다.",{"hits":3,"en":"Double Slap"}],"dracometeor":["용성군","Dragon","spec",130,5,"up3","자신 특수공격 -2 랭크.",{"selfStage":{"spa":-2},"selfStageChance":1,"en":"Draco Meteor"}],"dragonbreath":["용의숨결","Dragon","spec",60,20,"around","30% 확률로 마비.",{"status":{"kind":"para","chance":0.3},"en":"Dragon Breath"}],"dragoncheer":["드래곤옐","Dragon","status",0,15,"ally","아군이 급소에 맞기 쉬워진다.",{"allyCritBoost":true,"en":"Dragon Cheer"}],"dragonrage":["용의분노","Dragon","spec",0,10,"up3","고정 40 피해.",{"fixedDmg":40,"en":"Dragon Rage"}],"dragontail":["드래곤테일","Dragon","phys",60,10,"around","맞은 상대를 바깥쪽으로 2칸 던진다. 벽에 부딪히면 충돌 피해.",{"pri":-6,"throwAway":2,"en":"Dragon Tail"}],"drainingkiss":["드레인키스","Fairy","spec",50,10,"diamond","준 피해의 3/4을 회복한다.",{"drain":0.75,"en":"Draining Kiss"}],"drainpunch":["드레인펀치","Fighting","phys",75,10,"around","준 피해의 절반을 회복한다.",{"drain":0.5,"en":"Drain Punch"}],"dreameater":["꿈먹기","Psychic","spec",100,15,"column","준 피해의 절반을 회복한다. 잠든 상대에게만 맞는다.",{"drain":0.5,"requiresSleep":true,"en":"Dream Eater"}],"drillrun":["드릴라이너","Ground","phys",80,10,"column","급소에 맞기 쉽다 (1/8).",{"critRatio":1,"en":"Drill Run"}],"dualchop":["더블촙","Dragon","phys",40,15,"row","행 전체 범위를 공격한다.",{"hits":2,"en":"Dual Chop"}],"dualwingbeat":["더블윙","Flying","phys",40,10,"cross","십자 범위를 공격한다.",{"hits":2,"en":"Dual Wingbeat"}],"earthpower":["대지의힘","Ground","spec",90,10,"x","10% 확률로 상대 특수방어 -1 랭크.",{"foeStage":{"spd":-1},"foeStageChance":0.1,"en":"Earth Power"}],"echoedvoice":["에코보이스","Normal","spec",40,15,"rowBand","행 주변 1칸 범위를 공격한다.",{"en":"Echoed Voice"}],"eerieimpulse":["괴전파","Electric","status",0,15,"h","상대 특수공격 -2 랭크.",{"foeStage":{"spa":-2},"en":"Eerie Impulse"}],"eggbomb":["알폭탄","Normal","phys",100,10,"up3","위 3칸 범위를 공격한다.",{"en":"Egg Bomb"}],"electroball":["일렉트릭볼","Electric","spec",80,10,"x","X자 범위를 공격한다.",{"en":"Electro Ball"}],"electroweb":["일렉트릭네트","Electric","spec",55,15,"rowBand","상대 스피드 -1 랭크.",{"foeStage":{"spe":-1},"foeStageChance":1,"en":"Electroweb"}],"ember":["불꽃세례","Fire","spec",40,25,"diamond","10% 확률로 화상.",{"status":{"kind":"burn","chance":0.1},"en":"Ember"}],"endeavor":["죽기살기","Normal","phys",0,5,"checker","상대 체력을 자기 체력과 같게 만든다.",{"endeavor":true,"en":"Endeavor"}],"endure":["버티기","Normal","status",0,10,"self","이번 슬롯 체력 1로 버틴다.",{"pri":4,"endure":true,"en":"Endure"}],"energyball":["에너지볼","Grass","spec",90,10,"x","10% 확률로 상대 특수방어 -1 랭크.",{"foeStage":{"spd":-1},"foeStageChance":0.1,"en":"Energy Ball"}],"expandingforce":["와이드포스","Psychic","spec",80,10,"column","열 전체 범위를 공격한다.",{"en":"Expanding Force"}],"extrasensory":["신통력","Psychic","spec",80,20,"column","10% 확률로 풀죽음.",{"flinch":0.1,"en":"Extrasensory"}],"facade":["객기","Normal","phys",70,20,"h","자신이 상태이상이면 위력 2배.",{"condMult":"selfStatus","en":"Facade"}],"fairywind":["요정의바람","Fairy","spec",40,30,"diamond","마름모 범위를 공격한다.",{"en":"Fairy Wind"}],"fakeout":["속이기","Normal","phys",40,10,"cross","100% 확률로 풀죽음.",{"pri":3,"flinch":1,"en":"Fake Out"}],"faketears":["거짓울음","Dark","status",0,20,"h","상대 특수방어 -2 랭크.",{"foeStage":{"spd":-2},"en":"Fake Tears"}],"falseswipe":["칼등치기","Normal","phys",40,40,"diamond","마름모 범위를 공격한다.",{"en":"False Swipe"}],"feint":["페인트","Normal","phys",30,10,"cross","방어를 깨고 공격한다.",{"pri":2,"breakGuard":true,"en":"Feint"}],"fireblast":["불대문자","Fire","spec",110,5,"down3","10% 확률로 화상.",{"status":{"kind":"burn","chance":0.1},"en":"Fire Blast"}],"firefang":["불꽃엄니","Fire","phys",65,15,"around","10% 확률로 화상. 10% 확률로 풀죽음.",{"status":{"kind":"burn","chance":0.1},"flinch":0.1,"en":"Fire Fang"}],"firepledge":["불꽃의맹세","Fire","spec",80,10,"column","열 전체 범위를 공격한다.",{"en":"Fire Pledge"}],"firepunch":["불꽃펀치","Fire","phys",75,15,"h","10% 확률로 화상.",{"status":{"kind":"burn","chance":0.1},"en":"Fire Punch"}],"firespin":["회오리불꽃","Fire","spec",35,15,"cross","조여서 이동 카드를 막고 라운드마다 최대 체력 1/8 피해.",{"bind":true,"en":"Fire Spin"}],"flameburst":["불꽃튀기기","Fire","spec",70,15,"around","주변 1칸 범위를 공격한다.",{"en":"Flame Burst"}],"flamecharge":["니트로차지","Fire","phys",50,20,"around","자신 스피드 +1 랭크. 이동 거리 +1 (2라운드).",{"selfStage":{"spe":1},"selfStageChance":1,"speedUp":true,"en":"Flame Charge"}],"flamewheel":["화염바퀴","Fire","phys",60,25,"diamond","10% 확률로 화상.",{"status":{"kind":"burn","chance":0.1},"en":"Flame Wheel"}],"flipturn":["퀵턴","Water","phys",60,20,"diamond","공격 후 자기 진영 쪽으로 1칸 후퇴한다.",{"retreat":true,"en":"Flip Turn"}],"fly":["공중날기","Flying","phys",90,15,"x","모으는 턴 없이 바로 나간다.",{"en":"Fly"}],"focusblast":["기합구슬","Fighting","spec",120,5,"i","10% 확률로 상대 특수방어 -1 랭크.",{"foeStage":{"spd":-1},"foeStageChance":0.1,"en":"Focus Blast"}],"focusenergy":["기충전","Normal","status",0,30,"self","급소에 맞기 쉬워진다.",{"critBoost":true,"en":"Focus Energy"}],"focuspunch":["힘껏펀치","Fighting","phys",150,20,"i","I모양 범위를 공격한다.",{"pri":-3,"en":"Focus Punch"}],"foulplay":["속임수","Dark","phys",95,15,"checker","상대 공격 능력치로 공격한다.",{"foulPlay":true,"en":"Foul Play"}],"frenzyplant":["하드플랜트","Grass","spec",150,5,"up3","반동 턴 없이 바로 쓴다.",{"en":"Frenzy Plant"}],"frustration":["화풀이","Normal","phys",90,20,"x","X자 범위를 공격한다.",{"en":"Frustration"}],"furyattack":["마구찌르기","Normal","phys",15,20,"row","행 전체 범위를 공격한다.",{"hits":3,"en":"Fury Attack"}],"furycutter":["연속자르기","Bug","phys",40,20,"diamond","마름모 범위를 공격한다.",{"en":"Fury Cutter"}],"furyswipes":["마구할퀴기","Normal","phys",18,15,"cross","십자 범위를 공격한다.",{"hits":3,"en":"Fury Swipes"}],"futuresight":["미래예지","Psychic","spec",120,10,"down3","아래 3칸 범위를 공격한다.",{"en":"Future Sight"}],"gigadrain":["기가드레인","Grass","spec",75,10,"around","준 피해의 절반을 회복한다.",{"drain":0.5,"en":"Giga Drain"}],"gigaimpact":["기가임팩트","Normal","phys",150,5,"i","반동 턴 없이 바로 쓴다.",{"en":"Giga Impact"}],"grassknot":["풀묶기","Grass","spec",80,20,"x","X자 범위를 공격한다.",{"en":"Grass Knot"}],"grasspledge":["풀의맹세","Grass","spec",80,10,"column","열 전체 범위를 공격한다.",{"en":"Grass Pledge"}],"grassyglide":["그래스슬라이더","Grass","phys",55,20,"diamond","마름모 범위를 공격한다.",{"en":"Grassy Glide"}],"growl":["울음소리","Normal","status",0,40,"rowBand","상대 공격 -1 랭크.",{"foeStage":{"atk":-1},"en":"Growl"}],"growth":["성장","Normal","status",0,20,"self","공격 +1·특수공격 +1 랭크.",{"stage":{"atk":1,"spa":1},"en":"Growth"}],"gunkshot":["더스트슈트","Poison","phys",120,5,"up3","30% 확률로 독.",{"status":{"kind":"poison","chance":0.3},"en":"Gunk Shot"}],"gyroball":["자이로볼","Steel","phys",80,5,"x","X자 범위를 공격한다.",{"en":"Gyro Ball"}],"hail":["싸라기눈","Ice","status",0,10,"self","3라운드 눈. 얼음 타입 방어 상승.",{"weatherKind":"snow","en":"Hail"}],"hammerarm":["암해머","Fighting","phys",100,10,"column","자신 스피드 -1 랭크.",{"selfStage":{"spe":-1},"selfStageChance":1,"en":"Hammer Arm"}],"harden":["단단해지기","Normal","status",0,30,"self","방어 +1 랭크.",{"stage":{"def":1},"en":"Harden"}],"hardpress":["하드프레스","Steel","phys",80,10,"h","H모양 범위를 공격한다.",{"en":"Hard Press"}],"haze":["흑안개","Ice","status",0,30,"self","전원 랭크 변화를 없앤다.",{"haze":true,"en":"Haze"}],"headbutt":["박치기","Normal","phys",70,15,"around","30% 확률로 풀죽음.",{"flinch":0.3,"en":"Headbutt"}],"healbell":["치료방울","Normal","status",0,5,"self","우리 팀 상태이상을 모두 치료한다.",{"cureTeam":true,"en":"Heal Bell"}],"heatcrash":["히트스탬프","Fire","phys",90,10,"h","H모양 범위를 공격한다.",{"en":"Heat Crash"}],"heatwave":["열풍","Fire","spec",95,10,"diamond","10% 확률로 화상.",{"status":{"kind":"burn","chance":0.1},"en":"Heat Wave"}],"heavyslam":["헤비봄버","Steel","phys",90,10,"column","열 전체 범위를 공격한다.",{"en":"Heavy Slam"}],"hex":["병상첨병","Ghost","spec",65,10,"cross","상태이상 상대에게 위력 2배.",{"condMult":"targetStatus","en":"Hex"}],"highhorsepower":["10만마력","Ground","phys",95,10,"column","열 전체 범위를 공격한다.",{"en":"High Horsepower"}],"honeclaws":["손톱갈기","Dark","status",0,15,"self","공격 +1 랭크.",{"stage":{"atk":1},"en":"Hone Claws"}],"hornattack":["뿔찌르기","Normal","phys",65,25,"around","주변 1칸 범위를 공격한다.",{"en":"Horn Attack"}],"howl":["멀리짖기","Normal","status",0,40,"self","공격 +1 랭크.",{"stage":{"atk":1},"en":"Howl"}],"hurricane":["폭풍","Flying","spec",110,10,"up3","30% 확률로 혼란.",{"confuseChance":0.3,"en":"Hurricane"}],"hydrocannon":["하이드로캐논","Water","spec",150,5,"up3","반동 턴 없이 바로 쓴다.",{"en":"Hydro Cannon"}],"hyperbeam":["파괴광선","Normal","spec",150,5,"up3","반동 턴 없이 바로 쓴다.",{"en":"Hyper Beam"}],"icebeam":["냉동빔","Ice","spec",90,10,"x","10% 확률로 얼음.",{"status":{"kind":"freeze","chance":0.1},"en":"Ice Beam"}],"icefang":["얼음엄니","Ice","phys",65,15,"h","10% 확률로 얼음. 10% 확률로 풀죽음.",{"status":{"kind":"freeze","chance":0.1},"flinch":0.1,"en":"Ice Fang"}],"icespinner":["아이스스피너","Ice","phys",80,15,"h","H모양 범위를 공격한다.",{"en":"Ice Spinner"}],"icywind":["얼어붙은바람","Ice","spec",55,15,"rowBand","상대 스피드 -1 랭크.",{"foeStage":{"spe":-1},"foeStageChance":1,"en":"Icy Wind"}],"incinerate":["불태우기","Fire","spec",60,15,"rowBand","행 주변 1칸 범위를 공격한다.",{"en":"Incinerate"}],"inferno":["연옥","Fire","spec",100,5,"up3","맞으면 반드시 화상 상태가 된다.",{"status":{"kind":"burn","chance":1},"en":"Inferno"}],"infestation":["엉겨붙기","Bug","spec",20,20,"around","조여서 이동 카드를 막고 라운드마다 최대 체력 1/8 피해.",{"bind":true,"en":"Infestation"}],"ironhead":["아이언헤드","Steel","phys",80,15,"column","30% 확률로 풀죽음.",{"flinch":0.3,"en":"Iron Head"}],"irontail":["아이언테일","Steel","phys",100,15,"checker","30% 확률로 상대 방어 -1 랭크.",{"foeStage":{"def":-1},"foeStageChance":0.3,"en":"Iron Tail"}],"karatechop":["태권당수","Fighting","phys",50,25,"diamond","급소에 맞기 쉽다 (1/8).",{"critRatio":1,"en":"Karate Chop"}],"knockoff":["탁쳐서떨구기","Dark","phys",65,20,"around","주변 1칸 범위를 공격한다.",{"en":"Knock Off"}],"laserfocus":["예민해지기","Normal","status",0,30,"self","다음 기술이 반드시 급소에 맞는다.",{"critNext":true,"en":"Laser Focus"}],"lastresort":["비장의무기","Normal","phys",140,5,"up3","위 3칸 범위를 공격한다.",{"en":"Last Resort"}],"leafstorm":["리프스톰","Grass","spec",130,5,"up3","자신 특수공격 -2 랭크.",{"selfStage":{"spa":-2},"selfStageChance":1,"en":"Leaf Storm"}],"leechlife":["흡혈","Bug","phys",80,10,"h","준 피해의 절반을 회복한다.",{"drain":0.5,"en":"Leech Life"}],"lick":["핥기","Ghost","phys",30,30,"diamond","30% 확률로 마비.",{"status":{"kind":"para","chance":0.3},"en":"Lick"}],"liquidation":["아쿠아브레이크","Water","phys",85,10,"x","20% 확률로 상대 방어 -1 랭크.",{"foeStage":{"def":-1},"foeStageChance":0.2,"en":"Liquidation"}],"lowkick":["안다리걸기","Fighting","phys",80,20,"x","X자 범위를 공격한다.",{"en":"Low Kick"}],"magicalleaf":["매지컬리프","Grass","spec",60,20,"diamond","마름모 범위를 공격한다.",{"en":"Magical Leaf"}],"magnetbomb":["마그넷봄","Steel","phys",60,20,"diamond","마름모 범위를 공격한다.",{"en":"Magnet Bomb"}],"magneticflux":["자기장조작","Electric","status",0,20,"self","방어 +1·특수방어 +1 랭크. 아군 방어 +1·특수방어 +1 랭크.",{"stage":{"def":1,"spd":1},"allyStage":{"def":1,"spd":1},"en":"Magnetic Flux"}],"magnitude":["매그니튜드","Ground","phys",70,30,"diamond","마름모 범위를 공격한다.",{"en":"Magnitude"}],"meditate":["요가포즈","Psychic","status",0,40,"self","공격 +1 랭크.",{"stage":{"atk":1},"en":"Meditate"}],"megadrain":["메가드레인","Grass","spec",40,15,"rowBand","준 피해의 절반을 회복한다.",{"drain":0.5,"en":"Mega Drain"}],"megakick":["메가톤킥","Normal","phys",120,5,"i","I모양 범위를 공격한다.",{"en":"Mega Kick"}],"megapunch":["메가톤펀치","Normal","phys",80,20,"x","X자 범위를 공격한다.",{"en":"Mega Punch"}],"memento":["추억의선물","Dark","status",0,10,"h","상대 공격 -2·특수공격 -2 랭크. 자신은 쓰러진다.",{"foeStage":{"atk":-2,"spa":-2},"selfFaint":true,"en":"Memento"}],"metalclaw":["메탈클로","Steel","phys",50,35,"diamond","10% 확률로 자신 공격 +1 랭크.",{"selfStage":{"atk":1},"selfStageChance":0.1,"en":"Metal Claw"}],"metalsound":["금속음","Steel","status",0,40,"h","상대 특수방어 -2 랭크.",{"foeStage":{"spd":-2},"en":"Metal Sound"}],"meteorbeam":["메테오빔","Rock","spec",120,10,"checker","모으는 턴 없이 바로 나간다.",{"en":"Meteor Beam"}],"mirrorshot":["미러샷","Steel","spec",65,10,"around","주변 1칸 범위를 공격한다.",{"en":"Mirror Shot"}],"mistyexplosion":["미스트버스트","Fairy","spec",100,5,"around","주변을 폭발시킨다. 사용자는 쓰러진다.",{"explosion":true,"en":"Misty Explosion"}],"morningsun":["아침햇살","Normal","status",0,5,"self","최대 체력의 절반을 회복한다.",{"heal":0.5,"en":"Morning Sun"}],"mudbomb":["진흙폭탄","Ground","spec",65,10,"h","H모양 범위를 공격한다.",{"en":"Mud Bomb"}],"muddywater":["탁류","Water","spec",90,10,"diamond","마름모 범위를 공격한다.",{"en":"Muddy Water"}],"mudshot":["머드샷","Ground","spec",55,15,"diamond","상대 스피드 -1 랭크.",{"foeStage":{"spe":-1},"foeStageChance":1,"en":"Mud Shot"}],"mudslap":["진흙뿌리기","Ground","spec",20,10,"rowBand","행 주변 1칸 범위를 공격한다.",{"en":"Mud-Slap"}],"mudsport":["흙놀이","Ground","status",0,15,"self","3라운드 우리 팀이 받는 전기 피해 절반.",{"teamCond":"mudsport","en":"Mud Sport"}],"mysticalfire":["매지컬플레임","Fire","spec",75,10,"h","상대 특수공격 -1 랭크.",{"foeStage":{"spa":-1},"foeStageChance":1,"en":"Mystical Fire"}],"nightmare":["악몽","Ghost","status",0,15,"i","잠든 상대에게 라운드마다 최대 체력 1/4 피해.",{"nightmare":true,"en":"Nightmare"}],"nightshade":["나이트헤드","Ghost","spec",0,15,"i","고정 50 피해.",{"fixedDmg":50,"en":"Night Shade"}],"nuzzle":["볼부비부비","Electric","phys",20,20,"rowBand","맞으면 반드시 마비 상태가 된다.",{"status":{"kind":"para","chance":1},"en":"Nuzzle"}],"ominouswind":["괴상한바람","Ghost","spec",60,5,"diamond","10% 확률로 자신 공격 +1·방어 +1·특수공격 +1·특수방어 +1·스피드 +1 랭크. 이동 거리 +1 (2라운드).",{"selfStage":{"atk":1,"def":1,"spa":1,"spd":1,"spe":1},"selfStageChance":0.1,"speedUp":true,"en":"Ominous Wind"}],"outrage":["역린","Dragon","phys",120,10,"around","사용 후 자신이 혼란에 빠진다.",{"selfConfuse":true,"en":"Outrage"}],"overheat":["오버히트","Fire","spec",130,5,"i","자신 특수공격 -2 랭크.",{"selfStage":{"spa":-2},"selfStageChance":1,"en":"Overheat"}],"painsplit":["아픔나누기","Normal","status",0,20,"checker","상대와 체력을 나눠 평균으로 만든다.",{"painSplit":true,"en":"Pain Split"}],"payback":["보복","Dark","phys",50,10,"around","주변 1칸 범위를 공격한다.",{"en":"Payback"}],"payday":["고양이돈받기","Normal","phys",40,20,"rowBand","행 주변 1칸 범위를 공격한다.",{"en":"Pay Day"}],"petalblizzard":["꽃보라","Grass","phys",90,15,"diamond","마름모 범위를 공격한다.",{"en":"Petal Blizzard"}],"phantomforce":["고스트다이브","Ghost","phys",90,10,"x","방어를 깨고 공격한다. 모으는 턴 없이 바로 나간다.",{"breakGuard":true,"en":"Phantom Force"}],"playnice":["친해지기","Normal","status",0,20,"diamond","상대 공격 -1 랭크.",{"foeStage":{"atk":-1},"en":"Play Nice"}],"playrough":["치근거리기","Fairy","phys",90,10,"h","10% 확률로 상대 공격 -1 랭크.",{"foeStage":{"atk":-1},"foeStageChance":0.1,"en":"Play Rough"}],"pluck":["쪼아대기","Flying","phys",60,20,"around","주변 1칸 범위를 공격한다.",{"en":"Pluck"}],"poisonfang":["맹독엄니","Poison","phys",50,15,"diamond","50% 확률로 맹독.",{"status":{"kind":"toxic","chance":0.5},"en":"Poison Fang"}],"poisongas":["독가스","Poison","status",0,40,"h","맞으면 독 상태가 된다.",{"status":{"kind":"poison","chance":1},"en":"Poison Gas"}],"poisonjab":["독찌르기","Poison","phys",80,20,"column","30% 확률로 독.",{"status":{"kind":"poison","chance":0.3},"en":"Poison Jab"}],"poisonpowder":["독가루","Poison","status",0,35,"h","맞으면 독 상태가 된다.",{"status":{"kind":"poison","chance":1},"en":"Poison Powder"}],"poltergeist":["폴터가이스트","Ghost","phys",110,5,"i","I모양 범위를 공격한다.",{"en":"Poltergeist"}],"pound":["막치기","Normal","phys",40,35,"rowBand","행 주변 1칸 범위를 공격한다.",{"en":"Pound"}],"powergem":["파워젬","Rock","spec",80,20,"h","H모양 범위를 공격한다.",{"en":"Power Gem"}],"poweruppunch":["그로우펀치","Fighting","phys",40,20,"rowBand","자신 공격 +1 랭크.",{"selfStage":{"atk":1},"selfStageChance":1,"en":"Power-Up Punch"}],"protect":["방어","Normal","status",0,10,"self","이번 슬롯 피해를 받지 않는다.",{"pri":4,"guardSelf":true,"en":"Protect"}],"psybeam":["환상빔","Psychic","spec",65,20,"cross","10% 확률로 혼란.",{"confuseChance":0.1,"en":"Psybeam"}],"psychicfangs":["사이코팽","Psychic","phys",85,10,"column","상대 장막을 깨뜨린다.",{"breakScreens":true,"en":"Psychic Fangs"}],"psychicnoise":["사이코노이즈","Psychic","spec",75,10,"h","H모양 범위를 공격한다.",{"en":"Psychic Noise"}],"psychicterrain":["사이코필드","Psychic","status",0,10,"h","H모양 칸에 3라운드 사이코필드. 그 칸에서 쓰는 에스퍼 기술 1.3배.",{"terrainKind":"psychic","en":"Psychic Terrain"}],"psychocut":["사이코커터","Psychic","phys",70,20,"h","급소에 맞기 쉽다 (1/8).",{"critRatio":1,"en":"Psycho Cut"}],"psyshock":["사이코쇼크","Psychic","spec",80,10,"x","상대 방어 능력치로 피해를 계산한다.",{"physDef":true,"en":"Psyshock"}],"psywave":["사이코웨이브","Psychic","spec",0,15,"up3","25–75 무작위 고정 피해.",{"fixedDmg":"psywave","en":"Psywave"}],"quickguard":["패스트가드","Fighting","status",0,15,"self","이번 슬롯 피해를 받지 않는다 (아군도 함께).",{"pri":3,"guardSelf":true,"allyGuard":true,"en":"Quick Guard"}],"rage":["분노","Normal","phys",20,20,"diamond","마름모 범위를 공격한다.",{"en":"Rage"}],"razorleaf":["잎날가르기","Grass","phys",55,25,"rowBand","급소에 맞기 쉽다 (1/8).",{"critRatio":1,"en":"Razor Leaf"}],"razorshell":["셸블레이드","Water","phys",75,10,"cross","50% 확률로 상대 방어 -1 랭크.",{"foeStage":{"def":-1},"foeStageChance":0.5,"en":"Razor Shell"}],"razorwind":["칼바람","Normal","spec",80,10,"diamond","급소에 맞기 쉽다 (1/8). 모으는 턴 없이 바로 나간다.",{"critRatio":1,"en":"Razor Wind"}],"refresh":["리프레시","Normal","status",0,20,"self","자신 상태이상을 치료한다.",{"cureSelf":true,"en":"Refresh"}],"rest":["잠자기","Psychic","status",0,5,"self","체력을 전부 회복하고 잠든다.",{"heal":1,"rest":true,"en":"Rest"}],"retaliate":["원수갚기","Normal","phys",70,5,"h","H모양 범위를 공격한다.",{"en":"Retaliate"}],"return":["은혜갚기","Normal","phys",90,20,"h","H모양 범위를 공격한다.",{"en":"Return"}],"revenge":["리벤지","Fighting","phys",60,10,"diamond","마름모 범위를 공격한다.",{"pri":-4,"en":"Revenge"}],"reversal":["기사회생","Fighting","phys",80,15,"h","H모양 범위를 공격한다.",{"en":"Reversal"}],"risingvoltage":["라이징볼트","Electric","spec",70,20,"h","H모양 범위를 공격한다.",{"en":"Rising Voltage"}],"roar":["울부짖기","Normal","status",0,20,"h","맞은 상대를 바깥쪽으로 2칸 던진다. 벽에 부딪히면 충돌 피해.",{"pri":-6,"throwAway":2,"en":"Roar"}],"rockblast":["록블라스트","Rock","phys",25,10,"cross","십자 범위를 공격한다.",{"hits":3,"en":"Rock Blast"}],"rockclimb":["록클라임","Normal","phys",90,20,"column","20% 확률로 혼란.",{"confuseChance":0.2,"en":"Rock Climb"}],"rocksmash":["바위깨기","Fighting","phys",40,15,"diamond","50% 확률로 상대 방어 -1 랭크.",{"foeStage":{"def":-1},"foeStageChance":0.5,"en":"Rock Smash"}],"rockthrow":["돌떨구기","Rock","phys",50,15,"around","주변 1칸 범위를 공격한다.",{"en":"Rock Throw"}],"rocktomb":["암석봉인","Rock","phys",60,15,"around","상대 스피드 -1 랭크.",{"foeStage":{"spe":-1},"foeStageChance":1,"en":"Rock Tomb"}],"rockwrecker":["암석포","Rock","phys",150,5,"i","반동 턴 없이 바로 쓴다.",{"en":"Rock Wrecker"}],"rollout":["구르기","Rock","phys",30,20,"diamond","마름모 범위를 공격한다.",{"en":"Rollout"}],"roost":["날개쉬기","Flying","status",0,5,"self","최대 체력의 절반을 회복한다.",{"heal":0.5,"en":"Roost"}],"rototiller":["일구기","Ground","status",0,10,"self","공격 +1·특수공격 +1 랭크. 아군 공격 +1·특수공격 +1 랭크.",{"stage":{"atk":1,"spa":1},"allyStage":{"atk":1,"spa":1},"en":"Rototiller"}],"round":["돌림노래","Normal","spec",60,15,"diamond","마름모 범위를 공격한다.",{"en":"Round"}],"safeguard":["신비의부적","Normal","status",0,25,"self","3라운드 우리 팀 상태이상 무효.",{"teamCond":"safeguard","en":"Safeguard"}],"sandstorm":["모래바람","Rock","status",0,10,"self","3라운드 모래바람. 바위·땅·강철이 아니면 라운드마다 피해, 바위 특수방어 상승.",{"weatherKind":"sand","en":"Sandstorm"}],"sandtomb":["모래지옥","Ground","phys",35,15,"cross","조여서 이동 카드를 막고 라운드마다 최대 체력 1/8 피해.",{"bind":true,"en":"Sand Tomb"}],"scald":["열탕","Water","spec",80,15,"h","30% 확률로 화상.",{"status":{"kind":"burn","chance":0.3},"en":"Scald"}],"scaleshot":["스케일샷","Dragon","phys",25,20,"row","자신 스피드 +1·방어 -1 랭크. 이동 거리 +1 (2라운드).",{"hits":3,"selfStage":{"spe":1,"def":-1},"speedUp":true,"en":"Scale Shot"}],"scaryface":["겁나는얼굴","Normal","status",0,10,"h","상대 스피드 -2 랭크.",{"foeStage":{"spe":-2},"en":"Scary Face"}],"scorchingsands":["열사의대지","Ground","spec",70,10,"around","30% 확률로 화상.",{"status":{"kind":"burn","chance":0.3},"en":"Scorching Sands"}],"scratch":["할퀴기","Normal","phys",40,35,"rowBand","행 주변 1칸 범위를 공격한다.",{"en":"Scratch"}],"screech":["싫은소리","Normal","status",0,40,"h","상대 방어 -2 랭크.",{"foeStage":{"def":-2},"en":"Screech"}],"seedbomb":["씨폭탄","Grass","phys",80,15,"h","H모양 범위를 공격한다.",{"en":"Seed Bomb"}],"seismictoss":["지구던지기","Fighting","phys",0,20,"checker","고정 50 피해.",{"fixedDmg":50,"en":"Seismic Toss"}],"selfdestruct":["자폭","Normal","phys",200,5,"around","주변을 폭발시킨다. 사용자는 쓰러진다.",{"explosion":true,"en":"Self-Destruct"}],"shadowclaw":["섀도클로","Ghost","phys",70,15,"around","급소에 맞기 쉽다 (1/8).",{"critRatio":1,"en":"Shadow Claw"}],"shadowpunch":["섀도펀치","Ghost","phys",60,20,"diamond","마름모 범위를 공격한다.",{"en":"Shadow Punch"}],"shellsmash":["껍질깨기","Normal","status",0,15,"self","방어 -1·특수방어 -1·공격 +2·특수공격 +2·스피드 +2 랭크. 이동 거리 +1 (2라운드).",{"stage":{"def":-1,"spd":-1,"atk":2,"spa":2,"spe":2},"speedUp":true,"en":"Shell Smash"}],"shockwave":["전격파","Electric","spec",60,20,"around","주변 1칸 범위를 공격한다.",{"en":"Shock Wave"}],"signalbeam":["시그널빔","Bug","spec",75,15,"h","10% 확률로 혼란.",{"confuseChance":0.1,"en":"Signal Beam"}],"sing":["노래하기","Normal","status",0,15,"i","맞으면 잠듦 (3슬롯) 상태가 된다.",{"status":{"kind":"sleep","chance":1},"en":"Sing"}],"skittersmack":["엄습하는일격","Bug","phys",70,10,"cross","상대 특수공격 -1 랭크.",{"foeStage":{"spa":-1},"foeStageChance":1,"en":"Skitter Smack"}],"skullbash":["로켓박치기","Normal","phys",130,10,"up3","자신 방어 +1 랭크. 모으는 턴 없이 바로 나간다.",{"selfStage":{"def":1},"en":"Skull Bash"}],"skyattack":["불새","Flying","phys",140,5,"up3","30% 확률로 풀죽음. 급소에 맞기 쉽다 (1/8). 모으는 턴 없이 바로 나간다.",{"critRatio":1,"flinch":0.3,"en":"Sky Attack"}],"skydrop":["프리폴","Flying","phys",60,10,"diamond","모으는 턴 없이 바로 나간다.",{"en":"Sky Drop"}],"slam":["힘껏치기","Normal","phys",80,20,"h","H모양 범위를 공격한다.",{"en":"Slam"}],"slash":["베어가르기","Normal","phys",70,20,"h","급소에 맞기 쉽다 (1/8).",{"critRatio":1,"en":"Slash"}],"sludge":["오물공격","Poison","spec",65,20,"h","30% 확률로 독.",{"status":{"kind":"poison","chance":0.3},"en":"Sludge"}],"sludgewave":["오물웨이브","Poison","spec",95,10,"diamond","10% 확률로 독.",{"status":{"kind":"poison","chance":0.1},"en":"Sludge Wave"}],"smackdown":["떨어뜨리기","Rock","phys",50,15,"around","맞은 상대를 땅에 떨어뜨려 땅 기술이 맞게 한다.",{"grounded":true,"en":"Smack Down"}],"smartstrike":["스마트혼","Steel","phys",70,10,"h","H모양 범위를 공격한다.",{"en":"Smart Strike"}],"smog":["스모그","Poison","spec",30,20,"rowBand","40% 확률로 독.",{"status":{"kind":"poison","chance":0.4},"en":"Smog"}],"snarl":["바크아웃","Dark","spec",55,15,"rowBand","상대 특수공격 -1 랭크.",{"foeStage":{"spa":-1},"foeStageChance":1,"en":"Snarl"}],"snowscape":["설경","Ice","status",0,10,"self","3라운드 눈. 얼음 타입 방어 상승.",{"weatherKind":"snow","en":"Snowscape"}],"solarblade":["솔라블레이드","Grass","phys",125,10,"checker","체커보드 범위를 공격한다.",{"en":"Solar Blade"}],"sonicboom":["소닉붐","Normal","spec",0,20,"i","고정 20 피해.",{"fixedDmg":20,"en":"Sonic Boom"}],"spark":["스파크","Electric","phys",65,20,"h","30% 확률로 마비.",{"status":{"kind":"para","chance":0.3},"en":"Spark"}],"steelbeam":["철제광선","Steel","spec",140,5,"i","최대 체력의 절반을 잃는다.",{"selfDmgFrac":0.5,"en":"Steel Beam"}],"steelroller":["아이언롤러","Steel","phys",130,5,"up3","위 3칸 범위를 공격한다.",{"en":"Steel Roller"}],"steelwing":["강철날개","Steel","phys",70,25,"around","10% 확률로 자신 방어 +1 랭크.",{"selfStage":{"def":1},"selfStageChance":0.1,"en":"Steel Wing"}],"stomp":["짓밟기","Normal","phys",65,20,"h","30% 확률로 풀죽음.",{"flinch":0.3,"en":"Stomp"}],"stompingtantrum":["분함의발구르기","Ground","phys",75,10,"cross","십자 범위를 공격한다.",{"en":"Stomping Tantrum"}],"storedpower":["어시스트파워","Psychic","spec",60,10,"diamond","마름모 범위를 공격한다.",{"en":"Stored Power"}],"strength":["괴력","Normal","phys",80,15,"x","X자 범위를 공격한다.",{"en":"Strength"}],"stringshot":["실뿜기","Bug","status",0,40,"h","상대 스피드 -2 랭크.",{"foeStage":{"spe":-2},"en":"String Shot"}],"stunspore":["저리가루","Grass","status",0,30,"h","맞으면 마비 상태가 된다.",{"status":{"kind":"para","chance":1},"en":"Stun Spore"}],"submission":["지옥의바퀴","Fighting","phys",80,20,"h","준 피해의 1/4 반동.",{"recoil":0.25,"en":"Submission"}],"supercellslam":["썬더다이브","Electric","phys",100,15,"column","아무에게도 맞지 않으면 최대 체력 절반의 반동 피해.",{"crash":true,"en":"Supercell Slam"}],"superfang":["분노의앞니","Normal","phys",0,10,"i","상대 현재 체력의 절반 피해.",{"fracDmg":0.5,"en":"Super Fang"}],"superpower":["엄청난힘","Fighting","phys",120,5,"down3","자신 공격 -1·방어 -1 랭크.",{"selfStage":{"atk":-1,"def":-1},"selfStageChance":1,"en":"Superpower"}],"supersonic":["초음파","Normal","status",0,20,"h","맞으면 혼란.",{"confuse":true,"en":"Supersonic"}],"swagger":["뽐내기","Normal","status",0,15,"h","맞으면 혼란. 상대 공격 +2 랭크.",{"confuse":true,"foeStage":{"atk":2},"en":"Swagger"}],"sweetkiss":["천사의키스","Fairy","status",0,10,"h","맞으면 혼란.",{"confuse":true,"en":"Sweet Kiss"}],"swift":["스피드스타","Normal","spec",60,20,"rowBand","행 주변 1칸 범위를 공격한다.",{"en":"Swift"}],"swordsdance":["칼춤","Normal","status",0,20,"self","공격 +2 랭크.",{"stage":{"atk":2},"en":"Swords Dance"}],"synchronoise":["싱크로노이즈","Psychic","spec",120,10,"around","주변 1칸 범위를 공격한다.",{"en":"Synchronoise"}],"synthesis":["광합성","Grass","status",0,5,"self","최대 체력의 절반을 회복한다.",{"heal":0.5,"en":"Synthesis"}],"tackle":["몸통박치기","Normal","phys",40,35,"rowBand","행 주변 1칸 범위를 공격한다.",{"en":"Tackle"}],"tailslap":["스위프뺨치기","Normal","phys",25,10,"row","행 전체 범위를 공격한다.",{"hits":3,"en":"Tail Slap"}],"tailwhip":["꼬리흔들기","Normal","status",0,30,"rowBand","상대 방어 -1 랭크.",{"foeStage":{"def":-1},"en":"Tail Whip"}],"tailwind":["순풍","Flying","status",0,15,"self","3라운드 우리 팀 스피드 2배.",{"teamCond":"tailwind","en":"Tailwind"}],"takedown":["돌진","Normal","phys",90,20,"column","준 피해의 1/4 반동.",{"recoil":0.25,"en":"Take Down"}],"teeterdance":["흔들흔들댄스","Normal","status",0,20,"h","맞으면 혼란.",{"confuse":true,"en":"Teeter Dance"}],"temperflare":["열불내기","Fire","phys",75,10,"h","H모양 범위를 공격한다.",{"en":"Temper Flare"}],"terablast":["테라버스트","Normal","spec",80,10,"column","열 전체 범위를 공격한다.",{"en":"Tera Blast"}],"terrainpulse":["대지의파동","Normal","spec",80,10,"h","H모양 범위를 공격한다.",{"en":"Terrain Pulse"}],"thief":["도둑질","Dark","phys",60,25,"diamond","마름모 범위를 공격한다.",{"en":"Thief"}],"thrash":["난동부리기","Normal","phys",120,10,"around","사용 후 자신이 혼란에 빠진다.",{"selfConfuse":true,"en":"Thrash"}],"throatchop":["지옥찌르기","Dark","phys",80,15,"h","H모양 범위를 공격한다.",{"en":"Throat Chop"}],"thunder":["번개","Electric","spec",110,10,"i","30% 확률로 마비.",{"status":{"kind":"para","chance":0.3},"en":"Thunder"}],"thunderfang":["번개엄니","Electric","phys",65,15,"cross","10% 확률로 마비. 10% 확률로 풀죽음.",{"status":{"kind":"para","chance":0.1},"flinch":0.1,"en":"Thunder Fang"}],"thunderpunch":["번개펀치","Electric","phys",75,15,"around","10% 확률로 마비.",{"status":{"kind":"para","chance":0.1},"en":"Thunder Punch"}],"thundershock":["전기쇼크","Electric","spec",40,30,"rowBand","10% 확률로 마비.",{"status":{"kind":"para","chance":0.1},"en":"Thunder Shock"}],"thunderwave":["전기자석파","Electric","status",0,20,"h","맞으면 마비 상태가 된다.",{"status":{"kind":"para","chance":1},"en":"Thunder Wave"}],"tickle":["간지르기","Normal","status",0,20,"h","상대 공격 -1·방어 -1 랭크.",{"foeStage":{"atk":-1,"def":-1},"en":"Tickle"}],"toxicspikes":["독압정","Poison","status",0,20,"column","내 열 칸에 독압정을 깐다. 밟으면 독 상태가 된다.",{"hazardKind":"toxicSpikes","en":"Toxic Spikes"}],"trailblaze":["개척하기","Grass","phys",50,20,"diamond","자신 스피드 +1 랭크. 이동 거리 +1 (2라운드).",{"selfStage":{"spe":1},"selfStageChance":1,"speedUp":true,"en":"Trailblaze"}],"triattack":["트라이어택","Normal","spec",80,10,"x","20% 확률로 마비·화상·얼음 중 하나.",{"statusRandom":["para","burn","freeze"],"statusChance":0.2,"en":"Tri Attack"}],"twister":["회오리","Dragon","spec",40,20,"rowBand","20% 확률로 풀죽음.",{"flinch":0.2,"en":"Twister"}],"upperhand":["기선제압","Fighting","phys",65,15,"checker","100% 확률로 풀죽음.",{"pri":3,"flinch":1,"en":"Upper Hand"}],"uproar":["소란피기","Normal","spec",90,10,"diamond","마름모 범위를 공격한다.",{"en":"Uproar"}],"uturn":["유턴","Bug","phys",70,20,"cross","공격 후 자기 진영 쪽으로 1칸 후퇴한다.",{"retreat":true,"en":"U-turn"}],"vacuumwave":["진공파","Fighting","spec",40,30,"cross","십자 범위를 공격한다.",{"pri":1,"en":"Vacuum Wave"}],"venomdrench":["베놈트랩","Poison","status",0,20,"h","상대 공격 -1·특수공격 -1·스피드 -1 랭크.",{"foeStage":{"atk":-1,"spa":-1,"spe":-1},"en":"Venom Drench"}],"venoshock":["베놈쇼크","Poison","spec",65,10,"cross","독 상태 상대에게 위력 2배.",{"condMult":"targetPoison","en":"Venoshock"}],"wakeupslap":["잠깨움뺨치기","Fighting","phys",70,10,"cross","잠든 상대에게 위력 2배. 맞은 상대를 깨운다.",{"condMult":"sleep","wakeTarget":true,"en":"Wake-Up Slap"}],"waterfall":["폭포오르기","Water","phys",80,15,"column","20% 확률로 풀죽음.",{"flinch":0.2,"en":"Waterfall"}],"watergun":["물대포","Water","spec",40,25,"diamond","마름모 범위를 공격한다.",{"en":"Water Gun"}],"waterpledge":["물의맹세","Water","spec",80,10,"x","X자 범위를 공격한다.",{"en":"Water Pledge"}],"waterpulse":["물의파동","Water","spec",60,20,"diamond","20% 확률로 혼란.",{"confuseChance":0.2,"en":"Water Pulse"}],"wavecrash":["웨이브태클","Water","phys",120,10,"down3","준 피해의 1/3 반동.",{"recoil":0.33,"en":"Wave Crash"}],"weatherball":["웨더볼","Normal","spec",80,10,"column","열 전체 범위를 공격한다.",{"en":"Weather Ball"}],"whirlpool":["바다회오리","Water","spec",35,15,"cross","조여서 이동 카드를 막고 라운드마다 최대 체력 1/8 피해.",{"bind":true,"en":"Whirlpool"}],"wideguard":["와이드가드","Rock","status",0,10,"self","이번 슬롯 피해를 받지 않는다 (아군도 함께).",{"pri":3,"guardSelf":true,"allyGuard":true,"en":"Wide Guard"}],"wingattack":["날개치기","Flying","phys",60,35,"around","주변 1칸 범위를 공격한다.",{"en":"Wing Attack"}],"withdraw":["껍질에숨기","Water","status",0,40,"self","방어 +1 랭크.",{"stage":{"def":1},"en":"Withdraw"}],"woodhammer":["우드해머","Grass","phys",120,15,"checker","준 피해의 1/3 반동.",{"recoil":0.33,"en":"Wood Hammer"}],"workup":["분발","Normal","status",0,30,"self","공격 +1·특수공격 +1 랭크.",{"stage":{"atk":1,"spa":1},"en":"Work Up"}],"wringout":["쥐어짜기","Normal","spec",80,5,"x","X자 범위를 공격한다.",{"en":"Wring Out"}],"xscissor":["시저크로스","Bug","phys",80,15,"column","열 전체 범위를 공격한다.",{"en":"X-Scissor"}],"yawn":["하품","Normal","status",0,10,"i","다음 라운드에 잠든다.",{"yawn":true,"en":"Yawn"}],"zapcannon":["전자포","Electric","spec",120,5,"down3","맞으면 반드시 마비 상태가 된다.",{"status":{"kind":"para","chance":1},"en":"Zap Cannon"}],"zenheadbutt":["사념의박치기","Psychic","phys",80,15,"h","20% 확률로 풀죽음.",{"flinch":0.2,"en":"Zen Headbutt"}]};
 const LEARNSETS={"venusaur":["acidspray","amnesia","bind","bodyslam","bulldoze","bulletseed","captivate","charm","confide","curse","cut","defensecurl","doubleedge","earthpower","earthquake","echoedvoice","endure","energyball","facade","falseswipe","frenzyplant","frustration","furycutter","gigadrain","gigaimpact","grassknot","grasspledge","grassyglide","grassyTerrain","growl","growth","headbutt","helpingHand","hyperbeam","knockoff","leafstorm","leechSeed","lightScreen","magicalleaf","megadrain","mudslap","outrage","petalblizzard","petalDance","poisonjab","poisonpowder","powerWhip","protect","rage","razorleaf","reflect","rest","return","roar","rockclimb","rocksmash","round","safeguard","scaryface","seedbomb","sleepPowder","sludgeBomb","solarBeam","stompingtantrum","strength","stringshot","sunnyDay","swagger","swordsdance","synthesis","tackle","takedown","terablast","terrainpulse","toxic","trailblaze","venoshock","vineWhip","weatherball","workup"],"charizard":["acrobatics","aerialace","aircutter","airSlash","beatup","blastburn","blazekick","bodyslam","breakingswipe","brickbreak","brutalswing","bulldoze","captivate","confide","crunch","curse","cut","defensecurl","defog","dig","doubleedge","dragonbreath","dragoncheer","dragonClaw","dragonDance","dragonPulse","dragonrage","dragontail","dualwingbeat","dynamicPunch","earthquake","echoedvoice","ember","endure","facade","falseswipe","fireblast","firefang","firepledge","firepunch","firespin","flameburst","flamecharge","flamethrower","flareBlitz","fly","focusblast","focuspunch","frustration","furycutter","furyswipes","gigaimpact","growl","headbutt","heatcrash","heatwave","helpingHand","honeclaws","hurricane","hyperbeam","incinerate","inferno","irontail","leer","megakick","megapunch","metalclaw","mudslap","mysticalfire","ominouswind","outrage","overheat","poweruppunch","protect","rage","reflect","rest","return","roar","rockSlide","rocksmash","rocktomb","roost","round","sandstorm","scaleshot","scaryface","scorchingsands","scratch","seismictoss","shadowclaw","skullbash","skydrop","slash","solarBeam","steelwing","strength","submission","sunnyDay","swagger","swift","swordsdance","tailwind","takedown","temperflare","terablast","thunderpunch","toxic","twister","weatherball","willOWisp","wingattack","workup","bellydrum"],"blastoise":["aquaJet","aquatail","aurasphere","avalanche","bite","blizzard","bodypress","bodyslam","brickbreak","brine","bubble","bubblebeam","bulldoze","captivate","chillingwater","confide","crunch","curse","darkpulse","defensecurl","dig","dive","doubleedge","dragonPulse","dragontail","dynamicPunch","earthquake","endure","facade","fakeout","falseswipe","flashCannon","flipturn","focusblast","focuspunch","frustration","gigaimpact","gyroball","hail","haze","headbutt","helpingHand","hydrocannon","hydroPump","hyperbeam","icebeam","icePunch","icespinner","icywind","ironDefense","irontail","liquidation","megakick","megapunch","muddywater","mudshot","mudslap","outrage","poweruppunch","protect","rage","rainDance","rapidSpin","reflect","rest","return","roar","rockclimb","rockSlide","rocksmash","rocktomb","rollout","round","scald","scaryface","seismictoss","shellsmash","signalbeam","skullbash","smackdown","strength","submission","surf","swagger","tackle","tailwhip","takedown","terablast","terrainpulse","toxic","waterfall","watergun","waterpledge","waterpulse","wavecrash","weatherball","whirlpool","withdraw","workup","zenheadbutt"],"raichu":["agility","alluringvoice","bodyslam","brickbreak","brutalswing","calmmind","captivate","charge","chargebeam","charm","confide","covet","curse","defensecurl","detect","dig","disarmingvoice","discharge","doubleedge","drainingkiss","dynamicPunch","echoedvoice","eerieimpulse","electricTerrain","electroball","electroweb","endeavor","endure","facade","fakeout","faketears","feint","focusblast","focuspunch","frustration","gigaimpact","grassknot","growl","headbutt","helpingHand","hyperbeam","irontail","knockoff","laserfocus","lightScreen","magnetRise","megakick","megapunch","mudslap","nastyPlot","nuzzle","payday","playnice","playrough","protect","quickAttack","rage","rainDance","reflect","rest","return","reversal","risingvoltage","rocksmash","rollout","round","safeguard","seismictoss","shockwave","signalbeam","skullbash","slam","spark","strength","submission","surf","swagger","sweetkiss","swift","tailwhip","takedown","terablast","thief","thunder","thunderbolt","thunderpunch","thundershock","thunderwave","toxic","trailblaze","upperhand","uproar","voltSwitch","wildCharge","zapcannon"],"sylveon":["alluringvoice","babydolleyes","bite","bodyslam","calmmind","charm","confide","covet","curse","cut","dazzlingGleam","dig","disarmingvoice","doubleedge","drainingkiss","echoedvoice","endure","facade","fairywind","faketears","focusenergy","frustration","gigaimpact","growl","healbell","helpingHand","hyperbeam","hyperVoice","irontail","laserfocus","lastresort","lightScreen","magicalleaf","mistyexplosion","mistyTerrain","moonblast","mudslap","mysticalfire","payday","playrough","protect","psychic","psyshock","quickAttack","rainDance","reflect","rest","retaliate","return","roar","round","safeguard","shadowBall","storedpower","sunnyDay","swagger","swift","tackle","tailwhip","takedown","terablast","toxic","trailblaze","weatherball","workup"],"gengar":["acidspray","allySwitch","bodyslam","brickbreak","captivate","confide","confuseRay","curse","darkpulse","dazzlingGleam","destinyBond","doubleedge","drainpunch","dreameater","dynamicPunch","endure","energyball","explosion","facade","firepunch","focusblast","focuspunch","foulplay","frustration","gigadrain","gigaimpact","gunkshot","haze","headbutt","hex","hyperbeam","hypnosis","icePunch","icywind","infestation","knockoff","laserfocus","lick","megadrain","megakick","megapunch","nastyPlot","nightmare","nightshade","ominouswind","painsplit","payback","phantomforce","poisongas","poisonjab","poltergeist","poweruppunch","protect","psychic","psychicnoise","psywave","rage","rainDance","rest","return","rocksmash","round","scaryface","seismictoss","selfdestruct","shadowBall","shadowclaw","shadowpunch","skittersmack","skullbash","sludgeBomb","sludgewave","smog","strength","submission","suckerPunch","sunnyDay","swagger","takedown","terablast","thief","thunder","thunderbolt","thunderpunch","thunderwave","toxic","toxicspikes","trickRoom","uproar","venoshock","willOWisp","zapcannon","astonish"],"machamp":["assurance","bodyslam","brickbreak","bulkUp","bulldoze","captivate","closecombat","coaching","confide","crosschop","crossPoison","curse","darkestlariat","detect","dig","doubleedge","dualchop","dynamicPunch","earthquake","endure","facade","fireblast","firepunch","flamethrower","focusblast","focusenergy","focuspunch","frustration","gigaimpact","headbutt","heavyslam","helpingHand","highhorsepower","hyperbeam","icePunch","incinerate","karatechop","knockoff","leer","lightScreen","lowkick","lowSweep","megakick","megapunch","mudslap","payback","poisonjab","poweruppunch","protect","rage","rainDance","rest","retaliate","return","revenge","reversal","rockblast","rockclimb","rockSlide","rocksmash","rocktomb","round","scaryface","seismictoss","skullbash","smackdown","stompingtantrum","stoneEdge","strength","submission","sunnyDay","superpower","swagger","takedown","thief","throatchop","thunderpunch","toxic","vacuumwave","vitalThrow","wakeupslap","wideguard","workup","quickguard"],"alakazam":["allySwitch","barrier","bodyslam","calmmind","captivate","chargebeam","confide","confusion","curse","dazzlingGleam","dig","doubleedge","drainpunch","dreameater","dynamicPunch","endure","energyball","expandingforce","facade","firepunch","focusblast","focuspunch","foulplay","frustration","futuresight","gigaimpact","grassknot","headbutt","hyperbeam","icePunch","irontail","knockoff","laserfocus","lightScreen","megakick","megapunch","nastyPlot","nightmare","nightshade","protect","psybeam","psychic","psychicterrain","psychocut","psyshock","psywave","rage","rainDance","recover","reflect","rest","return","round","safeguard","seismictoss","shadowBall","shockwave","signalbeam","skullbash","storedpower","submission","sunnyDay","swagger","swift","takedown","teleport","thief","thunderpunch","thunderwave","toxic","triattack","trickRoom","zapcannon","zenheadbutt"],"marowak":["aerialace","blizzard","bodyslam","boneClub","bonemerang","bonerush","brickbreak","brutalswing","bubblebeam","bulldoze","captivate","confide","curse","detect","dig","doubleedge","dynamicPunch","earthpower","earthquake","echoedvoice","endeavor","endure","facade","falseswipe","fireblast","firepunch","flamethrower","focusblast","focusenergy","focuspunch","frustration","furycutter","gigaimpact","growl","headbutt","hyperbeam","icebeam","icywind","incinerate","ironDefense","ironhead","irontail","knockoff","laserfocus","leer","lowkick","megakick","megapunch","mudslap","outrage","poweruppunch","protect","rage","rest","retaliate","return","rockclimb","rockSlide","rocksmash","rocktomb","round","sandstorm","scorchingsands","screech","seismictoss","skullbash","smackdown","stealthRock","stompingtantrum","stoneEdge","strength","submission","sunnyDay","swagger","swift","swordsdance","tailwhip","takedown","thief","thrash","throatchop","thunderpunch","toxic","uproar","watergun","sing"],"steelix":["ancientpower","aquatail","autotomize","bind","bodypress","bodyslam","breakingswipe","brutalswing","bulldoze","captivate","confide","crunch","curse","cut","darkpulse","defensecurl","dig","doubleedge","dragonbreath","dragonDance","dragonPulse","dragontail","drillrun","earthpower","earthquake","endure","explosion","facade","firefang","flashCannon","frustration","gigaimpact","gyroball","harden","headbutt","heavyslam","highhorsepower","hyperbeam","icefang","ironDefense","ironhead","irontail","magnetRise","meteorbeam","mudslap","mudsport","payback","protect","psychicfangs","rage","rest","return","roar","rockblast","rockclimb","rockPolish","rockSlide","rocksmash","rockthrow","rocktomb","rollout","round","sandstorm","sandtomb","scaryface","scorchingsands","screech","selfdestruct","slam","smackdown","stealthRock","steelbeam","steelroller","stompingtantrum","stoneEdge","strength","sunnyDay","swagger","tackle","thunderfang","toxic","twister"],"kabutops":["absorb","aerialace","ancientpower","aquaJet","aquatail","blizzard","bodyslam","brickbreak","brine","bubblebeam","captivate","confide","confuseRay","crossPoison","curse","cut","dig","dive","doubleedge","earthpower","endure","facade","feint","flipturn","frustration","furycutter","gigadrain","gigaimpact","hail","harden","headbutt","honeclaws","hydroPump","hyperbeam","icebeam","icywind","ironDefense","knockoff","leechlife","leer","liquidation","lowkick","megadrain","megakick","metalsound","meteorbeam","mudshot","mudslap","nightSlash","protect","psychocut","rage","rainDance","razorshell","razorwind","reflect","rest","return","rockblast","rockclimb","rockPolish","rockSlide","rocksmash","rockthrow","rocktomb","rollout","round","sandstorm","scald","scratch","screech","seismictoss","skullbash","slash","smackdown","stealthRock","stoneEdge","submission","superpower","surf","swagger","swordsdance","takedown","thief","toxic","waterfall","watergun","waterpulse","whirlpool","wringout","xscissor","agility"],"starmie":["agility","allySwitch","avalanche","blizzard","brine","bubblebeam","confide","confuseRay","cosmicpower","curse","dazzlingGleam","dive","doubleedge","dreameater","endure","expandingforce","facade","flashCannon","flipturn","frustration","gigaimpact","grassknot","gyroball","hail","harden","headbutt","hydroPump","hyperbeam","icebeam","icywind","lightScreen","meteorbeam","nightmare","painsplit","powergem","protect","psybeam","psychic","psychocut","psyshock","psywave","rage","rainDance","rapidSpin","recover","reflect","rest","return","rollout","round","scald","signalbeam","skullbash","surf","swagger","swift","tackle","takedown","teleport","thunder","thunderbolt","thunderwave","toxic","triattack","trickRoom","twister","waterfall","watergun","waterpulse","whirlpool","zapcannon","refresh"],"kingdra":["agility","blizzard","bodyslam","bounce","breakingswipe","brine","bubble","bubblebeam","captivate","chillingwater","confide","curse","dive","doubleedge","dracometeor","dragonbreath","dragonDance","dragonPulse","endure","facade","flashCannon","flipturn","focusenergy","frustration","gigaimpact","hail","headbutt","hurricane","hydroPump","hyperbeam","icebeam","icywind","ironhead","laserfocus","leer","liquidation","muddywater","outrage","protect","rainDance","rest","return","round","scald","scaleshot","scaryface","signalbeam","snowscape","surf","swagger","swift","takedown","terablast","toxic","twister","waterfall","watergun","waterpulse","wavecrash","weatherball","whirlpool","yawn"],"electrode":["agility","charge","chargebeam","confide","curse","discharge","doubleedge","eerieimpulse","electricTerrain","electroball","electroweb","endure","explosion","facade","foulplay","frustration","gigaimpact","gyroball","headbutt","helpingHand","hyperbeam","lightScreen","magneticflux","magnetRise","metalsound","protect","rage","rainDance","reflect","rest","return","rollout","round","scaryface","screech","selfdestruct","shockwave","signalbeam","skullbash","sonicboom","spark","suckerPunch","supercellslam","swagger","swift","tackle","takedown","teleport","terablast","thief","thunder","thunderbolt","thundershock","thunderwave","toxic","voltSwitch","wildCharge","zapcannon"],"magnezone":["allySwitch","barrier","bodypress","bodyslam","charge","chargebeam","confide","confuseRay","discharge","doubleedge","eerieimpulse","electricTerrain","electroball","electroweb","endure","explosion","facade","flashCannon","frustration","gigaimpact","gyroball","hardpress","heavyslam","helpingHand","hyperbeam","ironDefense","ironhead","lightScreen","magnetbomb","magneticflux","magnetRise","metalsound","mirrorshot","protect","rainDance","reflect","rest","return","risingvoltage","rollout","round","sandstorm","screech","selfdestruct","shockwave","signalbeam","sonicboom","spark","steelbeam","steelroller","sunnyDay","supercellslam","supersonic","swagger","swift","tackle","takedown","terablast","thunder","thunderbolt","thundershock","thunderwave","toxic","triattack","voltSwitch","wildCharge","zapcannon"],"tangrowth":["absorb","aerialace","amnesia","ancientpower","bind","bodyslam","brickbreak","brutalswing","bulldoze","bulletseed","captivate","confide","constrict","cut","earthquake","endeavor","endure","energyball","facade","focusblast","frustration","gigadrain","gigaimpact","grassknot","grassyglide","grassyTerrain","growth","headbutt","hyperbeam","infestation","ingrain","knockoff","leafstorm","megadrain","mudslap","painsplit","payback","poisonjab","poisonpowder","powerWhip","protect","reflect","rest","return","rockSlide","rocksmash","rocktomb","round","seedbomb","shockwave","slam","sleepPowder","sludgeBomb","solarBeam","solarblade","stompingtantrum","strength","stunspore","sunnyDay","swagger","swordsdance","synthesis","thief","tickle","toxic","vineWhip","wringout","morningsun"],"exeggutor":["absorb","ancientpower","barrage","bodyslam","bulldoze","bulletseed","calmmind","captivate","confide","confusion","curse","doubleedge","dreameater","earthquake","eggbomb","endure","energyball","expandingforce","explosion","extrasensory","facade","frustration","futuresight","gigadrain","gigaimpact","grassknot","grassyglide","grassyTerrain","growth","headbutt","helpingHand","hyperbeam","hypnosis","infestation","leafstorm","leechSeed","lightScreen","lowkick","magicalleaf","megadrain","nightmare","powerWhip","protect","psybeam","psychic","psychicnoise","psychicterrain","psychocut","psyshock","psywave","rage","reflect","rest","return","rollout","round","seedbomb","selfdestruct","sludgeBomb","solarBeam","stomp","stompingtantrum","storedpower","strength","stunspore","sunnyDay","swagger","swordsdance","synthesis","takedown","teleport","terablast","terrainpulse","thief","toxic","trickRoom","uproar","woodhammer","zenheadbutt","refresh"],"crobat":["absorb","acrobatics","aerialace","agility","aircutter","airSlash","assurance","astonish","bite","braveBird","captivate","confide","confuseRay","crossPoison","crunch","curse","darkpulse","defog","detect","doubleedge","dualwingbeat","endure","facade","fly","frustration","gigadrain","gigaimpact","haze","heatwave","hex","hurricane","hyperbeam","leechlife","nastyPlot","ominouswind","payback","pluck","poisonfang","protect","quickguard","rainDance","rest","return","roost","round","screech","shadowBall","skyattack","sludgeBomb","steelwing","sunnyDay","superfang","supersonic","swagger","swift","tailwind","thief","toxic","twister","uproar","uturn","venomdrench","venoshock","wingattack","xscissor","zenheadbutt"],"weezing":["acidspray","assurance","belch","bodyslam","captivate","clearsmog","confide","curse","darkpulse","destinyBond","doublehit","endure","explosion","facade","fireblast","flamethrower","frustration","gigaimpact","gunkshot","gyroball","haze","headbutt","heatwave","hyperbeam","incinerate","infestation","memento","painsplit","payback","poisongas","protect","psybeam","rage","rainDance","rest","return","rollout","round","scaryface","screech","selfdestruct","shadowBall","shockwave","sludge","sludgeBomb","sludgewave","smog","sunnyDay","swagger","tackle","takedown","terablast","thief","thunder","thunderbolt","toxic","toxicspikes","uproar","venomdrench","venoshock","willOWisp","zapcannon"],"mrMime":["aerialace","allySwitch","barrier","bodyslam","brickbreak","calmmind","captivate","chargebeam","charm","confide","confuseRay","confusion","covet","curse","dazzlingGleam","doubleedge","doubleslap","drainpunch","dreameater","dynamicPunch","endure","energyball","expandingforce","facade","fakeout","firepunch","focusblast","focuspunch","foulplay","frustration","futuresight","gigaimpact","grassknot","headbutt","helpingHand","hyperbeam","hypnosis","icePunch","icywind","infestation","ironDefense","lightScreen","magicalleaf","meditate","megakick","megapunch","mistyTerrain","mudslap","mysticalfire","nastyPlot","nightmare","payback","pound","poweruppunch","protect","psybeam","psychic","psychicterrain","psyshock","psywave","quickguard","rage","rainDance","reflect","rest","return","round","safeguard","seismictoss","shadowBall","shockwave","signalbeam","skullbash","solarBeam","storedpower","submission","suckerPunch","sunnyDay","swagger","takedown","teeterdance","teleport","thief","thunder","thunderbolt","thunderpunch","thunderwave","tickle","toxic","trickRoom","uproar","wakeupslap","wideguard","zapcannon","zenheadbutt"],"hypno":["allySwitch","barrier","bodypress","bodyslam","brickbreak","calmmind","captivate","confide","confuseRay","confusion","curse","dazzlingGleam","doubleedge","drainingkiss","drainpunch","dreameater","dynamicPunch","endeavor","endure","expandingforce","facade","firepunch","focusblast","focuspunch","foulplay","frustration","futuresight","gigaimpact","grassknot","haze","headbutt","helpingHand","hex","hyperbeam","hypnosis","icePunch","knockoff","lightScreen","lowkick","lowSweep","meditate","megakick","megapunch","nastyPlot","nightmare","nightshade","poisongas","pound","poweruppunch","protect","psybeam","psychic","psychicnoise","psychicterrain","psyshock","psywave","rage","rainDance","reflect","rest","return","round","safeguard","scaryface","seismictoss","shadowBall","signalbeam","skullbash","storedpower","submission","sunnyDay","swagger","swift","synchronoise","takedown","teleport","terablast","thief","thunderpunch","thunderwave","toxic","trailblaze","triattack","trickRoom","wakeupslap","zapcannon","zenheadbutt"],"ninetales":["agility","bodyslam","burningjealousy","calmmind","captivate","charm","confide","confuseRay","covet","curse","darkpulse","dig","doubleedge","dreameater","ember","endure","energyball","extrasensory","facade","faketears","fireblast","firespin","flamecharge","flamethrower","flareBlitz","foulplay","frustration","gigaimpact","headbutt","heatwave","helpingHand","hex","hyperbeam","hypnosis","incinerate","inferno","irontail","laserfocus","mysticalfire","nastyPlot","nightshade","ominouswind","overheat","painsplit","payback","protect","psyshock","quickAttack","rage","reflect","rest","return","roar","round","safeguard","scorchingsands","shadowBall","skullbash","snarl","solarBeam","storedpower","sunnyDay","swagger","swift","tackle","tailslap","tailwhip","takedown","terablast","toxic","weatherball","willOWisp","zenheadbutt"],"arcanine":["aerialace","agility","bite","bodyslam","bulldoze","burnup","captivate","charm","closecombat","confide","covet","crunch","curse","dig","doubleedge","dragonbreath","dragonPulse","dragonrage","ember","endure","extremeSpeed","facade","fireblast","firefang","firespin","flamecharge","flamethrower","flamewheel","flareBlitz","frustration","gigaimpact","headbutt","heatcrash","heatwave","helpingHand","howl","hyperbeam","hyperVoice","incinerate","ironhead","irontail","laserfocus","leer","mudslap","outrage","overheat","playrough","protect","psychicfangs","rage","reflect","rest","retaliate","return","reversal","roar","rockclimb","rocksmash","round","safeguard","scaryface","scorchingsands","skullbash","snarl","solarBeam","strength","sunnyDay","superpower","swagger","swift","takedown","teleport","temperflare","terablast","thief","thunderfang","toxic","wildCharge","willOWisp"],"dugtrio":["aerialace","agility","allySwitch","assurance","astonish","beatup","bodyslam","bulldoze","captivate","charm","confide","curse","cut","dig","doubleedge","earthpower","earthquake","echoedvoice","endeavor","endure","facade","foulplay","frustration","furyswipes","gigaimpact","growl","headbutt","helpingHand","highhorsepower","honeclaws","hyperbeam","magnitude","mudbomb","mudshot","mudslap","nightSlash","protect","rage","rest","return","reversal","rockblast","rockSlide","rocksmash","rocktomb","rototiller","round","sandstorm","sandtomb","scaryface","scorchingsands","scratch","screech","shadowclaw","slash","sludgeBomb","sludgewave","smackdown","stealthRock","stompingtantrum","stoneEdge","suckerPunch","sunnyDay","swagger","swordsdance","takedown","terablast","thief","throatchop","toxic","triattack","uproar","workup"],"rhyperior":["ancientpower","aquatail","avalanche","blizzard","bodypress","bodyslam","breakingswipe","brickbreak","brutalswing","bulldoze","captivate","chipaway","confide","crunch","curse","cut","dig","doubleedge","dragonPulse","dragontail","drillrun","earthpower","earthquake","endeavor","endure","facade","fireblast","firefang","firepunch","flamethrower","flashCannon","focusblast","focuspunch","frustration","furyattack","furycutter","gigaimpact","hammerarm","headbutt","heatcrash","heavyslam","helpingHand","highhorsepower","hornattack","hydroPump","hyperbeam","icebeam","icefang","icePunch","icywind","incinerate","ironDefense","ironhead","irontail","megahorn","megakick","megapunch","metalclaw","meteorbeam","mudshot","mudslap","outrage","payback","payday","poisonjab","poweruppunch","protect","rainDance","rest","return","reversal","roar","rockblast","rockclimb","rockPolish","rockSlide","rocksmash","rocktomb","rockwrecker","rollout","round","sandstorm","scaryface","scorchingsands","shadowclaw","shockwave","smackdown","smartstrike","stealthRock","stomp","stompingtantrum","stoneEdge","strength","sunnyDay","supercellslam","superpower","surf","swagger","swordsdance","tackle","tailwhip","takedown","temperflare","terablast","thief","thunder","thunderbolt","thunderfang","thunderpunch","toxic","uproar","whirlpool"]};
-const HANDCRAFTED_IDS=new Set(Object.keys(SKILLS));
+
 for(const _id of Object.keys(GEN_SKILLS)){const _a=GEN_SKILLS[_id];SKILLS[_id]={name:_a[0],type:_a[1],cat:_a[2],power:_a[3],pp:_a[4],pattern:_a[5],desc:_a[6]};if(_a[7])Object.assign(SKILLS[_id],_a[7]);}
-/* 패턴 재배정: 부채꼴·체크무늬·Z·N·T를 포함해 전 기술에 다양하게 분배한다.
-   강하고 비싼(PP 적은) 기술은 좁게, 약하고 싼 기술은 넓게 — 기술 id 해시로 결정적 배정.
-   수제 기본 세트 기술, 자기/아군, 필드/함정, 자폭류(주변 폭발)는 기존 패턴을 유지한다. */
-(function redistributePatterns(){
-  const pools={
-    narrow:["row","column","i","up3","t","column"],
-    medium:["fan","z","n","t","h","x","around","cross","row","fan","z","n"],
-    wide:["checker","diamond","rowBand","around","cross","h","fan","z","n","checker"]
-  };
-  const hash=str=>{let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;};
-  for(const id of Object.keys(SKILLS)){
-    if(HANDCRAFTED_IDS.has(id))continue;
-    const s=SKILLS[id];
-    if(s.pattern==="self"||s.pattern==="ally"||s.terrainKind||s.hazard||s.hazardKind||s.explosion)continue;
-    let score;
-    if(s.power>0)score=s.power+manaOf(s)*0.8+(s.hits?15:0)+(s.pri>0?12:0);
-    else{
-      score=50+(20-s.pp)*1.5;
-      if(s.status&&["sleep","freeze","toxic"].includes(s.status.kind))score+=38;
-      if(s.confuse||s.leech)score+=30;
-      if(s.foeStage)score+=8;
+// Explicit balance rules keyed by stable move ID, independent of original PP.
+const MOVE_RULES={
+"vineWhip":{"pattern":"lash","cost":22,"desc":"맞은 상대를 내 쪽으로 당긴다. 상대 속박 → 위력 +15%.","zone":"bind"},
+"leechSeed":{"pattern":"lob","cost":24,"desc":"씨를 심어 라운드마다 체력을 빼앗아 회복한다. 풀 타입 무효."},
+"sleepPowder":{"pattern":"mist","cost":32,"desc":"맞으면 3슬롯 동안 잠든다. 풀 타입 무효."},
+"petalDance":{"pattern":"ring","cost":31,"desc":"사용 후 자신이 혼란에 빠진다. 상하좌우 인접 → 위력 +15%.","zone":"close"},
+"flamethrower":{"pattern":"flame","cost":25,"desc":"10% 확률로 화상. 같은 열 → 위력 +15%.","zone":"center"},
+"airSlash":{"pattern":"wing","cost":27,"desc":"30% 확률로 풀죽음. 다른 열 → 위력 +15%.","zone":"side"},
+"dragonClaw":{"pattern":"cut","cost":24,"desc":"다른 열 → 위력 +15%.","zone":"side"},
+"dragonDance":{"pattern":"self","cost":24,"desc":"공격·스피드 랭크 +1. 이동 거리 +1 (2라운드)."},
+"hydroPump":{"pattern":"beam","cost":32,"desc":"1칸 밀어냄. 전후 3칸 이상 → 위력 +15%.","throwAway":1,"zone":"tip"},
+"aquaJet":{"pattern":"jet","cost":21,"desc":"빠르게 공격한다. 공격 후 1칸 후퇴. 상대보다 빠르면 위력 +15%.","retreat":true,"zone":"speed"},
+"ironDefense":{"pattern":"self","cost":18,"desc":"방어 랭크 +2."},
+"surf":{"pattern":"tide","cost":29,"desc":"상대 1칸 내 동료 있음 → 위력 +15%.","zone":"pair"},
+"quickAttack":{"pattern":"jet","cost":19,"desc":"빠르게 공격한다. 상대보다 빠르면 위력 +15%.","zone":"speed"},
+"thunderbolt":{"pattern":"bolt","cost":24,"desc":"10% 확률로 마비. 상대 1칸 내 동료 있음 → 위력 +15%.","zone":"pair"},
+"voltSwitch":{"pattern":"arc","cost":26,"desc":"공격 후 자기 진영 쪽으로 1칸 후퇴한다. 상하좌우 인접 → 위력 +15%.","zone":"close"},
+"agility":{"pattern":"self","cost":19,"desc":"스피드 랭크 +2. 이동 거리 +1 (2라운드). 선제 사용.","pri":1},
+"hyperVoice":{"pattern":"voice","cost":27,"desc":"상대 1칸 내 동료 있음 → 위력 +15%.","zone":"pair"},
+"moonblast":{"pattern":"orb","cost":25,"desc":"30% 확률로 상대 특수공격 랭크 -1. 같은 열 → 위력 +15%.","zone":"center"},
+"helpingHand":{"pattern":"ally","cost":19,"desc":"아군 공격·특수공격 랭크 +1."},
+"mistyTerrain":{"pattern":"field","cost":21,"desc":"3라운드 미스트필드. 그 칸에서는 상태이상 무효, 드래곤 피해 절반."},
+"shadowBall":{"pattern":"orb","cost":22,"desc":"20% 확률로 상대 특수방어 랭크 -1. 상대 1칸 내 동료 없음 → 위력 +15%.","zone":"solo"},
+"confuseRay":{"pattern":"ray","cost":24,"desc":"맞으면 혼란 (이동 방향·조준이 틀어진다)."},
+"hypnosis":{"pattern":"gaze","cost":31,"desc":"맞으면 3슬롯 동안 잠든다."},
+"destinyBond":{"pattern":"self","cost":26,"desc":"다음 자기 차례까지, 공격으로 쓰러지면 공격한 상대도 함께 쓰러진다."},
+"dynamicPunch":{"pattern":"fist","cost":31,"desc":"맞으면 반드시 혼란. 상하좌우 인접 → 위력 +15%.","zone":"close"},
+"lowSweep":{"pattern":"trip","cost":28,"desc":"맞은 상대 스피드 랭크 -1. 같은 열 → 위력 +15%.","name":"안다리걸기 · 감속형","zone":"center"},
+"bulkUp":{"pattern":"self","cost":20,"desc":"공격·방어 랭크 +1."},
+"vitalThrow":{"pattern":"throw","cost":25,"desc":"맞은 상대를 바깥쪽으로 2칸 던진다. 벽에 부딪히면 충돌 피해. 가장자리 → 위력 +15%.","throwAway":2,"zone":"edge"},
+"teleport":{"pattern":"self","cost":12,"desc":"현재 칸을 제외한 보드 전체 중 완전 무작위 칸으로 이동한다."},
+"psychic":{"pattern":"focus","cost":23,"desc":"10% 확률로 상대 특수방어 랭크 -1. 상대 1칸 내 동료 없음 → 위력 +15%.","zone":"solo"},
+"dazzlingGleam":{"pattern":"nova","cost":29,"desc":"상대 1칸 내 동료 있음 → 위력 +15%.","zone":"pair"},
+"allySwitch":{"pattern":"ally","cost":12,"desc":"아군과 자리를 바꾼다."},
+"bonemerang":{"pattern":"returnPath","cost":30,"desc":"2회 타격. 다른 열 → 위력 +15%.","hits":2,"zone":"side"},
+"boneClub":{"pattern":"club","cost":20,"desc":"10% 확률로 풀죽음. 가장자리 → 위력 +15%.","zone":"edge"},
+"leer":{"pattern":"gaze","cost":11,"desc":"맞은 상대 방어 랭크 -1."},
+"earthquake":{"pattern":"quake","cost":36,"desc":"비행·부유 무효. 아군도 맞는다. 상하좌우 인접 → 위력 +15%.","zone":"close"},
+"stealthRock":{"pattern":"trap","cost":22,"desc":"뾰족한 바위를 깐다. 밟으면 바위 상성만큼 최대 체력 1/8 피해."},
+"bind":{"pattern":"grip","cost":19,"desc":"조여서 이동 카드를 막고 라운드마다 최대 체력 1/8 피해. 상하좌우 인접 → 위력 +15%.","zone":"close"},
+"rockPolish":{"pattern":"self","cost":23,"desc":"스피드 랭크 +2. 이동 거리 +1 (2라운드). 양측 함정을 제거.","clearHazards":true},
+"rockSlide":{"pattern":"rain","cost":23,"desc":"30% 확률로 풀죽음. 상대 1칸 내 동료 있음 → 위력 +15%.","zone":"pair"},
+"nightSlash":{"pattern":"cut","cost":24,"desc":"급소에 맞기 쉽다 (1/8). 상대 HP 절반 이하 → 위력 +15%.","zone":"wound"},
+"recover":{"pattern":"self","cost":29,"desc":"최대 체력의 절반을 회복한다."},
+"rapidSpin":{"pattern":"ring","cost":24,"desc":"주변을 돌며 함정·필드·씨뿌리기·조이기를 걷어내고 스피드 랭크 +1. 이동 거리 +1 (2라운드). 상하좌우 인접 → 위력 +15%.","zone":"close"},
+"dragonPulse":{"pattern":"pulse","cost":24,"desc":"다른 열 → 위력 +15%.","zone":"side"},
+"rainDance":{"pattern":"self","cost":18,"desc":"3라운드 비. 물 기술 1.5배, 불꽃 기술 절반."},
+"explosion":{"pattern":"blast","cost":47,"desc":"주변 8칸을 폭발시킨다. 사용자는 쓰러진다. 상하좌우 인접 → 위력 +15%.","zone":"close"},
+"lightScreen":{"pattern":"self","cost":23,"desc":"3라운드 동안 우리 팀이 받는 특수 피해 절반."},
+"flashCannon":{"pattern":"beam","cost":22,"desc":"10% 확률로 상대 특수방어 랭크 -1. 사용 직전 PP 60 이상 → 위력 +15%.","zone":"charged"},
+"electricTerrain":{"pattern":"field","cost":22,"desc":"3라운드 일렉트릭필드. 그 칸에서 쓰는 전기 기술 1.3배, 잠듦 무효."},
+"magnetRise":{"pattern":"self","cost":15,"desc":"3라운드 동안 떠올라 땅 기술이 맞지 않는다."},
+"powerWhip":{"pattern":"lash","cost":31,"desc":"상대 속박 → 위력 +15%.","zone":"bind"},
+"ingrain":{"pattern":"self","cost":20,"desc":"뿌리를 박아 라운드마다 최대 체력 1/8 회복."},
+"grassyTerrain":{"pattern":"field","cost":21,"desc":"3라운드 그래스필드. 그 칸에서 풀 기술 1.3배, 지진 피해 절반, 라운드마다 조금 회복."},
+"solarBeam":{"pattern":"beam","cost":29,"desc":"쾌청 → 위력 +15%.","zone":"sun"},
+"braveBird":{"pattern":"dive","cost":25,"desc":"준 피해의 1/3 반동. 다른 열 → 위력 +15%.","zone":"side"},
+"crossPoison":{"pattern":"cut","cost":25,"desc":"급소에 맞기 쉽고 10% 확률로 독. 다른 열 → 위력 +15%.","zone":"side"},
+"sludgeBomb":{"pattern":"lob","cost":23,"desc":"30% 확률로 독. 상대 1칸 내 동료 있음 → 위력 +15%.","zone":"pair"},
+"toxic":{"pattern":"dart","cost":24,"desc":"맹독 상태. 라운드마다 피해가 늘어난다."},
+"willOWisp":{"pattern":"orb","cost":23,"desc":"맞으면 화상. 물리 피해가 절반이 된다."},
+"reflect":{"pattern":"self","cost":23,"desc":"3라운드 동안 우리 팀이 받는 물리 피해 절반."},
+"trickRoom":{"pattern":"self","cost":25,"desc":"3라운드 동안 느린 포켓몬부터 행동한다. 다시 쓰면 해제."},
+"icePunch":{"pattern":"fist","cost":22,"desc":"10% 확률로 얼음. 눈 → 위력 +15%.","zone":"snow"},
+"nastyPlot":{"pattern":"self","cost":21,"desc":"특수공격 랭크 +2."},
+"sunnyDay":{"pattern":"self","cost":18,"desc":"3라운드 쾌청. 불꽃 기술 1.5배, 물 기술 절반."},
+"flareBlitz":{"pattern":"rush","cost":27,"desc":"준 피해의 1/3 반동, 10% 화상. 전후 3칸 이상 → 위력 +15%.","zone":"tip"},
+"extremeSpeed":{"pattern":"jet","cost":31,"desc":"빠르게 공격한다. 상대보다 빠르면 위력 +15%.","zone":"speed"},
+"wildCharge":{"pattern":"rush","cost":22,"desc":"준 피해의 1/4 반동. 전후 3칸 이상 → 위력 +15%.","zone":"tip"},
+"stoneEdge":{"pattern":"spike","cost":27,"desc":"급소에 맞기 쉽다 (1/8). 가장자리 → 위력 +15%.","zone":"edge"},
+"suckerPunch":{"pattern":"ambush","cost":29,"desc":"빠르게 공격한다. 상대 HP 절반 이하 → 위력 +15%.","zone":"wound"},
+"megahorn":{"pattern":"pierce","cost":29,"desc":"상대 HP 최대 → 위력 +15%.","zone":"full"},
+"absorb":{"pattern":"grip","cost":18,"desc":"준 피해의 절반을 회복한다. 상대 속박 → 위력 +15%.","zone":"bind"},
+"acidspray":{"pattern":"lob","cost":17,"desc":"상대 특수방어 -2 랭크. 같은 열 → 위력 +15%.","zone":"center"},
+"acrobatics":{"pattern":"dive","cost":17,"desc":"상대보다 빠르면 위력 +15%.","zone":"speed"},
+"aerialace":{"pattern":"slice","cost":18,"desc":"상대보다 빠르면 위력 +15%.","zone":"speed"},
+"aircutter":{"pattern":"wing","cost":24,"desc":"급소에 맞기 쉽다 (1/8). 다른 열 → 위력 +15%.","zone":"side"},
+"alluringvoice":{"pattern":"voice","cost":25,"desc":"상대 1칸 내 동료 있음 → 위력 +15%.","zone":"pair"},
+"amnesia":{"pattern":"self","cost":18,"desc":"특수방어 +2 랭크."},
+"ancientpower":{"pattern":"rain","cost":21,"desc":"10% 확률로 자신 공격 +1·방어 +1·특수공격 +1·특수방어 +1·스피드 +1 랭크. 이동 거리 +1 (2라운드). 모래바람 → 위력 +15%.","zone":"sand"},
+"aquatail":{"pattern":"tail","cost":30,"desc":"다른 열 → 위력 +15%.","zone":"side"},
+"assurance":{"pattern":"pounce","cost":20,"desc":"상대 HP 절반 이하 → 위력 +15%.","zone":"wound"},
+"astonish":{"pattern":"ambush","cost":20,"desc":"30% 확률로 풀죽음. 상하좌우 인접 → 위력 +15%.","zone":"close"},
+"aurasphere":{"pattern":"orb","cost":21,"desc":"상대 1칸 내 동료 없음 → 위력 +15%.","zone":"solo"},
+"autotomize":{"pattern":"self","cost":13,"desc":"스피드 +2 랭크. 이동 거리 +1 (2라운드). 방어 -1.","stage":{"def":-1,"spe":2}},
+"avalanche":{"pattern":"fall","cost":17,"desc":"상대보다 느리면 위력 +15%.","zone":"slow"},
+"babydolleyes":{"pattern":"gaze","cost":13,"desc":"상대 공격 -1 랭크."},
+"barrage":{"pattern":"burst","cost":15,"desc":"같은 열 → 위력 +15%.","zone":"center"},
+"barrier":{"pattern":"self","cost":22,"desc":"방어 +2 랭크. 선제 사용.","pri":1},
+"beatup":{"pattern":"pack","cost":22,"desc":"자신 HP 절반 이하 → 위력 +15%.","zone":"behind"},
+"belch":{"pattern":"mist","cost":31,"desc":"상대 상태이상 → 위력 +15%.","zone":"bad"},
+"bellydrum":{"pattern":"self","cost":28,"desc":"체력 절반을 잃고 공격 랭크를 최대로 올린다."},
+"bite":{"pattern":"bite","cost":25,"desc":"30% 확률로 풀죽음. 상하좌우 인접 → 위력 +15%.","zone":"close"},
+"blastburn":{"pattern":"blast","cost":40,"desc":"반동 턴 없이 바로 쓴다. 쾌청 → 위력 +15%.","zone":"sun"},
+"blazekick":{"pattern":"kick","cost":28,"desc":"10% 확률로 화상. 급소에 맞기 쉽다 (1/8). 같은 열 → 위력 +15%.","zone":"center"},
+"blizzard":{"pattern":"storm","cost":30,"desc":"10% 확률로 얼음. 눈 → 위력 +15%.","zone":"snow"},
+"bodypress":{"pattern":"slam","cost":26,"desc":"방어 능력치로 공격한다. 가장자리 → 위력 +15%.","zone":"edge"},
+"bodyslam":{"pattern":"slam","cost":29,"desc":"30% 확률로 마비. 같은 열 → 위력 +15%.","zone":"center"},
+"bonerush":{"pattern":"club","cost":21,"desc":"같은 열 → 위력 +15%.","zone":"center"},
+"bounce":{"pattern":"dive","cost":24,"desc":"30% 확률로 마비. 모으는 턴 없이 바로 나간다. 상대 HP 최대 → 위력 +15%.","zone":"full"},
+"breakingswipe":{"pattern":"tail","cost":29,"desc":"상대 공격 -1 랭크. 다른 열 → 위력 +15%.","zone":"side"},
+"brickbreak":{"pattern":"chop","cost":27,"desc":"상대 장막을 깨뜨린다. 다른 열 → 위력 +15%.","zone":"side"},
+"brine":{"pattern":"spray","cost":23,"desc":"상대 체력이 절반 이하이면 위력 2배. 다른 열 → 위력 +15%.","zone":"side"},
+"brutalswing":{"pattern":"ring","cost":22,"desc":"상대 1칸 내 동료 있음 → 위력 +15%.","zone":"pair"},
+"bubble":{"pattern":"spray","cost":16,"desc":"10% 확률로 상대 스피드 -1 랭크. 다른 열 → 위력 +15%.","zone":"side"},
+"bubblebeam":{"pattern":"ray","cost":19,"desc":"10% 확률로 상대 스피드 -1 랭크. 비 → 위력 +15%.","zone":"rain"},
+"bulldoze":{"pattern":"quake","cost":34,"desc":"상대 스피드 -1 랭크. 상하좌우 인접 → 위력 +15%.","zone":"close"},
+"bulletseed":{"pattern":"burst","cost":21,"desc":"같은 열 → 위력 +15%.","zone":"center"},
+"burningjealousy":{"pattern":"flame","cost":21,"desc":"상대 상태이상 → 위력 +15%.","zone":"bad"},
+"burnup":{"pattern":"flame","cost":32,"desc":"쾌청 → 위력 +15%.","zone":"sun"},
+"calmmind":{"pattern":"self","cost":22,"desc":"특수공격 +1·특수방어 +1 랭크."},
+"captivate":{"pattern":"gaze","cost":16,"desc":"상대 특수공격 -2 랭크."},
+"charge":{"pattern":"self","cost":16,"desc":"특수방어 +1 랭크. PP 8 회복.","refund":8},
+"chargebeam":{"pattern":"ray","cost":18,"desc":"70% 확률로 자신 특수공격 +1 랭크. 사용 직전 PP 60 이상 → 위력 +15%.","zone":"charged"},
+"charm":{"pattern":"gaze","cost":17,"desc":"상대 공격 -2 랭크."},
+"chillingwater":{"pattern":"spray","cost":23,"desc":"상대 공격 -1 랭크. 다른 열 → 위력 +15%.","zone":"side"},
+"chipaway":{"pattern":"bite","cost":24,"desc":"상대 방어 랭크 상승을 무시한다. 상대 HP 절반 이하 → 위력 +15%.","zone":"wound"},
+"clearsmog":{"pattern":"mist","cost":18,"desc":"맞은 상대 랭크 변화를 없앤다. 같은 열 → 위력 +15%.","zone":"center"},
+"closecombat":{"pattern":"fist","cost":27,"desc":"자신 방어 -1·특수방어 -1 랭크. 상하좌우 인접 → 위력 +15%.","zone":"close"},
+"coaching":{"pattern":"ally","cost":20,"desc":"아군 공격 +1·방어 +1 랭크."},
+"confide":{"pattern":"whisper","cost":12,"desc":"상대 특수공격 -1 랭크."},
+"confusion":{"pattern":"focus","cost":15,"desc":"10% 확률로 혼란. 상대 1칸 내 동료 없음 → 위력 +15%.","zone":"solo"},
+"constrict":{"pattern":"grip","cost":14,"desc":"10% 확률로 상대 스피드 -1 랭크. 상하좌우 인접 → 위력 +15%.","zone":"close"},
+"cosmicpower":{"pattern":"self","cost":20,"desc":"방어 +1·특수방어 +1 랭크."},
+"covet":{"pattern":"pounce","cost":20,"desc":"같은 열 → 위력 +15%.","zone":"center"},
+"crosschop":{"pattern":"chop","cost":31,"desc":"급소에 맞기 쉽다 (1/8). 다른 열 → 위력 +15%.","zone":"side"},
+"crunch":{"pattern":"bite","cost":27,"desc":"20% 확률로 상대 방어 -1 랭크. 상대 HP 절반 이하 → 위력 +15%.","zone":"wound"},
+"curse":{"pattern":"gaze","cost":24,"desc":"저주를 걸어 라운드마다 최대 체력 1/4 피해. 고스트가 아니면 공격·방어 +1, 스피드 -1."},
+"cut":{"pattern":"cut","cost":19,"desc":"가장자리 → 위력 +15%.","zone":"edge"},
+"darkestlariat":{"pattern":"ring","cost":27,"desc":"상대 방어 랭크 상승을 무시한다. 상하좌우 인접 → 위력 +15%.","zone":"close"},
+"darkpulse":{"pattern":"pulse","cost":25,"desc":"20% 확률로 풀죽음. 다른 열 → 위력 +15%.","zone":"side"},
+"defensecurl":{"pattern":"self","cost":11,"desc":"방어 +1 랭크. 후공, PP 5 회복.","pri":-1,"refund":5},
+"defog":{"pattern":"self","cost":16,"desc":"함정·필드·장막을 모두 걷어낸다."},
+"detect":{"pattern":"self","cost":20,"desc":"이번 슬롯 피해를 받지 않는다. 방어보다 우선도 1 높음.","pri":5},
+"dig":{"pattern":"tunnel","cost":23,"desc":"모으는 턴 없이 바로 나간다. 지하에서 방어를 뚫음. 상대 1칸 내 동료 없음 → 위력 +15%.","breakGuard":true,"zone":"solo"},
+"disarmingvoice":{"pattern":"voice","cost":18,"desc":"다른 열 → 위력 +15%.","zone":"side"},
+"discharge":{"pattern":"nova","cost":31,"desc":"30% 확률로 마비. 상대 1칸 내 동료 있음 → 위력 +15%.","zone":"pair"},
+"dive":{"pattern":"tunnel","cost":20,"desc":"모으는 턴 없이 바로 나간다. 비 → 위력 +15%.","zone":"rain"},
+"doubleedge":{"pattern":"rush","cost":26,"desc":"준 피해의 1/3 반동. 전후 3칸 이상 → 위력 +15%.","zone":"tip"},
+"doublehit":{"pattern":"club","cost":20,"desc":"같은 열 → 위력 +15%.","zone":"center"},
+"doubleslap":{"pattern":"slap","cost":20,"desc":"다른 열 → 위력 +15%.","zone":"side"},
+"dracometeor":{"pattern":"meteor","cost":28,"desc":"자신 특수공격 -2 랭크. 상대 1칸 내 동료 있음 → 위력 +15%.","zone":"pair"},
+"dragonbreath":{"pattern":"flame","cost":20,"desc":"30% 확률로 마비. 같은 열 → 위력 +15%.","zone":"center"},
+"dragoncheer":{"pattern":"ally","cost":17,"desc":"아군이 급소에 맞기 쉬워진다."},
+"dragonrage":{"pattern":"ray","cost":17,"desc":"고정 40 피해."},
+"dragontail":{"pattern":"tail","cost":29,"desc":"맞은 상대를 바깥쪽으로 2칸 던진다. 벽에 부딪히면 충돌 피해. 다른 열 → 위력 +15%.","zone":"side"},
+"drainingkiss":{"pattern":"kiss","cost":25,"desc":"준 피해의 3/4을 회복한다. 상하좌우 인접 → 위력 +15%.","zone":"close"},
+"drainpunch":{"pattern":"fist","cost":24,"desc":"준 피해의 절반을 회복한다. 상하좌우 인접 → 위력 +15%.","zone":"close"},
+"dreameater":{"pattern":"focus","cost":22,"desc":"준 피해의 절반을 회복한다. 잠든 상대에게만 맞는다. 같은 열 → 위력 +15%.","zone":"center"},
+"drillrun":{"pattern":"pierce","cost":23,"desc":"급소에 맞기 쉽다 (1/8). 전후 3칸 이상 → 위력 +15%.","zone":"tip"},
+"dualchop":{"pattern":"chop","cost":25,"desc":"다른 열 → 위력 +15%.","zone":"side"},
+"dualwingbeat":{"pattern":"wing","cost":26,"desc":"다른 열 → 위력 +15%.","zone":"side"},
+"earthpower":{"pattern":"spike","cost":23,"desc":"10% 확률로 상대 특수방어 -1 랭크. 가장자리 → 위력 +15%.","zone":"edge"},
+"echoedvoice":{"pattern":"voice","cost":18,"desc":"다른 열 → 위력 +15%.","zone":"side"},
+"eerieimpulse":{"pattern":"voice","cost":16,"desc":"상대 특수공격 -2 랭크."},
+"eggbomb":{"pattern":"lob","cost":24,"desc":"같은 열 → 위력 +15%.","zone":"center"},
+"electroball":{"pattern":"orb","cost":21,"desc":"상대보다 빠르면 위력 +15%.","zone":"speed"},
+"electroweb":{"pattern":"net","cost":24,"desc":"상대 스피드 -1 랭크. 같은 열 → 위력 +15%.","zone":"center"},
+"ember":{"pattern":"spark","cost":17,"desc":"10% 확률로 화상. 같은 열 → 위력 +15%.","zone":"center"},
+"endeavor":{"pattern":"grip","cost":24,"desc":"상대 체력을 자기 체력과 같게 만든다."},
+"endure":{"pattern":"self","cost":16,"desc":"이번 슬롯 체력 1로 버틴다."},
+"energyball":{"pattern":"orb","cost":23,"desc":"10% 확률로 상대 특수방어 -1 랭크. 같은 열 → 위력 +15%.","zone":"center"},
+"expandingforce":{"pattern":"fieldWave","cost":31,"desc":"상대 1칸 내 동료 있음 → 위력 +15%.","zone":"pair"},
+"extrasensory":{"pattern":"focus","cost":22,"desc":"10% 확률로 풀죽음. 상대 1칸 내 동료 없음 → 위력 +15%.","zone":"solo"},
+"facade":{"pattern":"rush","cost":24,"desc":"자신이 상태이상이면 위력 2배. 자신 HP 절반 이하 → 위력 +15%.","zone":"behind"},
+"fairywind":{"pattern":"breeze","cost":16,"desc":"다른 열 → 위력 +15%.","zone":"side"},
+"fakeout":{"pattern":"slap","cost":40,"desc":"100% 확률로 풀죽음. 상대 HP 최대 → 위력 +15%.","zone":"full"},
+"faketears":{"pattern":"gaze","cost":16,"desc":"상대 특수방어 -2 랭크."},
+"falseswipe":{"pattern":"cut","cost":17,"desc":"다른 열 → 위력 +15%.","zone":"side"},
+"feint":{"pattern":"ambush","cost":29,"desc":"방어를 깨고 공격한다. 상대보다 빠르면 위력 +15%.","zone":"speed"},
+"fireblast":{"pattern":"star","cost":34,"desc":"10% 확률로 화상. 상대 1칸 내 동료 있음 → 위력 +15%.","zone":"pair"},
+"firefang":{"pattern":"bite","cost":25,"desc":"10% 확률로 화상. 10% 확률로 풀죽음. 상하좌우 인접 → 위력 +15%.","zone":"close"},
+"firepledge":{"pattern":"spike","cost":21,"desc":"전후 3칸 이상 → 위력 +15%.","zone":"tip"},
+"firepunch":{"pattern":"fist","cost":22,"desc":"10% 확률로 화상. 상하좌우 인접 → 위력 +15%.","zone":"close"},
+"firespin":{"pattern":"vortex","cost":17,"desc":"조여서 이동 카드를 막고 라운드마다 최대 체력 1/8 피해. 같은 열 → 위력 +15%.","zone":"center"},
+"flameburst":{"pattern":"lob","cost":18,"desc":"상대 1칸 내 동료 있음 → 위력 +15%.","zone":"pair"},
+"flamecharge":{"pattern":"rush","cost":24,"desc":"자신 스피드 +1 랭크. 이동 거리 +1 (2라운드). 상대보다 빠르면 위력 +15%.","zone":"speed"},
+"flamewheel":{"pattern":"ring","cost":23,"desc":"10% 확률로 화상. 상하좌우 인접 → 위력 +15%.","zone":"close"},
+"flipturn":{"pattern":"tail","cost":26,"desc":"공격 후 자기 진영 쪽으로 1칸 후퇴한다. 다른 열 → 위력 +15%.","zone":"side"},
+"fly":{"pattern":"dive","cost":24,"desc":"모으는 턴 없이 바로 나간다. 다른 열 → 위력 +15%.","zone":"side"},
+"focusblast":{"pattern":"orb","cost":29,"desc":"10% 확률로 상대 특수방어 -1 랭크. 상대 1칸 내 동료 없음 → 위력 +15%.","zone":"solo"},
+"focusenergy":{"pattern":"self","cost":14,"desc":"급소에 맞기 쉬워진다."},
+"focuspunch":{"pattern":"fist","cost":36,"desc":"자신 HP 절반 이하 → 위력 +15%.","zone":"behind"},
+"foulplay":{"pattern":"bite","cost":29,"desc":"상대 공격 능력치로 공격한다. 상대 1칸 내 동료 없음 → 위력 +15%.","zone":"solo"},
+"frenzyplant":{"pattern":"root","cost":36,"desc":"반동 턴 없이 바로 쓴다. 쾌청 → 위력 +15%.","zone":"sun"},
+"frustration":{"pattern":"fist","cost":24,"desc":"상대 HP 절반 이하 → 위력 +15%.","zone":"wound"},
+"furyattack":{"pattern":"pierce","cost":14,"desc":"전후 3칸 이상 → 위력 +15%.","zone":"tip"},
+"furycutter":{"pattern":"cut","cost":17,"desc":"다른 열 → 위력 +15%.","zone":"side"},
+"furyswipes":{"pattern":"slap","cost":21,"desc":"다른 열 → 위력 +15%.","zone":"side"},
+"futuresight":{"pattern":"meteor","cost":30,"desc":"후공, 상대 방어 랭크 상승 무시. 상대 1칸 내 동료 없음 → 위력 +15%.","pri":-2,"ignoreDefStage":true,"zone":"solo"},
+"gigadrain":{"pattern":"grip","cost":28,"desc":"준 피해의 절반을 회복한다. 상대 속박 → 위력 +15%.","zone":"bind"},
+"gigaimpact":{"pattern":"rush","cost":36,"desc":"반동 턴 없이 바로 쓴다. 자신 HP 절반 이하 → 위력 +15%.","zone":"behind"},
+"grassknot":{"pattern":"root","cost":25,"desc":"50% 확률로 스피드 -1. 전후 3칸 이상 → 위력 +15%.","foeStage":{"spe":-1},"foeStageChance":0.5,"zone":"tip"},
+"grasspledge":{"pattern":"root","cost":23,"desc":"전후 3칸 이상 → 위력 +15%.","zone":"tip"},
+"grassyglide":{"pattern":"jet","cost":18,"desc":"상대보다 빠르면 위력 +15%.","zone":"speed"},
+"growl":{"pattern":"voice","cost":12,"desc":"상대 공격 -1 랭크."},
+"growth":{"pattern":"self","cost":21,"desc":"공격 +1·특수공격 +1 랭크. 쾌청이면 공격과 특수공격을 추가로 1씩 올림.","sunGrowth":true},
+"gunkshot":{"pattern":"lob","cost":29,"desc":"30% 확률로 독. 가장자리 → 위력 +15%.","zone":"edge"},
+"gyroball":{"pattern":"rush","cost":23,"desc":"상대보다 느리면 위력 +15%.","zone":"slow"},
+"hail":{"pattern":"self","cost":25,"desc":"3라운드 눈. 얼음 타입 방어 상승. 얼음 타입 외 전원 최대 HP 1/16 피해.","chip":true},
+"hammerarm":{"pattern":"club","cost":23,"desc":"자신 스피드 -1 랭크. 가장자리 → 위력 +15%.","zone":"edge"},
+"harden":{"pattern":"self","cost":8,"desc":"방어 +1 랭크."},
+"hardpress":{"pattern":"slam","cost":26,"desc":"상대 HP 최대 → 위력 +15%.","zone":"full"},
+"haze":{"pattern":"self","cost":19,"desc":"전원 랭크 변화를 없앤다."},
+"headbutt":{"pattern":"ram","cost":21,"desc":"30% 확률로 풀죽음. 상하좌우 인접 → 위력 +15%.","zone":"close"},
+"healbell":{"pattern":"self","cost":23,"desc":"우리 팀 상태이상을 모두 치료한다."},
+"heatcrash":{"pattern":"slam","cost":28,"desc":"가장자리 → 위력 +15%.","zone":"edge"},
+"heatwave":{"pattern":"storm","cost":27,"desc":"10% 확률로 화상. 전후 3칸 이상 → 위력 +15%.","zone":"tip"},
+"heavyslam":{"pattern":"slam","cost":28,"desc":"상대보다 느리면 위력 +15%.","zone":"slow"},
+"hex":{"pattern":"focus","cost":21,"desc":"상태이상 상대에게 위력 2배. 상대 상태이상 → 위력 +15%.","zone":"bad"},
+"highhorsepower":{"pattern":"pierce","cost":24,"desc":"가장자리 → 위력 +15%.","zone":"edge"},
+"honeclaws":{"pattern":"self","cost":18,"desc":"공격 +1 랭크. 급소율 상승.","critBoost":true},
+"hornattack":{"pattern":"pierce","cost":18,"desc":"전후 3칸 이상 → 위력 +15%.","zone":"tip"},
+"howl":{"pattern":"self","cost":17,"desc":"공격 +1 랭크. 동료도 공격 +1.","allyStage":{"atk":1}},
+"hurricane":{"pattern":"vortex","cost":27,"desc":"30% 확률로 혼란. 비 → 위력 +15%.","zone":"rain"},
+"hydrocannon":{"pattern":"beam","cost":35,"desc":"반동 턴 없이 바로 쓴다. 비 → 위력 +15%.","zone":"rain"},
+"hyperbeam":{"pattern":"beam","cost":35,"desc":"반동 턴 없이 바로 쓴다. 사용 직전 PP 60 이상 → 위력 +15%.","zone":"charged"},
+"icebeam":{"pattern":"ray","cost":24,"desc":"10% 확률로 얼음. 눈 → 위력 +15%.","zone":"snow"},
+"icefang":{"pattern":"bite","cost":25,"desc":"10% 확률로 얼음. 10% 확률로 풀죽음. 눈 → 위력 +15%.","zone":"snow"},
+"icespinner":{"pattern":"ring","cost":26,"desc":"눈 → 위력 +15%.","zone":"snow"},
+"icywind":{"pattern":"breeze","cost":24,"desc":"상대 스피드 -1 랭크. 눈 → 위력 +15%.","zone":"snow"},
+"incinerate":{"pattern":"flame","cost":19,"desc":"쾌청 → 위력 +15%.","zone":"sun"},
+"inferno":{"pattern":"spike","cost":30,"desc":"맞으면 반드시 화상 상태가 된다. 전후 3칸 이상 → 위력 +15%.","zone":"tip"},
+"infestation":{"pattern":"grip","cost":20,"desc":"조여서 이동 카드를 막고 라운드마다 최대 체력 1/8 피해. 상대 상태이상 → 위력 +15%.","zone":"bad"},
+"ironhead":{"pattern":"ram","cost":23,"desc":"30% 확률로 풀죽음. 상하좌우 인접 → 위력 +15%.","zone":"close"},
+"irontail":{"pattern":"tail","cost":33,"desc":"30% 확률로 상대 방어 -1 랭크. 다른 열 → 위력 +15%.","zone":"side"},
+"karatechop":{"pattern":"chop","cost":21,"desc":"급소에 맞기 쉽다 (1/8). 다른 열 → 위력 +15%.","zone":"side"},
+"knockoff":{"pattern":"slap","cost":23,"desc":"상대 HP 절반 이하 → 위력 +15%.","zone":"wound"},
+"laserfocus":{"pattern":"self","cost":15,"desc":"다음 기술이 반드시 급소에 맞는다."},
+"lastresort":{"pattern":"rush","cost":34,"desc":"상대 HP 최대 → 위력 +15%.","zone":"full"},
+"leafstorm":{"pattern":"storm","cost":30,"desc":"자신 특수공격 -2 랭크. 전후 3칸 이상 → 위력 +15%.","zone":"tip"},
+"leechlife":{"pattern":"bite","cost":29,"desc":"준 피해의 절반을 회복한다. 상하좌우 인접 → 위력 +15%.","zone":"close"},
+"lick":{"pattern":"kiss","cost":18,"desc":"30% 확률로 마비. 상하좌우 인접 → 위력 +15%.","zone":"close"},
+"liquidation":{"pattern":"rush","cost":25,"desc":"20% 확률로 상대 방어 -1 랭크. 전후 3칸 이상 → 위력 +15%.","zone":"tip"},
+"lowkick":{"pattern":"kick","cost":24,"desc":"상대보다 느리면 위력 +15%.","name":"안다리걸기 · 중량형","zone":"slow"},
+"magicalleaf":{"pattern":"slice","cost":18,"desc":"상대보다 빠르면 위력 +15%.","zone":"speed"},
+"magnetbomb":{"pattern":"lob","cost":16,"desc":"같은 열 → 위력 +15%.","zone":"center"},
+"magneticflux":{"pattern":"self","cost":28,"desc":"방어 +1·특수방어 +1 랭크. 아군 방어 +1·특수방어 +1 랭크."},
+"magnitude":{"pattern":"quake","cost":30,"desc":"모래바람 → 위력 +15%.","zone":"sand"},
+"meditate":{"pattern":"self","cost":12,"desc":"공격 +1 랭크. PP 4 회복.","refund":4},
+"megadrain":{"pattern":"grip","cost":22,"desc":"준 피해의 절반을 회복한다. 상대 속박 → 위력 +15%.","zone":"bind"},
+"megakick":{"pattern":"kick","cost":32,"desc":"가장자리 → 위력 +15%.","zone":"edge"},
+"megapunch":{"pattern":"fist","cost":22,"desc":"상대보다 느리면 위력 +15%.","zone":"slow"},
+"memento":{"pattern":"gaze","cost":18,"desc":"상대 공격 -2·특수공격 -2 랭크. 자신은 쓰러진다."},
+"metalclaw":{"pattern":"cut","cost":19,"desc":"10% 확률로 자신 공격 +1 랭크. 다른 열 → 위력 +15%.","zone":"side"},
+"metalsound":{"pattern":"voice","cost":19,"desc":"상대 특수방어 -2 랭크."},
+"meteorbeam":{"pattern":"beam","cost":29,"desc":"모으는 턴 없이 바로 나간다. 사용 직전 PP 60 이상 → 위력 +15%.","zone":"charged"},
+"mirrorshot":{"pattern":"burst","cost":19,"desc":"같은 열 → 위력 +15%.","zone":"center"},
+"mistyexplosion":{"pattern":"blast","cost":18,"desc":"주변을 폭발시킨다. 사용자는 쓰러진다. 상하좌우 인접 → 위력 +15%.","zone":"close"},
+"morningsun":{"pattern":"self","cost":27,"desc":"최대 체력의 절반을 회복한다. 쾌청 시 1/6 추가 회복.","sunHeal":true},
+"mudbomb":{"pattern":"lob","cost":17,"desc":"같은 열 → 위력 +15%.","zone":"center"},
+"muddywater":{"pattern":"tide","cost":31,"desc":"30% 확률로 스피드 -1. 상대 1칸 내 동료 있음 → 위력 +15%.","foeStage":{"spe":-1},"foeStageChance":0.3,"zone":"pair"},
+"mudshot":{"pattern":"dart","cost":22,"desc":"상대 스피드 -1 랭크. 전후 3칸 이상 → 위력 +15%.","zone":"tip"},
+"mudslap":{"pattern":"spray","cost":12,"desc":"다른 열 → 위력 +15%.","zone":"side"},
+"mudsport":{"pattern":"self","cost":15,"desc":"3라운드 우리 팀이 받는 전기 피해 절반."},
+"mysticalfire":{"pattern":"flame","cost":27,"desc":"상대 특수공격 -1 랭크. 쾌청 → 위력 +15%.","zone":"sun"},
+"nightmare":{"pattern":"gaze","cost":20,"desc":"잠든 상대에게 라운드마다 최대 체력 1/4 피해."},
+"nightshade":{"pattern":"focus","cost":20,"desc":"고정 50 피해."},
+"nuzzle":{"pattern":"kiss","cost":20,"desc":"맞으면 반드시 마비 상태가 된다. 상하좌우 인접 → 위력 +15%.","zone":"close"},
+"ominouswind":{"pattern":"breeze","cost":23,"desc":"10% 확률로 자신 공격 +1·방어 +1·특수공격 +1·특수방어 +1·스피드 +1 랭크. 이동 거리 +1 (2라운드). 다른 열 → 위력 +15%.","zone":"side"},
+"outrage":{"pattern":"ring","cost":31,"desc":"사용 후 자신이 혼란에 빠진다. 상하좌우 인접 → 위력 +15%.","zone":"close"},
+"overheat":{"pattern":"flame","cost":29,"desc":"자신 특수공격 -2 랭크. 같은 열 → 위력 +15%.","zone":"center"},
+"painsplit":{"pattern":"grip","cost":23,"desc":"상대와 체력을 나눠 평균으로 만든다."},
+"payback":{"pattern":"pounce","cost":18,"desc":"상대 HP 절반 이하 → 위력 +15%.","zone":"wound"},
+"payday":{"pattern":"burst","cost":14,"desc":"같은 열 → 위력 +15%.","zone":"center"},
+"petalblizzard":{"pattern":"storm","cost":25,"desc":"상대 1칸 내 동료 있음 → 위력 +15%.","zone":"pair"},
+"phantomforce":{"pattern":"tunnel","cost":25,"desc":"방어를 깨고 공격한다. 모으는 턴 없이 바로 나간다. 상대 HP 최대 → 위력 +15%.","zone":"full"},
+"playnice":{"pattern":"gaze","cost":12,"desc":"상대 공격 -1 랭크."},
+"playrough":{"pattern":"grip","cost":29,"desc":"10% 확률로 상대 공격 -1 랭크. 상하좌우 인접 → 위력 +15%.","zone":"close"},
+"pluck":{"pattern":"bite","cost":22,"desc":"상하좌우 인접 → 위력 +15%.","zone":"close"},
+"poisonfang":{"pattern":"bite","cost":23,"desc":"50% 확률로 맹독. 상대 상태이상 → 위력 +15%.","zone":"bad"},
+"poisongas":{"pattern":"mist","cost":25,"desc":"맞으면 독 상태가 된다."},
+"poisonjab":{"pattern":"pierce","cost":23,"desc":"30% 확률로 독. 전후 3칸 이상 → 위력 +15%.","zone":"tip"},
+"poisonpowder":{"pattern":"mist","cost":22,"desc":"맞으면 독 상태가 된다."},
+"poltergeist":{"pattern":"focus","cost":26,"desc":"상대 1칸 내 동료 없음 → 위력 +15%.","zone":"solo"},
+"pound":{"pattern":"slap","cost":19,"desc":"다른 열 → 위력 +15%.","zone":"side"},
+"powergem":{"pattern":"burst","cost":22,"desc":"같은 열 → 위력 +15%.","zone":"center"},
+"poweruppunch":{"pattern":"fist","cost":19,"desc":"자신 공격 +1 랭크. 상하좌우 인접 → 위력 +15%.","zone":"close"},
+"protect":{"pattern":"self","cost":19,"desc":"이번 슬롯 피해를 받지 않는다."},
+"psybeam":{"pattern":"ray","cost":19,"desc":"10% 확률로 혼란. 전후 3칸 이상 → 위력 +15%.","zone":"tip"},
+"psychicfangs":{"pattern":"bite","cost":30,"desc":"상대 장막을 깨뜨린다. 상하좌우 인접 → 위력 +15%.","zone":"close"},
+"psychicnoise":{"pattern":"voice","cost":25,"desc":"상대 상태이상 → 위력 +15%.","zone":"bad"},
+"psychicterrain":{"pattern":"field","cost":22,"desc":"3라운드 사이코필드. 그 칸에서 쓰는 에스퍼 기술 1.3배."},
+"psychocut":{"pattern":"slice","cost":22,"desc":"급소에 맞기 쉽다 (1/8). 다른 열 → 위력 +15%.","zone":"side"},
+"psyshock":{"pattern":"focus","cost":21,"desc":"상대 방어 능력치로 피해를 계산한다. 상대 1칸 내 동료 없음 → 위력 +15%.","zone":"solo"},
+"psywave":{"pattern":"pulse","cost":19,"desc":"25–75 무작위 고정 피해."},
+"quickguard":{"pattern":"self","cost":26,"desc":"이 슬롯에 자신을 보호. 동료는 인접 8칸 안에서만 보호.","pri":6,"nearGuard":true},
+"rage":{"pattern":"fist","cost":11,"desc":"상대 HP 절반 이하 → 위력 +15%.","zone":"wound"},
+"razorleaf":{"pattern":"wing","cost":23,"desc":"급소에 맞기 쉽다 (1/8). 다른 열 → 위력 +15%.","zone":"side"},
+"razorshell":{"pattern":"cut","cost":26,"desc":"50% 확률로 상대 방어 -1 랭크. 다른 열 → 위력 +15%.","zone":"side"},
+"razorwind":{"pattern":"wing","cost":28,"desc":"급소에 맞기 쉽다 (1/8). 모으는 턴 없이 바로 나간다. 다른 열 → 위력 +15%.","zone":"side"},
+"refresh":{"pattern":"self","cost":14,"desc":"자신 상태이상을 치료한다."},
+"rest":{"pattern":"self","cost":24,"desc":"체력을 전부 회복하고 잠든다."},
+"retaliate":{"pattern":"pounce","cost":22,"desc":"자신 HP 절반 이하 → 위력 +15%.","zone":"behind"},
+"return":{"pattern":"rush","cost":25,"desc":"전후 3칸 이상 → 위력 +15%.","zone":"tip"},
+"revenge":{"pattern":"fist","cost":18,"desc":"자신 HP 절반 이하 → 위력 +15%.","zone":"behind"},
+"reversal":{"pattern":"fist","cost":22,"desc":"자신 HP 절반 이하 → 위력 +15%.","zone":"behind"},
+"risingvoltage":{"pattern":"bolt","cost":20,"desc":"사용 직전 PP 60 이상 → 위력 +15%.","zone":"charged"},
+"roar":{"pattern":"voice","cost":19,"desc":"맞은 상대를 바깥쪽으로 2칸 던진다. 벽에 부딪히면 충돌 피해."},
+"rockblast":{"pattern":"burst","cost":21,"desc":"모래바람 → 위력 +15%.","zone":"sand"},
+"rockclimb":{"pattern":"dive","cost":24,"desc":"20% 확률로 혼란. 다른 열 → 위력 +15%.","zone":"side"},
+"rocksmash":{"pattern":"fist","cost":17,"desc":"50% 확률로 상대 방어 -1 랭크. 상하좌우 인접 → 위력 +15%.","zone":"close"},
+"rockthrow":{"pattern":"lob","cost":14,"desc":"가장자리 → 위력 +15%.","zone":"edge"},
+"rocktomb":{"pattern":"spike","cost":22,"desc":"상대 스피드 -1 랭크. 전후 3칸 이상 → 위력 +15%.","zone":"tip"},
+"rockwrecker":{"pattern":"beam","cost":35,"desc":"반동 턴 없이 바로 쓴다. 모래바람 → 위력 +15%.","zone":"sand"},
+"rollout":{"pattern":"rush","cost":13,"desc":"전후 3칸 이상 → 위력 +15%.","zone":"tip"},
+"roost":{"pattern":"self","cost":29,"desc":"최대 체력의 절반을 회복한다. 후공, PP 6 회복.","pri":-1,"refund":6},
+"rototiller":{"pattern":"self","cost":29,"desc":"공격 +1·특수공격 +1 랭크. 아군 공격 +1·특수공격 +1 랭크."},
+"round":{"pattern":"voice","cost":22,"desc":"다른 열 → 위력 +15%.","zone":"side"},
+"safeguard":{"pattern":"self","cost":23,"desc":"3라운드 우리 팀 상태이상 무효."},
+"sandstorm":{"pattern":"self","cost":19,"desc":"3라운드 모래바람. 바위·땅·강철이 아니면 라운드마다 피해, 바위 특수방어 상승."},
+"sandtomb":{"pattern":"vortex","cost":17,"desc":"조여서 이동 카드를 막고 라운드마다 최대 체력 1/8 피해. 같은 열 → 위력 +15%.","zone":"center"},
+"scald":{"pattern":"spray","cost":25,"desc":"30% 확률로 화상. 다른 열 → 위력 +15%.","zone":"side"},
+"scaleshot":{"pattern":"burst","cost":25,"desc":"자신 스피드 +1·방어 -1 랭크. 이동 거리 +1 (2라운드). 같은 열 → 위력 +15%.","zone":"center"},
+"scaryface":{"pattern":"gaze","cost":16,"desc":"상대 스피드 -2 랭크."},
+"scorchingsands":{"pattern":"spike","cost":20,"desc":"30% 확률로 화상. 모래바람 → 위력 +15%.","zone":"sand"},
+"scratch":{"pattern":"slap","cost":16,"desc":"급소 확률 1/8. 다른 열 → 위력 +15%.","critRatio":1,"zone":"side"},
+"screech":{"pattern":"voice","cost":21,"desc":"상대 방어 -2 랭크."},
+"seedbomb":{"pattern":"lob","cost":20,"desc":"같은 열 → 위력 +15%.","zone":"center"},
+"seismictoss":{"pattern":"throw","cost":21,"desc":"고정 50 피해."},
+"selfdestruct":{"pattern":"blast","cost":37,"desc":"주변을 폭발시킨다. 사용자는 쓰러진다. 상하좌우 인접 → 위력 +15%.","zone":"close"},
+"shadowclaw":{"pattern":"cut","cost":24,"desc":"급소에 맞기 쉽다 (1/8). 다른 열 → 위력 +15%.","zone":"side"},
+"shadowpunch":{"pattern":"fist","cost":18,"desc":"상대 1칸 내 동료 없음 → 위력 +15%.","zone":"solo"},
+"shellsmash":{"pattern":"self","cost":34,"desc":"방어 -1·특수방어 -1·공격 +2·특수공격 +2·스피드 +2 랭크. 이동 거리 +1 (2라운드)."},
+"shockwave":{"pattern":"bolt","cost":18,"desc":"상대보다 빠르면 위력 +15%.","zone":"speed"},
+"signalbeam":{"pattern":"ray","cost":20,"desc":"10% 확률로 혼란. 전후 3칸 이상 → 위력 +15%.","zone":"tip"},
+"sing":{"pattern":"voice","cost":34,"desc":"맞으면 잠듦 (3슬롯) 상태가 된다."},
+"skittersmack":{"pattern":"pounce","cost":27,"desc":"상대 특수공격 -1 랭크. 상대 HP 최대 → 위력 +15%.","zone":"full"},
+"skullbash":{"pattern":"ram","cost":34,"desc":"자신 방어 +1 랭크. 모으는 턴 없이 바로 나간다. 상대 HP 최대 → 위력 +15%.","zone":"full"},
+"skyattack":{"pattern":"dive","cost":38,"desc":"30% 확률로 풀죽음. 급소에 맞기 쉽다 (1/8). 모으는 턴 없이 바로 나간다. 다른 열 → 위력 +15%.","zone":"side"},
+"skydrop":{"pattern":"throw","cost":18,"desc":"모으는 턴 없이 바로 나간다. 가장자리 → 위력 +15%.","zone":"edge"},
+"slam":{"pattern":"slam","cost":26,"desc":"같은 열 → 위력 +15%.","zone":"center"},
+"slash":{"pattern":"cut","cost":24,"desc":"급소에 맞기 쉽다 (1/8). 다른 열 → 위력 +15%.","zone":"side"},
+"sludge":{"pattern":"lob","cost":18,"desc":"30% 확률로 독. 상대 상태이상 → 위력 +15%.","zone":"bad"},
+"sludgewave":{"pattern":"tide","cost":31,"desc":"10% 확률로 독. 상대 1칸 내 동료 있음 → 위력 +15%.","zone":"pair"},
+"smackdown":{"pattern":"dart","cost":16,"desc":"맞은 상대를 땅에 떨어뜨려 땅 기술이 맞게 한다. 전후 3칸 이상 → 위력 +15%.","zone":"tip"},
+"smartstrike":{"pattern":"pierce","cost":19,"desc":"전후 3칸 이상 → 위력 +15%.","zone":"tip"},
+"smog":{"pattern":"mist","cost":16,"desc":"50% 확률로 독. 같은 열 → 위력 +15%.","status":{"kind":"poison","chance":0.5},"zone":"center"},
+"snarl":{"pattern":"voice","cost":26,"desc":"상대 특수공격 -1 랭크. 다른 열 → 위력 +15%.","zone":"side"},
+"snowscape":{"pattern":"self","cost":18,"desc":"3라운드 눈. 얼음 타입 방어 상승."},
+"solarblade":{"pattern":"cut","cost":33,"desc":"쾌청 → 위력 +15%.","zone":"sun"},
+"sonicboom":{"pattern":"pulse","cost":12,"desc":"고정 20 피해."},
+"spark":{"pattern":"rush","cost":21,"desc":"30% 확률로 마비. 전후 3칸 이상 → 위력 +15%.","zone":"tip"},
+"steelbeam":{"pattern":"beam","cost":28,"desc":"최대 체력의 절반을 잃는다. 사용 직전 PP 60 이상 → 위력 +15%.","zone":"charged"},
+"steelroller":{"pattern":"rush","cost":32,"desc":"전후 3칸 이상 → 위력 +15%.","zone":"tip"},
+"steelwing":{"pattern":"wing","cost":24,"desc":"10% 확률로 자신 방어 +1 랭크. 다른 열 → 위력 +15%.","zone":"side"},
+"stomp":{"pattern":"slam","cost":26,"desc":"30% 확률로 풀죽음. 같은 열 → 위력 +15%.","zone":"center"},
+"stompingtantrum":{"pattern":"quake","cost":31,"desc":"자신 HP 절반 이하 → 위력 +15%.","zone":"behind"},
+"storedpower":{"pattern":"orb","cost":17,"desc":"사용 직전 PP 60 이상 → 위력 +15%.","zone":"charged"},
+"strength":{"pattern":"throw","cost":22,"desc":"가장자리 → 위력 +15%.","zone":"edge"},
+"stringshot":{"pattern":"net","cost":28,"desc":"상대 스피드 -2 랭크. 추가로 속박.","bind":true},
+"stunspore":{"pattern":"mist","cost":23,"desc":"맞으면 마비 상태가 된다."},
+"submission":{"pattern":"throw","cost":19,"desc":"준 피해의 1/4 반동. 가장자리 → 위력 +15%.","zone":"edge"},
+"supercellslam":{"pattern":"dive","cost":21,"desc":"아무에게도 맞지 않으면 최대 체력 절반의 반동 피해. 다른 열 → 위력 +15%.","zone":"side"},
+"superfang":{"pattern":"bite","cost":24,"desc":"상대 현재 체력의 절반 피해."},
+"superpower":{"pattern":"fist","cost":27,"desc":"자신 공격 -1·방어 -1 랭크. 상대보다 느리면 위력 +15%.","zone":"slow"},
+"supersonic":{"pattern":"pulse","cost":21,"desc":"맞으면 혼란."},
+"swagger":{"pattern":"gaze","cost":18,"desc":"맞으면 혼란. 상대 공격 +2 랭크.","confuse":true},
+"sweetkiss":{"pattern":"kiss","cost":19,"desc":"맞으면 혼란."},
+"swift":{"pattern":"star","cost":24,"desc":"상대 1칸 내 동료 있음 → 위력 +15%.","zone":"pair"},
+"swordsdance":{"pattern":"self","cost":20,"desc":"공격 +2 랭크."},
+"synchronoise":{"pattern":"nova","cost":37,"desc":"상대 1칸 내 동료 있음 → 위력 +15%.","zone":"pair"},
+"synthesis":{"pattern":"self","cost":27,"desc":"최대 체력의 절반을 회복한다. 그래스필드에서 1/6 추가 회복.","garden":true},
+"tackle":{"pattern":"ram","cost":13,"desc":"상하좌우 인접 → 위력 +15%.","zone":"close"},
+"tailslap":{"pattern":"slap","cost":25,"desc":"다른 열 → 위력 +15%.","zone":"side"},
+"tailwhip":{"pattern":"arc","cost":12,"desc":"상대 방어 -1 랭크."},
+"tailwind":{"pattern":"self","cost":25,"desc":"3라운드 우리 팀 스피드 2배."},
+"takedown":{"pattern":"rush","cost":22,"desc":"준 피해의 1/4 반동. 전후 3칸 이상 → 위력 +15%.","zone":"tip"},
+"teeterdance":{"pattern":"ring","cost":26,"desc":"맞으면 혼란."},
+"temperflare":{"pattern":"quake","cost":31,"desc":"자신 HP 절반 이하 → 위력 +15%.","zone":"behind"},
+"terablast":{"pattern":"orb","cost":21,"desc":"같은 열 → 위력 +15%.","zone":"center"},
+"terrainpulse":{"pattern":"pulse","cost":24,"desc":"다른 열 → 위력 +15%.","zone":"side"},
+"thief":{"pattern":"pounce","cost":22,"desc":"명중한 적 한 마리에게서 PP를 최대 5 흡수. 상대 HP 절반 이하 → 위력 +15%.","siphon":5,"zone":"wound"},
+"thrash":{"pattern":"ring","cost":31,"desc":"사용 후 자신이 혼란에 빠진다. 상하좌우 인접 → 위력 +15%.","zone":"close"},
+"throatchop":{"pattern":"pierce","cost":21,"desc":"상대 1칸 내 동료 없음 → 위력 +15%.","zone":"solo"},
+"thunder":{"pattern":"bolt","cost":29,"desc":"30% 확률로 마비. 비 → 위력 +15%.","zone":"rain"},
+"thunderfang":{"pattern":"bite","cost":25,"desc":"10% 확률로 마비. 10% 확률로 풀죽음. 상하좌우 인접 → 위력 +15%.","zone":"close"},
+"thunderpunch":{"pattern":"fist","cost":22,"desc":"10% 확률로 마비. 상하좌우 인접 → 위력 +15%.","zone":"close"},
+"thundershock":{"pattern":"spark","cost":17,"desc":"10% 확률로 마비. 같은 열 → 위력 +15%.","zone":"center"},
+"thunderwave":{"pattern":"ray","cost":22,"desc":"맞으면 마비 상태가 된다."},
+"tickle":{"pattern":"grip","cost":15,"desc":"상대 공격 -1·방어 -1 랭크."},
+"toxicspikes":{"pattern":"trap","cost":24,"desc":"독압정을 깐다. 밟으면 독 상태가 된다."},
+"trailblaze":{"pattern":"rush","cost":24,"desc":"자신 스피드 +1 랭크. 이동 거리 +1 (2라운드). 상대보다 빠르면 위력 +15%.","zone":"speed"},
+"triattack":{"pattern":"burst","cost":22,"desc":"20% 확률로 마비·화상·얼음 중 하나. 상대 1칸 내 동료 있음 → 위력 +15%.","zone":"pair"},
+"twister":{"pattern":"vortex","cost":15,"desc":"20% 확률로 풀죽음. 같은 열 → 위력 +15%.","zone":"center"},
+"upperhand":{"pattern":"ambush","cost":35,"desc":"100% 확률로 풀죽음. 상하좌우 인접 → 위력 +15%.","zone":"close"},
+"uproar":{"pattern":"voice","cost":25,"desc":"잠든 대상은 깨어난다. 상대 1칸 내 동료 있음 → 위력 +15%.","wakeTarget":true,"zone":"pair"},
+"uturn":{"pattern":"tail","cost":28,"desc":"공격 후 자기 진영 쪽으로 1칸 후퇴한다. 다른 열 → 위력 +15%.","retreat":true,"zone":"side"},
+"vacuumwave":{"pattern":"pulse","cost":20,"desc":"상대보다 빠르면 위력 +15%.","zone":"speed"},
+"venomdrench":{"pattern":"net","cost":31,"desc":"상대 공격 -1·특수공격 -1·스피드 -1 랭크."},
+"venoshock":{"pattern":"lob","cost":20,"desc":"독 상태 상대에게 위력 2배. 상대 상태이상 → 위력 +15%.","zone":"bad"},
+"wakeupslap":{"pattern":"slap","cost":27,"desc":"잠든 상대에게 위력 2배. 맞은 상대를 깨운다. 다른 열 → 위력 +15%.","zone":"side"},
+"waterfall":{"pattern":"rush","cost":25,"desc":"20% 확률로 풀죽음. 비 → 위력 +15%.","zone":"rain"},
+"watergun":{"pattern":"spray","cost":21,"desc":"1칸 밀어냄. 다른 열 → 위력 +15%.","throwAway":1,"zone":"side"},
+"waterpledge":{"pattern":"spike","cost":21,"desc":"전후 3칸 이상 → 위력 +15%.","zone":"tip"},
+"waterpulse":{"pattern":"pulse","cost":20,"desc":"20% 확률로 혼란. 다른 열 → 위력 +15%.","zone":"side"},
+"wavecrash":{"pattern":"rush","cost":26,"desc":"준 피해의 1/3 반동. 비 → 위력 +15%.","zone":"rain"},
+"weatherball":{"pattern":"orb","cost":24,"desc":"날씨가 있을 때 → 위력 +15%.","zone":"weather"},
+"whirlpool":{"pattern":"vortex","cost":17,"desc":"조여서 이동 카드를 막고 라운드마다 최대 체력 1/8 피해. 상대 속박 → 위력 +15%.","zone":"bind"},
+"wideguard":{"pattern":"self","cost":30,"desc":"이번 슬롯 피해를 받지 않는다 (아군도 함께)."},
+"wingattack":{"pattern":"wing","cost":22,"desc":"다른 열 → 위력 +15%.","zone":"side"},
+"withdraw":{"pattern":"self","cost":15,"desc":"방어 +1 랭크. 후공, 특수방어도 +1.","stage":{"def":1,"spd":1},"pri":-2},
+"woodhammer":{"pattern":"club","cost":26,"desc":"준 피해의 1/3 반동. 가장자리 → 위력 +15%.","zone":"edge"},
+"workup":{"pattern":"self","cost":18,"desc":"공격 +1·특수공격 +1 랭크."},
+"wringout":{"pattern":"grip","cost":26,"desc":"상대 HP 최대 → 위력 +15%.","zone":"full"},
+"xscissor":{"pattern":"chop","cost":25,"desc":"다른 열 → 위력 +15%.","zone":"side"},
+"yawn":{"pattern":"whisper","cost":24,"desc":"다음 라운드에 잠든다."},
+"zapcannon":{"pattern":"beam","cost":34,"desc":"맞으면 반드시 마비 상태가 된다. 사용 직전 PP 60 이상 → 위력 +15%.","zone":"charged"},
+"zenheadbutt":{"pattern":"ram","cost":22,"desc":"20% 확률로 풀죽음. 상하좌우 인접 → 위력 +15%.","zone":"close"}
+};
+for(const [id,skill] of Object.entries(SKILLS)){
+  if(!MOVE_RULES[id])throw Error("Missing rule: "+id);
+  Object.assign(skill,MOVE_RULES[id]);
+}
+function zoneBonus(a,t,s){
+  const dx=Math.abs(a.x-t.x),dy=Math.abs(a.y-t.y);
+  switch(s.zone){
+    case "center":return dx===0;
+    case "side":return dx>0;
+    case "tip":return Math.max(dx,dy)>=3;
+    case "close":return dx+dy===1;
+    case "edge":return !t.x||!t.y||t.x===COLS-1||t.y===ROWS-1;
+    case "full":return t.hp===t.maxHp;
+    case "behind":return a.hp*2<=a.maxHp;
+    case "wound":return t.hp*2<=t.maxHp;
+    case "speed":return effSpeed(a)>effSpeed(t);
+    case "slow":return effSpeed(a)<effSpeed(t);
+    case "bad":return !!t.status;
+    case "charged":return a.mana>=60;
+    case "bind":return t.bindLeft>0;
+    case "solo":case "pair":{
+      const pair=mons.some(b=>alive(b)&&b.id!==t.id&&b.team===t.team&&Math.max(Math.abs(b.x-t.x),Math.abs(b.y-t.y))<=1);
+      return s.zone==="pair"?pair:!pair;
     }
-    const pool=score>=118?pools.narrow:score>=78?pools.medium:pools.wide;
-    s.pattern=pool[hash(id)%pool.length];
-    if(s.desc)s.desc=s.desc.replace(/(행 전체|열 전체|주변 1칸|십자|X자|H모양|I모양|마름모|체커보드|행 주변 1칸|위 3칸|아래 3칸) 범위를 공격한다/,
-      PATTERN_KO[s.pattern]+" 범위를 공격한다");
+    case "weather":return !!weather;
+    case "sun":return weather?.kind==="sunny";
+    case "rain":case "sand":case "snow":return weather?.kind===s.zone;
+    default:return false;
   }
-})();
+}
 const SPECIES={
 venusaur:{dex:3,name:"이상해꽃",types:["Grass","Poison"],base:{hp:80,atk:82,def:83,spa:100,spd:100,spe:80},role:"당김·흡수·수면 컨트롤",skills:["vineWhip","leechSeed","sleepPowder","petalDance"]},
 charizard:{dex:6,name:"리자몽",types:["Fire","Flying"],base:{hp:78,atk:84,def:78,spa:109,spd:85,spe:100},role:"행 화력·용의춤",skills:["flamethrower","airSlash","dragonClaw","dragonDance"]},
@@ -614,7 +1074,17 @@ function movesetFor(species){
 }
 function persist(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}catch(e){}}
 let screen="home";
-let pickedStarters=[];
+let pickedStarters=[],pool="기본";
+function generation(id){
+  const n=SPECIES[id].dex;
+  return ([151,251,386,493,649,721,809,905,Infinity].findIndex(limit=>n<=limit)+1)+"세대";
+}
+function starterPools(){
+  const ids=Object.keys(SPECIES).sort((a,b)=>SPECIES[a].dex-SPECIES[b].dex);
+  const groups={"기본":STARTERS,"전체":ids};
+  for(const id of ids)(groups[generation(id)]??=[]).push(id);
+  return groups;
+}
 let teamPick=[];
 let gymIndex=0;
 let placementCols=[1,2];
@@ -644,7 +1114,7 @@ function groundImmune(m){const sp=spOf(m);
   if(m.groundedLeft>0)return false;
   return !!sp.levitate||sp.types.includes("Flying")||m.magnetLeft>0;}
 function wait(ms){
-  const sp=(speedMode===0||speedMode===2)?speedMode:1;
+  const sp=([0,2,4].includes(speedMode))?speedMode:1;
   const t=sp===0?8:ms/sp;
   return new Promise(r=>setTimeout(r,Math.max(0,Math.min(t,5000))));
 }
@@ -854,7 +1324,7 @@ function rulesHTML(){
     +"<b>이동</b> 한 칸 고정. 고속이동처럼 스피드 랭크가 오르는 기술을 쓰면 이동 거리가 1칸씩 늘어나지만, 그 상태는 2라운드만 지속돼. 다시 쓰면 지속시간이 갱신돼.<br>"
     +"<b>배치·정비</b> 초기 배치는 상대 배치를 보지 못하고 골라. 상대 배치는 배틀 시작 시 공개돼. 배틀 사이 정비에서는 포켓몬이 배울 수 있는 기술 중 4개를 자유롭게 골라 다음 배틀을 준비할 수 있어.<br>"
     +"<b>수치</b> 전원 Lv.50, 개체치 31, 노력치 0. 체력·위력은 본가 수치, 피해는 본가(쇼다운) 공식 — 자속 1.5배, 타입 상성, 급소 1/24, 난수 85–100%. 패턴이 여러 대상을 맞혀도 피해는 줄지 않고, 아군 오사만 절반.<br>"
-    +"<b>PP</b> 시작 40, 최대 100, 라운드마다 +15, PP회복 +20. 기술 비용은 본가 PP로만 정해져: PP 5→40, 10→34, 15→28, 20→22, 25→16, 30→10. 기술·방어·PP회복은 한 라운드에 한 번씩만 쓸 수 있어.<br>"
+    +"<b>PP</b> 시작 40, 최대 100, 라운드마다 +15, PP회복 +20. 기술마다 위력·범위·효과에 따라 PP를 정했어. 조건을 만족하면 해당 기술 위력이 15% 올라가. 거리는 대각선도 1칸으로 세고 전방은 상대 진영 방향이야. 기술·방어·PP회복은 한 라운드에 한 번씩만 쓸 수 있어.<br>"
     +"<b>방어</b> 그 슬롯에서 가장 먼저 행동해, 그 슬롯 동안 받는 피해가 0이 돼. 슬롯이 끝나면 풀려서 다음 슬롯부터는 원래대로 맞아.<br>"
     +"<b>날씨·필드·장막·트릭룸</b> 3라운드 지속. 날씨는 새것이 덮고, 필드는 겹치는 칸만 덮어.<br>"
     +"<b>기타</b> 내 포켓몬은 맨 아래 행, 상대는 맨 위 행에서 시작해. 같은 칸 겹침 가능, 이동 방해 없음. 잠듦 3슬롯, 얼음은 공격받으면 해제, 순간이동 완전 무작위, 11라운드부터 운석."
@@ -865,7 +1335,7 @@ function rulesHTML(){
 const TUTORIAL=[
 {t:"카드 3장을 미리 골라",p:"라운드마다 내 포켓몬마다 카드 3장을 순서대로 비공개로 정해. 슬롯 1→2→3 순서로 실행되고, 각 슬롯에서는 우선도가 높은 카드, 그다음 스피드가 빠른 포켓몬부터 한 마리씩 행동해."},
 {t:"이동과 패턴",p:"내 포켓몬은 맨 아래 행, 상대는 맨 위 행에서 시작해. 이동 카드는 상하좌우 한 칸 고정 이동이고, 고속이동 같은 스피드 랭크업 기술을 쓰면 이동 거리가 늘어나지만 2라운드만 지속돼. 기술은 방향을 고르지 않아 — 기술마다 행·열·부채꼴·체크무늬·Z·N·T 같은 고정 패턴이 있고(전부 최소 4칸), 패턴 칸 안에 있으면 무조건 맞아. 여러 대상을 맞혀도 피해는 줄지 않아. 카드를 누르면 바로 슬롯에 들어가고 패턴이 보드에 표시돼. 아군도 절반 피해를 입으니 위치를 읽어야 해."},
-{t:"PP 운영",p:"PP는 40으로 시작해 라운드마다 +15, PP회복으로 +20 회복해. 기술 비용은 본가 PP로 정해져서 PP 5인 강한 기술은 40, PP 30인 약한 기술은 10이야. 각 기술과 방어, PP회복은 한 라운드에 한 번씩만 쓸 수 있어."},
+{t:"PP 운영",p:"PP는 40으로 시작해 라운드마다 +15, PP회복으로 +20 회복해. 기술마다 위력·범위·효과에 따라 PP를 정했어. 조건을 만족하면 해당 기술 위력이 15% 올라가. 거리는 대각선도 1칸으로 세고 전방은 상대 진영 방향이야. 각 기술과 방어, PP회복은 한 라운드에 한 번씩만 쓸 수 있어."},
 {t:"방어와 행동 순서",p:"방어 카드는 그 슬롯에서 가장 먼저 나가서, 아쿠아제트 같은 우선도 기술보다도 먼저 자세를 잡아. 그 슬롯 동안 받는 피해는 0이지만 슬롯이 끝나면 바로 풀리니까, 다음 슬롯 공격은 원래대로 맞아. 약점을 찌르면 한 방에 쓰러지는 게임이라, 어느 슬롯에 큰 기술이 올지 읽고 방어를 맞추는 판단이 중요해."},
 {t:"체육관과 탈취",p:"관장 팀 구성은 미리 알 수 있지만, 상대 초기 배치는 보지 못하고 내 배치를 정해. 배틀이 시작되면 상대 배치가 공개돼. 배틀 사이 정비에서는 포켓몬이 배울 수 있는 기술 중 4개를 자유롭게 골라 준비할 수 있어. 이기면 상대 2마리 중 1마리를 탈취하고, 져도 불이익 없이 조합을 바꿔 재도전할 수 있어."}
 ];
@@ -909,6 +1379,76 @@ function showConfirm(title,body,confirmLabel,onConfirm){
 }
 
 /* ================= 홈 / 스타팅 ================= */
+// A scaled mask is the union of original attack cells. Footprints are tested once.
+function labArea(skill,scale,size,a,b){
+  const width=COLS*scale,height=ROWS*scale,area=new Set();
+  for(const [dx,dy] of PATTERN_OFFSETS[skill.pattern]||[]){
+    const left=a.x+dx*scale-Math.floor((scale-size)/2),top=a.y+dy*scale-Math.floor((scale-size)/2);
+    for(let y=top;y<top+scale;y++)for(let x=left;x<left+scale;x++)
+      if(x>=0&&x<width&&y>=0&&y<height)area.add(x+y*width);
+  }
+  let contact=0;
+  for(let y=b.y;y<b.y+size;y++)for(let x=b.x;x<b.x+size;x++)if(area.has(x+y*width))contact++;
+  return {width,height,area,contact};
+}
+function openLab(){
+  app.innerHTML=`<div class="section-title">기술 실험실 <button class="tool-btn" id="exitLab">홈으로</button></div>
+    <div class="lab-panel"><div>
+      <input type="search" id="findMove" placeholder="기술명 또는 타입 검색" aria-label="기술 검색">
+      <select id="labSkill" aria-label="기술 선택"></select>
+      <div class="pool-tabs"><button class="tool-btn on" id="small">4×5 · 1칸</button><button class="tool-btn" id="large">16×20 · 2×2</button></div>
+      <div id="labInfo" aria-live="polite"></div>
+      <p>놓을 대상을 고른 다음 보드를 눌러 봐.</p>
+      <div class="pool-tabs"><button class="tool-btn" id="labA">내 위치</button><button class="tool-btn on" id="labB">상대 위치</button><button class="tool-btn" id="resetLab">초기화</button></div>
+      <small>16×20은 범위 실험용이야. 각 공격 칸을 4×4로 확대하고 상대의 일부만 닿아도 한 번 판정해. 면역·방어·이동은 제외해.</small>
+    </div><canvas id="labMap" width="640" height="800" aria-label="기술 범위와 두 유닛 위치"></canvas></div>`;
+  const el=id=>document.getElementById(id),list=el("labSkill"),map=el("labMap"),ctx=map.getContext("2d");
+  let scale=1,size=1,a,b,placeA=false;
+  function reset(){a={x:scale+Math.floor((scale-size)/2),y:ROWS*scale-size};b={x:a.x,y:0};draw();}
+  function draw(){
+    const s=SKILLS[list.value];
+    ctx.clearRect(0,0,640,800);
+    if(!s){el("labInfo").textContent="검색 결과 없음";return;}
+    const {area,width,height,contact}=labArea(s,scale,size,a,b),unit=640/width;
+    const col=TYPE_COLOR[s.type];
+    for(let i=0;i<width*height;i++){
+      const x=i%width,y=Math.floor(i/width);
+      ctx.fillStyle=area.has(i)?col+"ad":(x+y)%2?"#352739":"#413047";
+      ctx.fillRect(x*unit+1,y*unit+1,unit-2,unit-2);
+    }
+    for(const [pos,c,name] of [[a,"#79cbff","나"],[b,"#ff9288","적"]]){
+      const side=size*unit,x=(pos.x+size/2)*unit,y=(pos.y+size/2)*unit;
+      ctx.fillStyle="#171019";ctx.strokeStyle=c;ctx.lineWidth=5;
+      ctx.beginPath();ctx.arc(x,y,side*.39,0,2*Math.PI);ctx.fill();ctx.stroke();
+      ctx.fillStyle=c;ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="bold "+side*.33+"px sans-serif";ctx.fillText(name,x,y);
+    }
+    const verdict=s.pattern==="self"?"자기·팀·전장 효과":s.pattern==="ally"?"동료 대상":(s.terrainKind||s.hazard||s.hazardKind?"설치 영역":contact?"범위 안":"범위 밖");
+    el("labInfo").innerHTML='<b style="color:'+col+'">'+esc(s.name)+' · '+TYPE_KO[s.type]+'</b><p>'+PATTERN_KO[s.pattern]+' · PP '+s.cost+(s.power?' · 위력 '+s.power+(s.hits?' × '+s.hits:''):'')+'</p><p>'+esc(s.desc)+'</p><strong>'+verdict+' · '+area.size+' / '+width*height+'칸</strong>';
+  }
+  function filter(){
+    const query=el("findMove").value.trim().toLowerCase();
+    list.innerHTML=Object.entries(SKILLS).filter(([id,s])=>(s.name+" "+TYPE_KO[s.type]+" "+id).toLowerCase().includes(query))
+      .sort((a,b)=>a[1].name.localeCompare(b[1].name,"ko"))
+      .map(([id,s])=>'<option value="'+esc(id)+'">'+esc(s.name)+' · '+s.cost+' PP</option>').join("");
+    draw();
+  }
+  el("findMove").oninput=filter;list.onchange=draw;el("exitLab").onclick=renderHome;el("resetLab").onclick=reset;
+  for(const name of ["small","large"])el(name).onclick=()=>{
+    scale=name==="small"?1:4;size=scale===1?1:2;
+    el("small").classList.toggle("on",scale===1);el("large").classList.toggle("on",scale===4);reset();
+  };
+  for(const name of ["labA","labB"])el(name).onclick=()=>{
+    placeA=name==="labA";el("labA").classList.toggle("on",placeA);el("labB").classList.toggle("on",!placeA);
+  };
+  map.onclick=e=>{
+    const rect=map.getBoundingClientRect();
+    const pos=(v,n)=>Math.min(n*scale-size,Math.max(0,Math.round(v*n*scale-size/2)));
+    const target={x:pos((e.clientX-rect.left)/rect.width,COLS),y:pos((e.clientY-rect.top)/rect.height,ROWS)};
+    if(placeA)a=target;else b=target;draw();
+  };
+  reset();filter();list.value="flamethrower";draw();
+}
+
 function renderHome(){
   screen="home";gymIndex=save.gym;
   const has=save.roster.length>=2;
@@ -930,7 +1470,8 @@ function renderHome(){
       :'<p class="lead">4×5 그리드에서 양 팀 2마리씩 싸우는 카드 배틀. 관동 8개 체육관을 돌며 이길 때마다 상대 포켓몬을 1마리씩 탈취해 로스터를 키워봐.</p>'
         +badgeCaseHTML(46)
         +'<div class="btn-col"><button type="button" class="big-btn" id="newGameBtn" style="margin-top:0">새 게임 시작</button></div>')
-    +rulesHTML();
+    +'<button class="ghost-btn" style="display:block;margin:14px auto" id="goLab">기술 실험실 · 407종 범위 비교</button>'+rulesHTML();
+  document.getElementById("goLab").onclick=openLab;
   bindToolbar();
   const cont=document.getElementById("continueBtn");
   if(cont)cont.addEventListener("click",()=>{gymIndex=save.gym;teamPick=save.roster.slice(0,2);renderTeamSelect();});
@@ -945,11 +1486,12 @@ function renderHome(){
 }
 function startNewGame(){
   save.roster=[];save.gym=0;save.badges=[];save.cleared=false;save.movesets={};persist();
-  pickedStarters=[];gymIndex=0;result=null;stolenId=null;
+  pool="기본";pickedStarters=[];gymIndex=0;result=null;stolenId=null;
   renderStarter();
   if(!save.tutorialSeen)showTutorial();
 }
 function renderStarter(){
+  const pools=starterPools();
   screen="starter";gymIndex=0;
   const g=GYMS[0];
   app.innerHTML=
@@ -957,7 +1499,10 @@ function renderStarter(){
     +'<p class="lead">4×5 그리드에서 양 팀 2마리씩 싸우는 카드 배틀. 라운드마다 포켓몬마다 카드 3장을 순서대로 비공개로 고르고, 슬롯마다 우선도→스피드 순으로 한 마리씩 행동해. 기술 패턴은 고정이라 방향을 고를 필요가 없고, 패턴 칸 안에 있으면 무조건 맞아.</p>'
     +toolbarHTML()+gymStripHTML()
     +'<div class="section-title">스타팅 포켓몬 2마리 선택 <small>'+pickedStarters.length+' / 2 선택됨 · 전원 최종 진화형, 진화 없음 · Lv.50</small></div>'
-    +'<div class="starter-grid">'+STARTERS.map(id=>{
+    +'<div class="pool-tabs">'+Object.entries(pools).map(([name,ids])=>
+      '<button class="tool-btn'+(pool===name?' on':'')+'" aria-pressed="'+(pool===name)+'" data-pool="'+name+'">'+name+' · '+ids.length+'</button>').join("")+'</div>'
+    +'<div class="pool-tabs">'+pickedStarters.map(id=>'<button class="tool-btn on" data-remove="'+id+'">'+esc(SPECIES[id].name)+' ×</button>').join("")+'</div>'
+    +'<div class="starter-grid">'+pools[pool].map(id=>{
         const i=pickedStarters.indexOf(id);
         return monCardHTML(id,i>=0,(i+1)+"번 선택","data-starter");
       }).join("")+"</div>"
@@ -968,6 +1513,8 @@ function renderStarter(){
     +rulesHTML()
     +'<button type="button" class="big-btn" id="toTeam" '+(pickedStarters.length===2?"":"disabled")+">웅에게 도전하기</button>";
   bindToolbar();
+  app.querySelectorAll("[data-pool]").forEach(b=>b.onclick=()=>{pool=b.dataset.pool;renderStarter();});
+  app.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{pickedStarters=pickedStarters.filter(id=>id!==b.dataset.remove);renderStarter();});
   app.querySelectorAll("[data-starter]").forEach(btn=>{
     btn.addEventListener("click",()=>{
       const id=btn.getAttribute("data-starter");
@@ -1206,6 +1753,7 @@ function badgeHTML(m){
   return badges;
 }
 function renderTokens(){
+  document.getElementById("tokens")?.classList.toggle("instant",speedMode===0);
   const box=document.getElementById("tokens");if(!box)return;
   const stacks={};
   mons.forEach(m=>{const k=key(m.x,m.y);(stacks[k]=stacks[k]||[]).push(m);});
@@ -1288,7 +1836,93 @@ const TYPE_FX={
   Fairy:{motion:"rise",colors:{1:"#d685ad",2:"#f0b0cc",3:"#ffe0ec"},map:[".11.11.","1221221","1233321",".12321.","..121..","...1...","......."]}
 };
 /* OS 설정이 아니라 게임 안 '연출' 토글만 따른다 (기본 켬) */
-function fxReduced(){return save.fx===false;}
+function fxReduced(){return save.fx===false||matchMedia("(prefers-reduced-motion: reduce)").matches;}
+// All coordinates are in board cells. Effects never draw from the battle RNG.
+let visualSeed=12345;
+function visualRandom(){
+  visualSeed=(Math.imul(1664525,visualSeed)+1013904223)>>>0;
+  return visualSeed/4294967296;
+}
+function castFX(m,skill,cells){
+  const layer=fxLayer();
+  if(!layer||!cells.length||!speedMode||fxReduced())return;
+  const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");
+  if(!ctx){spawnTypeFX(cells,skill.type,{origin:m});return;}
+  const ratio=Math.min(devicePixelRatio||1,2);
+  canvas.width=Math.round(layer.clientWidth*ratio);
+  canvas.height=Math.round(layer.clientHeight*ratio);
+  canvas.style.cssText="position:absolute;inset:0;width:100%;height:100%;pointer-events:none";
+  canvas.setAttribute("aria-hidden","true");
+  layer.append(canvas);
+  const color=TYPE_COLOR[skill.type]||"#fff",physical=skill.cat==="phys";
+  const duration=760/speedMode, start=performance.now(),tau=2*Math.PI;
+  const token=document.querySelector('[data-tok="'+m.id+'"] .sprite-wrap');
+  const dir=m.team==="player"?-1:1;
+  if(token?.animate)token.animate([
+    {transform:"none"},{offset:.23,transform:"translateY("+(-dir*8)+"%) rotate("+dir*7+"deg)"},
+    {offset:.37,transform:"translateY("+(dir*(physical?32:14))+"%) scale(1.1)"},{transform:"none"}
+  ],{duration,easing:"ease-out"});
+  const targets=cells.map(({x,y})=>({x:x-m.x,y:y-m.y,d:Math.hypot(x-m.x,y-m.y)}));
+  const reach=Math.max(1,...targets.map(p=>p.d));
+  function stroke(x,y,u,v,w,c){
+    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);
+    ctx.lineWidth=w;ctx.strokeStyle=c;ctx.stroke();
+  }
+  function halo(x,y,r){
+    const g=ctx.createRadialGradient(x,y,0,x,y,r);
+    g.addColorStop(0,"#ffffff");g.addColorStop(.24,color);g.addColorStop(1,color+"00");
+    ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r);
+  }
+  function frame(now){
+    const t=Math.max(0,(now-start)/duration);
+    if(t>=1||!canvas.isConnected||!speedMode||fxReduced()){canvas.remove();return;}
+    ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.scale(canvas.width/COLS,canvas.height/ROWS);ctx.translate(m.x+.5,m.y+.5);
+    ctx.lineCap="round";ctx.globalCompositeOperation="lighter";
+    if(t<.34){
+      const q=t/.34;
+      ctx.globalAlpha=Math.sin(q*Math.PI);
+      halo(0,0,.12+.38*q);
+      for(let i=0;i<10;i++){
+        const a=i*tau/10+q,r=.72-.6*q;
+        stroke(r*Math.cos(a),r*Math.sin(a),(r+.12)*Math.cos(a),(r+.12)*Math.sin(a),.018,color);
+      }
+    }
+    for(const {x,y,d} of targets){
+      const arrival=.32+.32*d/reach, p=(t-arrival)/.36;
+      if(p<0){
+        if(t<.24||!d||physical||!skill.power)continue;
+        const f=(t-.24)/(arrival-.24),tail=Math.max(0,f-.32);
+        ctx.globalAlpha=.66;
+        stroke(x*tail,y*tail,x*f,y*f,.075,color);
+        stroke(x*tail,y*tail,x*f,y*f,.019,"#fff");halo(x*f,y*f,.14);
+        continue;
+      }
+      if(p>=1)continue;
+      ctx.globalAlpha=(1-p)**1.4;
+      halo(x,y,.48-.24*p);
+      if(physical){
+        for(let i=-1;i<=1;i++){
+          const a=x+i*.11,b=y+i*.06;
+          stroke(a-.22,b+.3,a+.24,b-.31,.065,color);
+          stroke(a-.22,b+.3,a+.24,b-.31,.021,"#fff");
+        }
+      }else{
+        ctx.beginPath();ctx.arc(x,y,.1+.37*Math.sqrt(p),0,tau);
+        ctx.lineWidth=.046*(1-p);ctx.strokeStyle=color;ctx.stroke();
+      }
+      for(let i=0;i<8;i++){
+        const a=i*tau/8+d,r=.13+Math.sqrt(p)*(.32+.13*(i%2));
+        const dx=Math.cos(a),dy=Math.sin(a);
+        const lift=skill.type==="Fire"?-.26*p:skill.type==="Water"?.23*p*p:0;
+        stroke(x+r*dx,y+r*dy+lift,x+(r+.09)*dx,y+(r+.09)*dy+lift,.026,i%3?color:"#fff");
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
 function fxLayer(){return document.getElementById("fx");}
 function fxSpriteEl(type,px){
   const fx=TYPE_FX[type]||TYPE_FX.Normal;
@@ -1314,7 +1948,7 @@ function spawnTypeFX(cells,type,opts){
   const px=opts.px||9;
   cells.forEach((c,i)=>{
     const el=fxSpriteEl(type,px);
-    const jx=(Math.random()-0.5)*14,jy=(Math.random()-0.5)*10;
+    const jx=(visualRandom()-0.5)*14,jy=(visualRandom()-0.5)*10;
     el.style.left="calc("+((c.x+0.5)*25)+"% - "+(px*3.5-jx)+"px)";
     el.style.top="calc("+((c.y+0.5)*20)+"% - "+(px*3.5-jy)+"px)";
     const delay=opts.origin?Math.min(240,(Math.abs(c.x-opts.origin.x)+Math.abs(c.y-opts.origin.y))*70):i*30;
@@ -1328,8 +1962,8 @@ function spawnTypeFX(cells,type,opts){
       const col=fx.colors[1+(d%3)];
       dot.style.background=col;dot.style.color=col;
       dot.style.left=((c.x+0.5)*25)+"%";dot.style.top=((c.y+0.5)*20)+"%";
-      dot.style.setProperty("--dx",((Math.random()-0.5)*64)+"px");
-      dot.style.setProperty("--dy",((Math.random()-0.7)*64)+"px");
+      dot.style.setProperty("--dx",((visualRandom()-0.5)*64)+"px");
+      dot.style.setProperty("--dy",((visualRandom()-0.7)*64)+"px");
       dot.style.animationDelay=(delay+d*40)+"ms";
       layer.appendChild(dot);
       setTimeout(()=>dot.remove(),delay+1000);
@@ -1337,10 +1971,12 @@ function spawnTypeFX(cells,type,opts){
   });
 }
 /* 맞은 포켓몬 위에 큰 도트 효과 + 링 */
-function spawnHitFX(m,type){
+function spawnHitFX(m,type,crit){
   const layer=fxLayer();
   if(!layer||speedMode===0||fxReduced())return;
-  spawnTypeFX([{x:m.x,y:m.y}],type,{px:9});
+  const wrap=document.querySelector('[data-tok="'+m.id+'"] .sprite-wrap');
+  if(wrap?.animate)wrap.animate([{filter:"brightness(2.5)",translate:"0 -8%"},{filter:"brightness(1)",translate:"0 0"}],{duration:(crit?420:250)/speedMode});
+  if(crit)spawnTypeFX([{x:m.x,y:m.y}],type,{px:6});
   const ring=document.createElement("div");
   ring.className="fx-ring";
   ring.style.left=((m.x+0.5)*25)+"%";ring.style.top=((m.y+0.5)*20)+"%";
@@ -1383,8 +2019,8 @@ function spawnChargeFX(m){
     const col=blues[i%blues.length];
     orb.style.background=col;orb.style.color=col;
     orb.style.left="calc("+cx+"% - 3px)";orb.style.top="calc("+cy+"% - 3px)";
-    const ang=(Math.PI*2*i/16)+Math.random()*0.35;
-    const rad=44+Math.random()*30;
+    const ang=(Math.PI*2*i/16)+visualRandom()*0.35;
+    const rad=44+visualRandom()*30;
     orb.style.setProperty("--dx",Math.round(Math.cos(ang)*rad)+"px");
     orb.style.setProperty("--dy",Math.round(Math.sin(ang)*rad*0.8)+"px");
     orb.style.animationDelay=(i*22)+"ms";
@@ -1492,7 +2128,7 @@ function simulatePlan(m,extraCard){
     if(c.kind==="move"){const d=DIRS[c.dir],dist=1+speedUps;
       const p=clampBoard(x+d.x*dist,y+d.y*dist);x=p.x;y=p.y;}
     else if(c.kind==="charge"){mana=Math.min(100,mana+20);}
-    else if(c.kind==="skill"){const s=SKILLS[c.skillId];mana-=manaOf(s);
+    else if(c.kind==="skill"){const s=SKILLS[c.skillId];mana-=manaOf(s);mana+=s.refund||0;
       if(s.speedUp)speedUps++;
       if(s.retreat){y=clampBoard(x,y+(m.team==="player"?1:-1)).y;}
       if(s.swap){const a=mons.find(mm=>mm.team===m.team&&mm.id!==m.id&&alive(mm));if(a){x=a.x;y=a.y;}}
@@ -1542,11 +2178,11 @@ function compareActors(a,b){
   return (a.tie||0)-(b.tie||0);
 }
 function miniPatternHTML(skill){
-  const cells=patternCells(skill,1,2);
+  const cells=patternCells(skill,1,4);
   const color=TYPE_COLOR[skill.type];
   let out='<div class="mini-pattern" aria-hidden="true">';
   for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){
-    if(x===1&&y===2)out+='<i class="self"></i>';
+    if(x===1&&y===4)out+='<i class="self"></i>';
     else if(cells.some(c=>c.x===x&&c.y===y))out+='<i style="background:'+color+'"></i>';
     else out+="<i></i>";
   }
@@ -1617,8 +2253,8 @@ function expectedHTML(sel,skill,sim){
       &&cells.some(c=>c.x===mm.x&&c.y===mm.y));
     let lo=null,hi=null;
     targets.forEach(t=>{
-      const a=calcDamage(sel,t,skill,{randFactor:.85}).dmg;
-      const b=calcDamage(sel,t,skill,{randFactor:1}).dmg;
+      const a=calcDamage({...sel,x:sim.x,y:sim.y,mana:sim.mana},t,skill,{randFactor:.85}).dmg;
+      const b=calcDamage({...sel,x:sim.x,y:sim.y,mana:sim.mana},t,skill,{randFactor:1}).dmg;
       if(b>0){lo=lo===null?a:Math.min(lo,a);hi=hi===null?b:Math.max(hi,b);}
     });
     if(hi!==null)range='<br><span class="expect">예상 피해 '+lo+"–"+hi+"</span>";
@@ -1681,6 +2317,7 @@ function renderBattle(){
       +'<div class="speed-row">'
       +'<button type="button" class="tool-btn'+(speedMode===1?" on":"")+'" data-speed="1">보통 속도</button>'
       +'<button type="button" class="tool-btn'+(speedMode===2?" on":"")+'" data-speed="2">2배속</button>'
+      +'<button type="button" class="tool-btn'+(speedMode===4?" on":"")+'" data-speed="4">4배속</button>'
       +'<button type="button" class="tool-btn'+(speedMode===0?" on":"")+'" data-speed="0">스킵</button></div>';
   }
   /* 토큰 DOM을 보존한다: innerHTML 재렌더로 토큰이 새로 생기면 이동 transition이 끊겨
@@ -1834,7 +2471,9 @@ function calcDamage(attacker,target,skill,opts){
   let D=Math.floor(target.stats[defKey]*stageMult(defStage));
   if(weather&&weather.kind==="sand"&&tsp.types.includes("Rock")&&skill.cat==="spec")D=Math.floor(D*1.5);
   if(weather&&weather.kind==="snow"&&tsp.types.includes("Ice")&&skill.cat==="phys")D=Math.floor(D*1.5);
-  let dmg=Math.floor(Math.floor(22*skill.power*A/D)/50)+2;
+  const boosted=zoneBonus(attacker,target,skill);
+  const power=boosted?Math.round(skill.power*1.15):skill.power;
+  let dmg=Math.floor(Math.floor(22*power*A/D)/50)+2;
   if(weather&&weather.kind==="sunny"){
     if(skill.type==="Fire")dmg=pokeRound(dmg*1.5);
     if(skill.type==="Water")dmg=pokeRound(dmg*0.5);
@@ -1862,7 +2501,7 @@ function calcDamage(attacker,target,skill,opts){
   if(!crit&&attacker.team!==target.team&&screens[target.team][skill.cat]>0)dmg=pokeRound(dmg*0.5);
   if(attacker.team===target.team&&attacker.id!==target.id)dmg=pokeRound(dmg*0.5);
   if(opts.mult)dmg=pokeRound(dmg*opts.mult);
-  return {dmg:Math.max(1,dmg),crit,eff};
+  return {dmg:Math.max(1,dmg),crit,eff,boosted};
 }
 function applyDamage(target,amount,source,opts){
   opts=opts||{};
@@ -2278,8 +2917,8 @@ function spawnMoveTrail(x,y){
     dot.className="fx-dot";
     dot.style.background="#e8dcc0";dot.style.color="#e8dcc0";
     dot.style.left=((x+0.5)*25)+"%";dot.style.top=((y+0.72)*20)+"%";
-    dot.style.setProperty("--dx",((Math.random()-0.5)*56)+"px");
-    dot.style.setProperty("--dy",(-8-Math.random()*26)+"px");
+    dot.style.setProperty("--dx",((visualRandom()-0.5)*56)+"px");
+    dot.style.setProperty("--dy",(-8-visualRandom()*26)+"px");
     dot.style.animationDelay=(i*45)+"ms";
     layer.appendChild(dot);
     setTimeout(()=>dot.remove(),1150);
@@ -2289,7 +2928,7 @@ async function animateTokenMove(m,nx,ny){
   const fx0=m.x,fy0=m.y;
   m.x=nx;m.y=ny;
   const el=document.querySelector('[data-tok="'+m.id+'"]');
-  const dur=speedMode===0?0:speedMode===2?250:500;
+  const dur=speedMode?500/speedMode:0;
   if(!el||!dur||fxReduced()||typeof el.animate!=="function"){
     try{renderTokens();}catch(e){console.error(e);}
     if(dur)await wait(dur);
@@ -2386,7 +3025,9 @@ async function executeSkill(m,card,confusedNow){
     await wait(460);
     return;
   }
+  const castMana=m.mana;
   m.mana-=cost;
+  if(skill.refund)m.mana+=skill.refund;
   log(sp.name+"의 "+skill.name+"!");
   if(skill.teleport){
     let nx=m.x,ny=m.y;
@@ -2429,6 +3070,11 @@ async function executeSkill(m,card,confusedNow){
     await wait(560);return;
   }
   if(skill.pattern==="self"){
+    if(skill.sunGrowth&&weather?.kind==="sunny")applyStages(m,{atk:1,spa:1},"쾌청 성장");
+    if((skill.sunHeal&&weather?.kind==="sunny")||(skill.garden&&terrain[key(m.x,m.y)]?.kind==="grassy"))healMon(m,Math.floor(m.maxHp/6));
+    if(skill.chip)for(const t of mons.filter(alive)){
+      if(!spOf(t).types.includes("Ice"))applyDamage(t,Math.max(1,Math.floor(t.maxHp/16)),null,{});
+    }
     if(skill.bellyDrum){
       if(m.hp<=Math.floor(m.maxHp/2)){log(sp.name+" 체력이 부족해 배북에 실패했다!");await wait(460);return;}
       m.hp-=Math.floor(m.maxHp/2);
@@ -2453,7 +3099,7 @@ async function executeSkill(m,card,confusedNow){
       floatText(m.x,m.y,"방어","guard");
       if(skill.allyGuard){
         const ally=mons.find(mm=>mm.team===m.team&&mm.id!==m.id&&alive(mm));
-        if(ally){ally.guard=true;floatText(ally.x,ally.y,"방어","guard");}
+        if(ally&&(!skill.nearGuard||Math.max(Math.abs(m.x-ally.x),Math.abs(m.y-ally.y))<=1)){ally.guard=true;floatText(ally.x,ally.y,"방어","guard");}
       }
     }
     if(skill.endure){
@@ -2547,6 +3193,7 @@ async function executeSkill(m,card,confusedNow){
     if(skill.guardSelf)spawnShieldFX(m);
     await wait(560);return;
   }
+  let siphoned=false;
   let cx=m.x,cy=m.y;
   if(confusedNow){
     const dirs=Object.values(DIRS);
@@ -2556,7 +3203,7 @@ async function executeSkill(m,card,confusedNow){
   }
   const cells=patternCells(skill,cx,cy,m.team);
   flashCells=cells;flashColor=TYPE_COLOR[skill.type];renderBattle();
-  spawnTypeFX(cells,skill.type,{origin:m});
+  castFX(m,skill,cells);
   await wait(780);
   if(skill.terrainKind){
     cells.forEach(c=>{terrain[key(c.x,c.y)]={kind:skill.terrainKind,left:3};});
@@ -2566,7 +3213,7 @@ async function executeSkill(m,card,confusedNow){
   if(skill.hazard||skill.hazardKind){
     const kind=skill.hazardKind||"stealthRock";
     cells.forEach(c=>{hazards[key(c.x,c.y)]=kind;});
-    log("열 전체에 "+HAZARD_KO[kind]+"이(가) 깔렸다.");
+    log("표시된 칸에 "+HAZARD_KO[kind]+"이(가) 깔렸다.");
     await wait(500);flashCells=[];flashColor=null;renderBattle();return;
   }
   if(skill.curse&&!sp.types.includes("Ghost")){
@@ -2632,7 +3279,7 @@ async function executeSkill(m,card,confusedNow){
             res={dmg:dmg,crit:false,eff:1};
           }
         }else{
-          res=calcDamage(m,t,skill,{mult:condMultFor(t)});
+          res=calcDamage({...m,mana:castMana},t,skill,{mult:condMultFor(t)});
         }
         if(res.protected){
           log(spOf(t).name+" 방어에 막혔다!");
@@ -2647,13 +3294,18 @@ async function executeSkill(m,card,confusedNow){
         }
         if(skill.breakGuard&&t.guard){t.guard=false;log(spOf(t).name+" 방어가 깨졌다!");}
         log(spOf(t).name+" "+res.dmg+" 피해"+(isAlly?" (아군 오사)":"")
-          +(res.crit?" 급소에 맞았다!":"")
+          +(res.boosted?" 조건 강화!":"")+(res.crit?" 급소에 맞았다!":"")
           +(res.eff>=2?" 효과가 굉장했다!":res.eff<1&&res.eff>0?" 효과가 별로인 듯하다.":""),
           isAlly?"bad":(t.team==="enemy"?"good":"bad"));
-        spawnHitFX(t,skill.type);
+        if(!t.guard&&res.dmg>0)spawnHitFX(t,skill.type,res.crit);
         totalDealt+=applyDamage(t,res.dmg,m,{attack:true,ally:isAlly,crit:res.crit});
         anyHit=true;
         sfx(res.crit?"crit":"hit");
+        if(skill.siphon&&!siphoned&&!isAlly&&res.dmg>0){
+          const take=Math.min(t.mana,skill.siphon,100-m.mana);
+          t.mana-=take;m.mana+=take;siphoned=true;
+          log(sp.name+" PP "+take+" 흡수!");
+        }
         if(alive(t)&&hit===0){
           if(skill.status&&Math.random()<skill.status.chance)tryStatus(t,skill.status.kind,skill);
           if(skill.statusRandom&&Math.random()<skill.statusChance)
@@ -2695,6 +3347,9 @@ async function executeSkill(m,card,confusedNow){
           floatText(t.x,t.y,"아픔나누기","info");
           renderTokens();
         }
+        if(skill.bind&&terrain[key(t.x,t.y)]?.kind!=="misty"){
+          t.bindLeft=3;log(spOf(t).name+" 실에 묶였다!");
+        }
         if(skill.status)tryStatus(t,skill.status.kind,skill);
         if(skill.confuse)tryConfuse(t);
         if(skill.leech&&!t.leechFrom&&!spOf(t).types.includes("Grass")&&!(terrain[key(t.x,t.y)]&&terrain[key(t.x,t.y)].kind==="misty")){
@@ -2729,6 +3384,7 @@ async function executeSkill(m,card,confusedNow){
   if(m.critNext&&anyHit)m.critNext=false;
   for(const t of targets){
     if(!alive(t)||t.guard)continue;
+    if(skill.power&&(!typeEff(skill.type,spOf(t).types)||(skill.type==="Ground"&&groundImmune(t))))continue;
     if(skill.pull)pullTarget(m,t,skill.pull);
     if(skill.throwAway)throwTarget(m,t,skill.throwAway);
   }
@@ -2839,7 +3495,7 @@ function aiEvalSkill(m,skillId,sim,plannedTargets){
   let score=0;
   if(skill.power>0){
     for(const t of foes){
-      const dmg=calcDamage(m,t,skill,{expected:true}).dmg;
+      const dmg=calcDamage({...m,x:sim.x,y:sim.y,mana:sim.mana},t,skill,{expected:true}).dmg;
       if(dmg===0){score-=6;continue;}
       score+=dmg*0.55;
       if(dmg>=t.hp)score+=80;
@@ -2856,7 +3512,7 @@ function aiEvalSkill(m,skillId,sim,plannedTargets){
       if(skill.requiresSleep&&t.status!=="sleep")score-=40;
     }
     for(const t of allies){
-      const dmg=calcDamage(m,t,skill,{expected:true}).dmg;
+      const dmg=calcDamage({...m,x:sim.x,y:sim.y,mana:sim.mana},t,skill,{expected:true}).dmg;
       score-=dmg*0.8;
       if(dmg>=t.hp)score-=100;
     }
