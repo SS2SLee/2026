@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>포켓몬 그리드 카드 배틀 v3.0</title>
+<title>포켓몬 그리드 카드 배틀 v3.3</title>
 <meta name="description" content="16×20 전술 모드와 클래식 모드. 카드 3장을 예약하고 8개 체육관에 도전해 알을 부화시키자.">
 <meta property="og:title" content="포켓몬 그리드 카드 배틀">
 <meta property="og:description" content="카드 3장을 미리 골라 싸우는 그리드 배틀 팬 게임">
@@ -496,6 +496,20 @@ body:not(.no-fx) .reveal{animation:riseEgg .55s both}}
 .gemBtn{width:100%;display:flex;flex-flow:column;align-items:center;justify-content:center;gap:6px;color:#f4e7ef;background:#2c202d;border:1px solid #644359;border-radius:14px;padding:11px 6px;cursor:pointer;font:inherit}
 .gemBtn.chosen{border-color:#ffdc82;background:linear-gradient(140deg,#55392d,#271a2a);box-shadow:inset 0 0 0 1px #ffcb65}
 .gemBtn em{color:#9fe9df;font-style:normal;font-size:12px}.gemBtn small{line-height:1.55}.gemBtn meter{width:90%}.gemBtn:disabled{opacity:.54}.gemBtn .sprite-wrap{width:64px;height:60px}.gemBtn img{max-width:100%;max-height:100%}.hud-trait{overflow-wrap:anywhere}
+
+.atlas{margin:12px auto;max-width:680px;padding:clamp(10px,3vw,26px);border:1px solid #735775;border-radius:22px;background:radial-gradient(ellipse at 70% 8%,#453254,transparent 58%),radial-gradient(1px 1px at 6px 6px,#98859c70,transparent) 0 0/24px 24px,#181323;text-align:center}
+.atlas header{display:flex;justify-content:space-between;color:#ffda8b;font-size:15px;letter-spacing:2px}.atlas h1{font-size:clamp(21px,5vw,29px);margin:14px 0}.atlas p{font-size:14px;color:#dacbde;line-height:1.55}.roadRow{display:flex;justify-content:center;gap:6px}.roads{display:block;width:100%;height:34px}
+.stop33,.choices33 button{cursor:pointer;min-width:0;display:flex;flex-flow:column;justify-content:center;align-items:center;color:#fff4f5;gap:6px;border-radius:15px;padding:12px 3px;letter-spacing:-.3px;background:linear-gradient(145deg,#36293f,#191827);font:inherit;border:1px solid var(--j,#887194)}
+.stop33{flex:1;max-width:52%;box-shadow:inset 0 2px 12px #fff1,0 4px 12px #130a1f63}
+.stop33 i{font:24px serif;color:var(--j);text-shadow:0 0 12px var(--j)}.stop33 b,.choices33 b{color:var(--j,#ffe3a3);font-size:clamp(13px,3.3vw,16px);word-break:keep-all}
+.stop33 small,.choices33 small{font-size:12px;line-height:1.45;color:#e5dbe6;word-break:keep-all}
+.stop33:disabled{opacity:.52;border-color:#68536a;cursor:default}.stop33.done{opacity:1;background:#392a2e;border-color:#e4b979}
+.choices33{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin:20px auto}.choices33 button{padding:15px 7px}.choices33 b{display:flex;flex-direction:column;align-items:center}.choices33 .sprite-wrap{width:64px;height:64px}.choices33 img{max-width:100%;max-height:100%}.choices33 button:disabled{opacity:.48}
+.trailHP{font-size:13px;color:#9be5dc;text-align:center;margin:10px auto}.piece.giant{width:25%;height:20%;border:2px solid #ffbd5b;background:radial-gradient(ellipse,#ff815450,#28142c88);box-shadow:0 0 16px #fc864a99,inset 0 0 14px #f8654455}.piece.giant img{width:114%;height:114%;left:-7%}.piece.giant.rage{border-color:#ff4265;box-shadow:0 0 24px #ff275d,inset 0 0 28px #ff275d88}.forecast small{flex-basis:100%;text-align:center}.roadLink{width:100%;margin:8px 0}
+.hud-cell.raidHP{grid-column:span 2;background:linear-gradient(140deg,#452039,#281622);border-color:#f98358}
+.raidHP .hud-name{color:#ffdc91}.raidHP .hud-bar:not(.mp){height:9px}.raidHP .hud-bar:not(.mp) i{background:linear-gradient(90deg,#ff4b69,#ffb657)}
+.raidHP .hud-bar:not(.mp):after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.5%,#2c1326 49.5% 50.5%,transparent 50.5%);pointer-events:none}
+.raidHP .hud-bar{position:relative}.piece.giant:not(.active){z-index:0}.piece:not(.giant):not(.active){z-index:1}
 
 </style>
 </head>
@@ -1201,7 +1215,7 @@ function loadSave(){
     if(s&&typeof s.gym==="number")save.gym=Math.max(0,Math.min(7,s.gym));
     if(s&&Array.isArray(s.badges))save.badges=s.badges.filter(n=>typeof n==="number");
     if(s){save.cleared=!!s.cleared;save.sound=!!s.sound;save.fx=s.fx!==false;save.tutorialSeen=!!s.tutorialSeen;}
-    restore30(s);
+    restore30(s);restore33(s);save.roadEgg=!!s.roadEgg;save.raidEgg=!!s.raidEgg;
     if(s&&s.movesets&&typeof s.movesets==="object"){
       save.movesets={};
       for(const sp of Object.keys(s.movesets)){
@@ -1215,7 +1229,7 @@ function loadSave(){
 function movesetFor(species){
   const saved=save.movesets&&save.movesets[species];
   if(Array.isArray(saved)&&saved.length===4&&new Set(saved).size===4
-    &&saved.every(id=>SKILLS[id]&&(LEARNSETS[species]||[]).includes(id)))
+    &&saved.every(id=>SKILLS[id]&&learn33(species).includes(id)))
     return saved.slice();
   return SPECIES[species].skills.slice();
 }
@@ -1300,11 +1314,13 @@ function entryTraits(){
 function weatherStride(m){return !!weather&&({33:'rain',34:'sunny',146:'sand'})[trait(m)]===weather.kind}
 function stride(m){
  const k=trait(m);
- return (held(m,'scarf')?2:held(m,'band')?-1:0)+(hasGift(m,'step')?1:0)+(weatherStride(m)?(k===146?2:1):0)+(k===84&&m.mana<=20?1:0);
+ return (m.pack?.includes('crown')?1:0)+(held(m,'scarf')?2:held(m,'band')?-1:0)+(hasGift(m,'step')?1:0)+(weatherStride(m)?(k===146?2:1):0)+(k===84&&m.mana<=20?1:0);
 }
 function powerFactor(a,b,s,eff){
  const k=trait(a),w=weather?.kind,own=spOf(a).types.includes(s.type),phys=s.cat==='phys';
  let f=hasGift(a,'type'+s.type)?1.2:1;
+ if(a.giant)f*=a.angry?.85:.7;
+ if(a.pack?.includes('energy'))f*=1.15;if(a.pack?.includes('star'))f*=1.2;
  if(held(a,'band')&&phys)f*=1.35;if(held(a,'orb'))f*=1.3;
  if(({65:'Grass',66:'Fire',67:'Water',68:'Bug'})[k]===s.type&&a.hp*3<=a.maxHp)f*=1.5;
  if(k===101&&s.power<=60)f*=1.5;
@@ -1345,6 +1361,7 @@ function directDamage(a,b,s,d,n=4){
  if(k===47&&['Fire','Ice'].includes(s.type))f*=.5;
  if(k===116&&eff>1||k===8&&w==='sand'||k===81&&w==='snow')f*=.75;
  if(k===63&&b.status&&s.cat==='phys')f*=.7;
+ if(b.pack?.includes('shield'))f*=.85;if(b.pack?.includes('crown'))f*=.8;
  if(hasGift(b,'guard')&&!b.shieldUsed)f*=.7;
  if(n<4)f*=Math.min(4/n,(hasGift(a,'aim')?1.25:1)*(trait(a)===51?1.2:1));
  return Math.max(1,Math.floor(d*f*n/4));
@@ -1614,7 +1631,7 @@ function skillLineHTML(id){
 }
 function monCardHTML(species,selected,pickLabel,attr,useSaved){
   const sp=SPECIES[species];
-  const skills=useSaved?movesetFor(species):boss&&attr==='data-foe'?boss.moves[boss.team.indexOf(species)]:sp.skills;
+  const skills=useSaved?movesetFor(species):encounter?.raid&&attr==='data-foe'?titans[encounter.titan][2]:boss&&attr==='data-foe'?boss.moves[boss.team.indexOf(species)]:sp.skills;
   return '<button type="button" class="mon-card'+(selected?" sel":"")+'" '+attr+'="'+species+'">'
     +(selected?'<span class="pick">'+esc(pickLabel||"선택")+"</span>":"")
     +'<div class="mon-head">'+spriteHTML(species,false,"sprite-card")
@@ -1624,7 +1641,7 @@ function monCardHTML(species,selected,pickLabel,attr,useSaved){
 function rulesHTML(){
   return '<details class="rules"><summary>규칙 요약</summary>'
     +(fineMode()?"<b>전술</b> 2×2 중 한 칸마다 25% 피해. 8방향 이동은 스피드 랭크 + 4칸, 최소 1칸. 마비는 2칸. 지형 보상과 균열은 한 라운드 한 번.<br>":"<b>클래식</b> 네 방향으로 한 칸씩 이동해.<br>")
-    +"<b>리그</b> 배지 8개로 진출해. 리그 상대는 시작 PP가 55에서 경기마다 4씩 올라가. 그린전까지 누적 직접 피해 1위가 MVP야.<br><b>지닌물건</b> 종류별 1개씩, 한 마리당 1개를 장착해. 소모 효과는 다음 전투에서 복구돼.<br><b>특성·성장</b> 각 포켓몬의 고정 특성은 그리드 전용 규칙으로 작동해. 배지를 처음 얻으면 성장 보상을 1개 고르고 알을 깨. 성장 효과는 새 게임에서 초기화돼.<br>"
+    +"<b>월드맵</b> 웅전 이후 두 갈림길을 거쳐 체육관으로 이동해. 8배지부터는 별도 원정을 반복할 수 있어. 경로에서 얻은 기술은 정비에서 장착해.<br><b>레이드</b> 4×4 고정 보스는 1슬롯 충전 후 2·3슬롯 마지막에 공격해. 4칸부터 최대 피해, 다음 라운드 시작 시 HP 절반 이하면 격노해. 16라운드부터 운석이 내려.<br><b>리그</b> 배지 8개로 진출해. 리그 상대는 시작 PP가 55에서 경기마다 4씩 올라가. 그린전까지 누적 직접 피해 1위가 MVP야.<br><b>지닌물건</b> 종류별 1개씩, 한 마리당 1개를 장착해. 소모 효과는 다음 전투에서 복구돼.<br><b>특성·성장</b> 각 포켓몬의 고정 특성은 그리드 전용 규칙으로 작동해. 배지를 처음 얻으면 성장 보상을 1개 고르고 알을 깨. 성장 효과는 새 게임에서 초기화돼.<br>"
     +"<b>배치·정비</b> 초기 배치는 상대 배치를 보지 못하고 골라. 상대 배치는 배틀 시작 시 공개돼. 배틀 사이 정비에서는 포켓몬이 배울 수 있는 기술 중 4개를 자유롭게 골라 다음 배틀을 준비할 수 있어.<br>"
     +"<b>수치</b> 전원 Lv.50, 개체치 31, 노력치 0. 체력·위력은 본가 수치, 피해는 본가(쇼다운) 공식 — 자속 1.5배, 타입 상성, 급소 1/24, 난수 85–100%. 패턴이 여러 대상을 맞혀도 피해는 줄지 않고, 아군 오사만 절반.<br>"
     +"<b>PP</b> 시작 40, 최대 100, 라운드마다 +15, PP회복 +20. 기술마다 위력·범위·효과에 따라 PP를 정했어. 조건을 만족하면 해당 기술 위력이 15% 올라가. 거리는 대각선도 1칸으로 세고 전방은 상대 진영 방향이야. 기술·방어·PP회복은 한 라운드에 한 번씩만 쓸 수 있어.<br>"
@@ -1766,12 +1783,13 @@ const ARENAS=[
  ['단층 지대','균열을 지나면 HP 8% 피해','#514232','✦']
 ];
 const vectors=[[0,-1,'↑'],[1,-1,'↗'],[1,0,'→'],[1,1,'↘'],[0,1,'↓'],[-1,1,'↙'],[-1,0,'←'],[-1,-1,'↖']];
-const cellsOf=p=>[p,{x:p.x+1,y:p.y},{x:p.x,y:p.y+1},{x:p.x+1,y:p.y+1}];
+const cellsOf=p=>p.giant?Array.from({length:16},(_,i)=>({x:p.x+i%4,y:p.y+Math.floor(i/4)})):[p,{x:p.x+1,y:p.y},{x:p.x,y:p.y+1},{x:p.x+1,y:p.y+1}];
 const inside=(x,y)=>x>=0&&y>=0&&x<16&&y<20;
 const fits=(x,y)=>inside(x,y)&&inside(x+1,y+1);
-const overlap=(mask,p)=>cellsOf(p).filter(c=>mask.has(c.y*16+c.x)).length;
-const shares=(a,b)=>Math.max(Math.abs(a.x-b.x),Math.abs(a.y-b.y))<=1;
-const fineMode=()=>save.mode!=='classic';
+const touched=(mask,p)=>cellsOf(p).filter(c=>mask.has(c.y*16+c.x)).length;
+const overlap=(mask,p)=>Math.min(4,touched(mask,p));
+const shares=(a,b)=>a.x<b.x+(b.giant?4:2)&&b.x<a.x+(a.giant?4:2)&&a.y<b.y+(b.giant?4:2)&&b.y<a.y+(a.giant?4:2);
+const fineMode=()=>!!encounter?.raid||save.mode!=='classic';
 const tactical=()=>fineMode()&&screen==='battle';
 const lim=(n,l,h)=>Math.max(l,Math.min(h,n));
 function tile(x,y){
@@ -1918,13 +1936,13 @@ function faceUnits(m,units,width){
 }
 function lockGuide(p,s,c){
  if(!seeking.has(s))return c;
- const q=aimPoint(p,c),near=mons.filter(b=>alive(b)&&b.team!==p.team).map(b=>[b,Math.hypot(b.x+.5-q.x,b.y+.5-q.y)]).sort((a,b)=>a[1]-b[1])[0];
+ const q=aimPoint(p,c),near=mons.filter(b=>alive(b)&&b.team!==p.team).map(b=>[b,Math.hypot(b.x+(b.giant?1.5:.5)-q.x,b.y+(b.giant?1.5:.5)-q.y)]).sort((a,b)=>a[1]-b[1])[0];
  return near&&near[1]<=2?{...c,lock:near[0].id}:c;
 }
 function guidedPoint(p,c,simTarget){
  const q=aimPoint(p,c),target=simTarget||mons.find(b=>b.id===c.lock&&alive(b)&&b.team!==p.team);
  if(!target)return q;
- const dx=target.x+1-q.x,dy=target.y+1-q.y;
+ const edge=target.giant?2:1,dx=target.x+edge-q.x,dy=target.y+edge-q.y;
  const f=Math.min(1,2/(Math.hypot(dx,dy)||1));
  return aimPoint(p,{tx:q.x+Math.trunc(dx*f),ty:q.y+Math.trunc(dy*f)});
 }
@@ -1950,7 +1968,7 @@ function aimPoint(p,c){
   const dx=x-p.x-1,dy=y-p.y-1,k=Math.min(1,14/Math.max(1,Math.hypot(dx,dy)));
   return {x:lim(Math.round(p.x+1+dx*k),0,15),y:lim(Math.round(p.y+1+dy*k),0,19)};
 }
-function maskFor(p,s,c={}){const mask=widen(baseMask(p,s,c),16,20,p,s);return p.id!=null&&s.type==='Electric'&&s.power?connectWater(mask,16,20):mask}
+function maskFor(p,s,c={}){if(p.giant&&c.area)return new Set(c.area);const mask=widen(baseMask(p,s,c),16,20,p,s);return p.id!=null&&s.type==='Electric'&&s.power?connectWater(mask,16,20):mask}
 function baseMask(p,s,c={}){
   const out=new Set(),pat=s.pattern,add=(x,y)=>{if(inside(x,y))out.add(y*16+x)};
   const ox=p.x+1,oy=p.y+1;
@@ -2042,6 +2060,7 @@ function risk(p,path,fine){
  return weight;
 }
 function likelySteps(m){
+ if(m.giant)return [];
  const positions=[];
  if(m.bindLeft||['freeze','sleep'].includes(m.status))return positions;
  for(let i=0;i<8;i++){
@@ -2128,10 +2147,12 @@ function intention(m){
 }
 function arrowTo(x,y){return !x&&!y?'◎':vectors[(Math.round(Math.atan2(x,-y)*4/Math.PI)+8)%8][2]}
 function forecast(){
+ if(encounter?.raid)return threat33();
  if(phase!=='plan')return '';
  return '<div class="forecast"><b>상대 1슬롯</b>'+mons.filter(b=>b.team==='enemy'&&alive(b)).map(b=>'<span>'+spOf(b).name+' '+intention(b)+'</span>').join('')+'<button class="tool-btn '+(intel?'on':'')+'" id="reach28" aria-pressed="'+intel+'">이동권 '+(intel?'숨김':'표시')+'</button></div>';
 }
 function destinations(b,fine){
+ if(b.giant)return [];
  if(b.bindLeft||['freeze','sleep'].includes(b.status))return [];
  const points=new Map(),add=q=>{if(q)points.set(key(q.x,q.y),q)};
  if(fine){
@@ -2163,7 +2184,7 @@ function coverageHint(v){
 }
 function mapGuide(){
  const summary=Object.entries(surfaces).filter(([k])=>Object.values(ground).some(g=>g.kind===k)).map(([k,[name,glyph,col]])=>'<span style="color:'+col+'">'+glyph+' '+name+' '+Math.max(...Object.values(ground).filter(g=>g.kind===k).map(g=>g.left))+'R</span>').join(' ');
- return '<details class="kit"><summary>지형 · '+styles28[gymIndex]+' '+summary+'</summary><p>첫 슬롯은 상대의 계획 방향이야. 상태이상이나 밀치기로 바뀔 수 있어. 붉은 점은 한 번 이동해 차지할 수 있는 칸이야. 공격을 고르면 이동 가능한 위치 중 한 칸이라도 맞는 위치 수를 보여 줘. 약한 유도는 중심 2칸 안의 적을 조준하면 최대 2칸까지 따라가. R은 해당 지형의 최장 잔여 라운드야.</p>'+Object.values(surfaces).map(([name,glyph,col,desc])=>'<div class="trait"><b style="color:'+col+'">'+glyph+' '+name+'</b> '+desc+'</div>').join('')+'<p>불은 얼음을 녹이고 물은 불을 꺼. 물이 용암이나 균열을 만나면 굳어. 비는 불길을 물로, 눈은 물을 빙판으로 바꿔. 쾌청은 물을 말리고 얼음을 녹여. 모래바람은 모래를 늘려. 폭풍은 불과 독안개를 퍼뜨려.</p><p>불·얼음·풀·땅 타입은 각각 불길·빙판·덩굴·균열에 강해. 지면에서 떠 있으면 독안개 외의 새 지면 효과를 피해.</p></details>';
+ return '<details class="kit"><summary>지형 · '+(encounter?.raid?'거대 보스':styles28[gymIndex])+' '+summary+'</summary><p>'+(encounter?.raid?'보스는 각 라운드에 충전한 뒤 2·3슬롯 마지막에 공격해. 공격 예고 버튼으로 범위를 비교해 봐. 16칸 중 4칸 이상 맞히면 최대 피해를 줘.':'첫 슬롯은 상대의 계획 방향이야. 상태이상이나 밀치기로 바뀔 수 있어. 붉은 점은 한 번 이동해 차지할 수 있는 칸이야. 공격을 고르면 이동 가능한 위치 중 한 칸이라도 맞는 위치 수를 보여 줘. 약한 유도는 중심 2칸 안의 적을 조준하면 최대 2칸까지 따라가.')+' R은 해당 지형의 최장 잔여 라운드야.</p>'+Object.values(surfaces).map(([name,glyph,col,desc])=>'<div class="trait"><b style="color:'+col+'">'+glyph+' '+name+'</b> '+desc+'</div>').join('')+'<p>불은 얼음을 녹이고 물은 불을 꺼. 물이 용암이나 균열을 만나면 굳어. 비는 불길을 물로, 눈은 물을 빙판으로 바꿔. 쾌청은 물을 말리고 얼음을 녹여. 모래바람은 모래를 늘려. 폭풍은 불과 독안개를 퍼뜨려.</p><p>불·얼음·풀·땅 타입은 각각 불길·빙판·덩굴·균열에 강해. 지면에서 떠 있으면 독안개 외의 새 지면 효과를 피해.</p></details>';
 }
 function hint28(s){
  if(!s)return '';
@@ -2215,12 +2236,13 @@ function fineTokens(units=mons,actor=actingId){
  box.innerHTML=units.filter(alive).map(m=>{
   const active=actor===m.id,player=m.team==='player',face=faceUnits(m,units,16);
   const stack=units.some(b=>b.id!==m.id&&alive(b)&&b.x===m.x&&b.y===m.y);
-  return '<div class="piece '+(player?'blue':'red')+(active?' active':'')+(m.y===0?' firstRow':'')+(m.x===0?' leftEdge':m.x===14?' rightEdge':'')+'" data-tok="'+m.id+'" style="left:'+m.x*6.25+'%;top:'+m.y*5+'%;--off:'+(stack?(m.id%2?'-22%':'22%'):'0%')+'">'+spriteHTML(m.species,face.back,'fineArt',face.flip)+conditionHTML(m)+'<i style="width:'+100*m.hp/m.maxHp+'%"></i></div>';
+  return '<div class="piece '+(player?'blue':'red')+(m.giant?(m.angry?' giant rage':' giant'):'')+(active?' active':'')+(m.y===0?' firstRow':'')+(m.x===0?' leftEdge':m.x===14?' rightEdge':'')+'" data-tok="'+m.id+'" style="left:'+m.x*6.25+'%;top:'+m.y*5+'%;--off:'+(stack?(m.id%2?'-22%':'22%'):'0%')+'">'+spriteHTML(m.species,face.back,'fineArt',face.flip)+conditionHTML(m)+'<i style="width:'+100*m.hp/m.maxHp+'%"></i></div>';
  }).join('');
 }
 function drawMap(v={},units=mons,arena=gymIndex,state=null){
  const canvas=byId('arena');if(!canvas)return;
  const ctx=canvas.getContext('2d'),[name,help,tint,sign]=ARENAS[arena];
+ const signal=!state&&phase==='plan'&&encounter?.raid?plans[mons.find(m=>m.giant)?.id]?.[watch33]?.area:null;
  const surfaceMap=state?.ground||ground,reach=state?new Set():reachable(true);
  const field=state?.terrain||terrain,traps=state?.hazards||hazards,storm=state?state.meteor:meteor;
  const path=new Set((v.path||[]).flatMap(cellsOf).map(q=>q.y*16+q.x));
@@ -2237,6 +2259,7 @@ function drawMap(v={},units=mons,arena=gymIndex,state=null){
      ctx.fillText(warning?'!':traps[k]?'▲':effect?'◇':sign,X+20,Y+20);
    }
    const patch=surfaceMap[k];if(patch&&!warning){const [,symbol,color]=surfaces[patch.kind];ctx.fillStyle=color+'62';ctx.fillRect(X+1,Y+1,38,38);if(!traps[k]&&!effect){ctx.fillStyle=color;ctx.fillText(symbol,X+20,Y+20)}}
+   if(signal?.has(n)){ctx.fillStyle='#fe374453';ctx.fillRect(X+1,Y+1,38,38);ctx.beginPath();ctx.strokeStyle='#ff827e';ctx.lineWidth=3;ctx.moveTo(X+5,Y+35);ctx.lineTo(X+35,Y+5);ctx.stroke()}
    if(reach.has(k)){ctx.fillStyle='#ff607d';ctx.fillRect(X+4,Y+4,9,9)}
    if(v.mask?.has(n)||path.has(n)){
      ctx.fillStyle=path.has(n)?'#44dfff85':(TYPE_COLOR[v.s?.type]||v.color||'#ff9945')+'9c';
@@ -2263,11 +2286,11 @@ function battleFine(){
  screen='battle';
  const planning=phase==='plan',sel=mons.find(m=>m.id===planSelId),list=sel?plans[sel.id]:[];
  const next=mons.find(m=>alive(m)&&m.team==='player'&&plans[m.id].length<3);
- const [arenaTitle,hint]=ARENAS[gymIndex],title=boss?boss.leader+' · '+arenaTitle:arenaTitle;
+ const [arenaTitle,hint]=ARENAS[gymIndex],title=encounter?encounter.leader:boss?boss.leader+' · '+arenaTitle:arenaTitle;
  let panel='',info='',v={mask:maskOf(flashCells),color:flashColor};
  if(planning&&sel){
    const sim=predict(sel);v=viewFor(sel);v.to=draft?predict(sel,list.concat(draft)):sim;
-   const hits=mons.filter(b=>alive(b)&&b.id!==sel.id&&overlap(v.mask,b)).map(b=>(b.team===sel.team?'아군 ':'')+spOf(b).name+' '+overlap(v.mask,b)+'/4'+(v.s?.power?' · 예상 '+projected(v.p,b,v.s,overlap(v.mask,b))+(v.s.hits?'×'+v.s.hits:''):''));
+   const hits=mons.filter(b=>alive(b)&&b.id!==sel.id&&overlap(v.mask,b)).map(b=>(b.team===sel.team?'아군 ':'')+spOf(b).name+' '+(b.giant?touched(v.mask,b)+'/16칸':overlap(v.mask,b)+'/4')+(v.s?.power?' · 예상 '+projected(v.p,b,v.s,overlap(v.mask,b))+(v.s.hits?'×'+v.s.hits:''):''));
    info=(v.c?fineLabel(v.c)+' · ':'')+(hint28(v.s)?hint28(v.s)+' · ':'')+(v.c?.lock!=null?'포착 · ':'')+(v.path?.length&&risk(v.p,v.path,true)>0?'위험 경로 · ':'')+(v.mask.size?(hits.join(' · ')||'현재 범위에 대상 없음'):v.path?.length?'이동 '+v.path.length+'칸':'예약 후 PP '+sim.mana);
    panel='<div class="fineHeading"><b>'+spOf(sel).name+'</b> 이동 '+sim.moveDist+'칸 · PP '+sim.mana+'<button class="tool-btn" id="undoBtn">되돌리기</button></div><div class="slots">'+[0,1,2].map((_,i)=>'<button'+(list[i]?cardSlotAttrs(list[i]):' class="slot"')+' data-review="'+i+'" '+(!list[i]?'disabled':'')+'><small>'+(i+1)+'</small> '+(list[i]?fineLabel(list[i]):'비어 있음')+'</button>').join('')+'</div>';
    if(draft){
@@ -2292,6 +2315,7 @@ function battleFine(){
  app.innerHTML='<div class="battle-main fine"><section class="board-col"><div class="battle-head"><b>R'+round+' · '+title+'</b>'+envBadgesHTML()+'<button class="tool-btn" data-tool="sound">소리 '+(save.sound?'켬':'끔')+'</button><button class="tool-btn" data-tool="fx">연출 '+(save.fx?'켬':'끔')+'</button></div>'+hudHTML()+arenaHTML()+forecast()+'<div class="aimInfo">'+esc(info+coverageHint(v))+'</div></section><section class="panel-col">'+panel+battleDetails()+mapGuide()+'<div class="mapNote">'+ARENAS[gymIndex][3]+' '+hint+'<br>이동·공격은 보드에서도 조준할 수 있어.</div><div id="logBox" class="log-box"><div id="logLines"></div></div></section></div>';
  drawMap(v);fineTokens();renderLog();bindToolbar();
  const bind=(attr,fn)=>app.querySelectorAll('['+attr+']').forEach(b=>b.onclick=()=>fn(b.getAttribute(attr)));
+ bind('data-watch',n=>{watch33=+n;battleFine()});
  bind('data-rate',n=>{speedMode=+n;battleFine()});
  if(!planning)return;
  function book(c){if(planValid(sel,c))return;if(c.kind==='skill'&&aiming(SKILLS[c.skillId])==='point'){const fixed=aimPoint(predict(sel),c);c.tx=fixed.x;c.ty=fixed.y;c=lockGuide(predict(sel),SKILLS[c.skillId],c)}list.push(c);review=-1;draft=null;sfx('select');battleFine()}
@@ -2325,7 +2349,7 @@ function battleFine(){
 function fineImpact(m,color,crit=false){
  if(!speedMode||fxReduced()||!fxLayer())return;
  const el=document.createElement('i');el.className='shock';
- el.style.cssText='left:'+((m.x+1)*6.25)+'%;top:'+((m.y+1)*5)+'%;color:'+color;
+ el.style.cssText='left:'+((m.x+(m.giant?2:1))*6.25)+'%;top:'+((m.y+(m.giant?2:1))*5)+'%;color:'+color;
  fxLayer().append(el);
  const anim=el.animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:1},{transform:'translate(-50%,-50%) scale('+(crit?2:1.15)+')',opacity:0}],{duration:(crit?740:450)/speedMode});
  anim.onfinish=()=>el.remove();
@@ -2372,13 +2396,13 @@ function chainSlash(m,i,count,s){
 function showCast(m,s,cells,mask){
  const layer=fxLayer();if(!layer||!speedMode||fxReduced()||!cells.length)return;
  const fine=!!mask,unit=fine?40:160,center=fine?1:.5,style=styleFor(s),col=TYPE_COLOR[s.type];
- const start=[(m.x+center)*unit,(m.y+center)*unit],pts=cells.map(c=>[(c.x+.5)*unit,(c.y+.5)*unit]);
+ const start=[(m.x+(m.giant?2:center))*unit,(m.y+(m.giant?2:center))*unit],pts=cells.map(c=>[(c.x+.5)*unit,(c.y+.5)*unit]);
  const hit=mons.find(b=>alive(b)&&b.team!==m.team&&(fine?overlap(mask,b):cells.some(c=>c.x===b.x&&c.y===b.y)));
  const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
  const average=pts.reduce((a,b)=>[a[0]+b[0]/pts.length,a[1]+b[1]/pts.length],[0,0]);
  const end=mask?.end?[mask.end.x*unit,mask.end.y*unit]:null;
  const bend=mask?.bend?[mask.bend.x*unit,mask.bend.y*unit]:null;
- const aim=hit?[(hit.x+center)*unit,(hit.y+center)*unit]:end||average;
+ const aim=hit?[(hit.x+(hit.giant?2:center))*unit,(hit.y+(hit.giant?2:center))*unit]:end||average;
  const finish=(style==='집속 광선'&&end||bend)?end:aim;
  const origin=roundPatterns.has(s.pattern)?start:average;
  const far=Math.max(1,...pts.map(p=>dist(origin,p)));
@@ -2506,7 +2530,7 @@ function auraCast(m,s){
 
 function shot(title,id=null){
  if(!tactical())return;
- replayFrames.push({title,round,slotIndex,id,units:mons.map(({id,species,x,y,hp,maxHp,team,mana,status,toxic,sleepLeft,confuseLeft,bindLeft,leechFrom})=>({id,species,x,y,hp,maxHp,team,mana,status,toxic,sleepLeft,confuseLeft,bindLeft,leechFrom})),weather:weather&&{...weather},ground:{...ground},terrain:{...terrain},hazards:{...hazards},meteor,cast:lastCast.slice(),color:flashColor,log:battleLog.at(-1)?.msg});
+ replayFrames.push({title,round,slotIndex,id,units:mons.map(({id,species,x,y,hp,maxHp,team,mana,status,toxic,sleepLeft,confuseLeft,bindLeft,leechFrom,giant,angry})=>({id,species,x,y,hp,maxHp,team,mana,status,toxic,sleepLeft,confuseLeft,bindLeft,leechFrom,giant,angry})),weather:weather&&{...weather},ground:{...ground},terrain:{...terrain},hazards:{...hazards},meteor,cast:lastCast.slice(),color:flashColor,log:battleLog.at(-1)?.msg});
  lastCast=[];
 }
 function replayButton(){return replayFrames.length?'<button class="ghost-btn" id="replay">전투 리플레이 · '+replayFrames.length+'장면</button>':''}
@@ -2530,7 +2554,185 @@ function bindReplay(){
  };
 }
 
+let encounter=null,watch33=1;
+const places={
+ battle:['⚔','트레이너','승리 · 90₽ + 강화','#69d9ff'],
+ elite:['♜','엘리트','승리 · 150₽ + 희귀 도구','#ff9984'],
+ shop:['◆','프렌들리숍','도구 1개 구매','#ffcf69'],
+ camp:['✚','포켓몬센터','전원 HP 회복','#71e6bf'],
+ egg:['◉','알 연구소','알 3개 중 하나','#f0b4ff'],
+ tm:['◎','기술머신','새 기술 습득','#86abff'],
+ event:['?','수상한 유적','안전 또는 모험','#ffadd6'],
+ raid:['♛','거대 레이드','4×4 · 200₽ + 알','#ffd46e'],
+ gym:['✦','체육관','배지 + 성장 보상','#ffd46e']
+};
+const supplies={
+ energy:['플러스파워','공격 위력 +15%',80],
+ shield:['디펜드업','직접 피해 −15%',80],
+ pp:['포인트맥스','시작 PP +30',60],
+ star:['별의조각','공격 위력 +20% · 시작 PP +20',150],
+ crown:['왕의징표석','직접 피해 −20% · 이동 +1',150],
+ potion:['풀회복약','지금 전원 HP 회복',50]
+};
+const titans=[
+ ['kyogre',1,['surf','icebeam','blizzard']],
+ ['groudon',6,['earthquake','flamethrower','rockSlide']],
+ ['mewtwo',5,['psychic','shadowBall','flashCannon']]
+];
+const sample33=(xs,n)=>{const a=xs.slice(),out=[];while(a.length&&out.length<n)out.push(a.splice(Math.floor(Math.random()*a.length),1)[0]);return out};
+const newWorld=()=>({money:100,route:null,tm:{},wins:{},solo:{},loops:0});
+function restore33(s){
+ const w=save.world=newWorld(),old=s.world;if(!old)return;
+ for(const k of ['money','loops'])if(Number.isSafeInteger(old[k])&&old[k]>=0)w[k]=old[k];
+ for(const [id] of titans){
+  if(Number.isSafeInteger(old.wins?.[id]))w.wins[id]=old.wins[id];
+  if(old.solo?.[id])w.solo[id]=true;
+ }
+ for(const id of save.roster)if(Array.isArray(old.tm?.[id]))w.tm[id]=old.tm[id].filter(k=>Object.hasOwn(SKILLS,k));
+ const r=old.route;
+ if(r&&r.gym===save.gym&&r.endless===save.cleared&&Array.isArray(r.rows)&&r.rows.length===3&&r.rows.every(row=>Array.isArray(row)&&row.every(k=>Object.hasOwn(places,k)))&&Array.isArray(r.path)&&r.path.length<=2&&r.hp&&Array.isArray(r.buffs)&&r.buffs.every(k=>Object.hasOwn(supplies,k))&&titans[r.titan]&&r.teams&&Array.isArray(r.eggs)&&Array.isArray(r.discs))w.route=r;
+}
+function learn33(id){return [...new Set([...(LEARNSETS[id]||[]),...(save.world?.tm[id]||[])])]}
+function makeRoute(){
+ const rivals=allDex.filter(id=>!save.roster.includes(id)),pool=rivals.length>6?rivals:allDex;
+ const strong=pool.filter(id=>tierOf(id)>=3);
+ const rows=[sample33(['battle','elite','event'],3),sample33(['camp','egg','shop','tm','raid'],3),[save.cleared?'raid':'gym']];
+ if(save.cleared&&rows[1].includes('raid'))rows[1]=sample33(['camp','egg','shop','tm'],3);
+ const eggs=sample33(rivals,3);if(eggs.length<3)rows[1]=rows[1].map(k=>k==='egg'?'event':k);
+ const discs=sample33(['icebeam','thunderbolt','surf','flamethrower','shadowBall','psychic','earthquake','aurasphere','sludgewave','rockSlide','flashCannon'].filter(k=>save.roster.some(id=>!learn33(id).includes(k))),3);
+ if(!discs.length)rows[1]=rows[1].map(k=>k==='tm'?'event':k);
+ return {gym:save.gym,endless:save.cleared,rows,path:[],hp:{},buffs:[],titan:Math.floor(Math.random()*titans.length),teams:{battle:sample33(pool,2),elite:sample33(strong.length>=2?strong:pool,2)},eggs,
+ discs,luck:Math.random()<.55,arena:Math.floor(Math.random()*8)};
+}
+function available33(r,y,x){return y===r.path.length&&(y!==1||Math.abs(r.path[0]-x)<=1)}
+function roadHP(id){return Math.max(1,Math.ceil(max30(id)*(save.world.route.hp[id]??1)))}
+function travel33(){return !boss&&save.world?.route&&(encounter?encounter.road:!save.cleared&&save.world.route.path.length===2)}
+function routePanel(r){
+ return '<div class="trailHP">'+save.roster.filter(id=>roadHP(id)<max30(id)).map(id=>SPECIES[id].name+' '+roadHP(id)+'/'+max30(id)).join(' · ')+'</div><div class="trailHP">'+r.buffs.map(k=>supplies[k][0]+' '+supplies[k][1]).join(' · ')+'</div>';
+}
+function worldMap(note=''){
+ boss=encounter=null;screen='map';gymIndex=save.gym;
+ const w=save.world??=newWorld(),r=w.route??=makeRoute();persist();
+ if(r.pending)return prize33();
+ if(r.lock!=null)return enter33(r.lock);
+ const step=r.path.length;
+ const edges=y=>'<svg class="roads" viewBox="0 0 300 32" preserveAspectRatio="none">'+[0,1,2].map(i=>(y?[1]:[0,1,2]).filter(j=>Math.abs(i-j)<=1).map(j=>'<path d="M'+(50+100*i)+' 0 L'+(50+100*j)+' 32" stroke="'+(r.path[y]===i&&(y||r.path[1]==null||r.path[1]===j)?'#fbd171':'#735270')+'" stroke-width="2" stroke-dasharray="4 3"/>').join('')).join('')+'</svg>';
+ app.innerHTML='<section class="atlas"><header><span>ROUTE '+String(w.loops+save.gym+1).padStart(2,'0')+'</span><b>'+w.money+' ₽</b></header><h1>'+(r.endless?'챔피언 원정 · '+(w.loops+1):GYMS[r.gym].leader+'에게 가는 길')+'</h1><p role="status">'+esc(note||'한 줄에서 한 곳씩 선택해. 선으로 이어진 곳만 갈 수 있어.')+'</p>'+
+ r.rows.map((row,y)=>(y?edges(y-1):'')+'<div class="roadRow">'+row.map((k,x)=>{
+ const [glyph,name,desc,col]=places[k],active=available33(r,y,x),done=r.path[y]===x;
+ return '<button class="stop33 '+(done?'done':'')+'" style="--j:'+col+'" '+(active?'data-node="'+x+'"':'disabled')+'><i>'+(done?'✓':glyph)+'</i><b>'+(k==='gym'?GYMS[r.gym].leader+'전':k==='raid'?SPECIES[titans[r.titan][0]].name+' 레이드':name)+'</b><small>'+desc+'</small></button>'
+ }).join('')+'</div>').join('')+routePanel(r)+'<p class="mapNote">경로 전투 후 남은 HP를 이어가. 최소 25%는 보장돼. 도구 효과는 목적지까지 유지되고 종료 후 전원 회복해. 리그 체력은 별도로 관리해.</p><div class="lengths"><button class="tool-btn" id="home33">홈</button><button class="tool-btn" id="wear33">지닌물건</button></div></section>';
+ byId('home33').onclick=renderHome;byId('wear33').onclick=()=>equipView(worldMap);
+ app.querySelectorAll('[data-node]').forEach(b=>b.onclick=()=>{const x=+b.dataset.node;if(available33(r,step,x))enter33(x)});
+}
+function finishStop(text){
+ const w=save.world,r=w.route;if(!r||r.lock==null)return;
+ r.path.push(r.lock);delete r.pending;delete r.lock;
+ if(r.path.length===3){w.route=null;w.loops++}
+ persist();sfx('select');worldMap(text);
+}
+function pickPage(title,info,opts,fn,back){
+ screen='node';app.innerHTML='<section class="atlas"><header><span>WORLD MAP</span><b>'+save.world.money+' ₽</b></header><h1>'+title+'</h1><p>'+info+'</p><div class="choices33">'+opts.map(([title,desc,off],i)=>'<button data-op="'+i+'" '+(off?'disabled':'')+'><b>'+title+'</b><small>'+desc+'</small></button>').join('')+'</div>'+(back?'<button id="back33" class="ghost-btn">돌아가기</button>':'')+'</section>';
+ app.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>fn(+b.dataset.op));if(back)byId('back33').onclick=()=>back();
+}
+function prize33(){
+ const r=save.world.route,keys=r.pending==='elite'?['star','crown']:['energy','shield','pp'];
+ pickPage('승리 보상','이번 경로가 끝날 때까지 적용할 도구를 골라.',keys.map(k=>supplies[k].slice(0,2)),i=>{r.buffs.push(keys[i]);finishStop(supplies[keys[i]][0]+' 획득')});
+}
+function enter33(x){
+ const w=save.world,r=w.route,y=r.path.length,k=r.rows[y][x];
+ if(!available33(r,y,x))return;
+ const lock=()=>{r.lock=x;persist()},go=()=>worldMap();
+ const done=msg=>{lock();finishStop(msg)};
+ if(k==='gym'){encounter=null;gymIndex=save.gym;teamPick=[];renderTeamSelect();return}
+ if(k==='raid'||k==='battle'||k==='elite'){
+  const raid=k==='raid',team=raid?[titans[r.titan][0]]:r.teams[k];
+  launch33(k,team,raid?titans[r.titan][1]:r.arena,true,x,r.titan);return
+ }
+ if(k==='camp')return pickPage('포켓몬센터','치료를 받으면 다음 장소로 이동해.',[['전원 치료','모든 동료의 HP를 100% 회복']],()=>{r.hp={};done('모두 건강해졌어!')},go);
+ if(k==='egg')return pickPage('알 연구소','아래 세 알 중 한 마리를 골라 바로 합류시켜.',r.eggs.map(id=>[spriteHTML(id,false,'sprite-chip')+SPECIES[id].name,typeChips(SPECIES[id])]),i=>{const id=r.eggs[i];if(!save.roster.includes(id))save.roster.push(id);done(SPECIES[id].name+' 합류!')},go);
+ if(k==='event')return pickPage('수상한 유적','갈라진 제단에 동전이 반짝이고 있어.',[['주변만 조사','확정 45₽'],['제단을 열기','55%로 160₽ 획득 · 실패하면 모두 최대 HP 20% 손실']],i=>{
+ if(!i||r.luck){const n=i?160:45;w.money+=n;done(n+'₽ 획득')}else{for(const id of save.roster)r.hp[id]=Math.max(.25,(r.hp[id]??1)-.2);done('함정 발동 · 전원 HP −20%')}
+ },go);
+ if(k==='shop'){
+ const keys=Object.keys(supplies).filter(a=>!r.buffs.includes(a));
+ return pickPage('프렌들리숍','한 가지를 구매하면 다음 장소로 이동해.',keys.map(a=>[supplies[a][0]+' · '+supplies[a][2]+'₽',supplies[a][1],w.money<supplies[a][2]]),i=>{
+ const a=keys[i],cost=supplies[a][2];if(cost>w.money)return;w.money-=cost;if(a==='potion')r.hp={};else r.buffs.push(a);done(supplies[a][0]+' 사용')
+ },go)}
+ if(k==='tm')return pickPage('기술머신','이번 게임 동안 한 마리의 배울 수 있는 기술 목록에 추가해. 기술 정비에서 장착할 수 있어.',r.discs.map(id=>[SKILLS[id].name,TYPE_KO[SKILLS[id].type]+' · '+SKILLS[id].cost+' PP',save.roster.every(p=>learn33(p).includes(id))]),i=>{
+ const id=r.discs[i];pickPage(SKILLS[id].name,'배울 동료를 선택해.',save.roster.map(p=>[SPECIES[p].name,learn33(p).includes(id)?'이미 배울 수 있어':'습득 가능',learn33(p).includes(id)]),j=>{const p=save.roster[j];(w.tm[p]??=[]).push(id);done(SPECIES[p].name+' · '+SKILLS[id].name+' 습득')},()=>enter33(x))
+ },go);
+}
+function raids33(){
+ encounter=boss=null;save.world??=newWorld();
+ pickPage('거대 보스 레이드','16×20 전술 전용 · 리그와 경로 HP에 영향이 없어. 첫 격파 시 보스별로 200₽와 알 하나를 받아.',titans.map(([id,arena],i)=>[spriteHTML(id,false,'sprite-chip')+SPECIES[id].name,ARENAS[arena][0]+' · '+(save.world.wins[id]||0)+'승 · '+(save.world.solo[id]?'보상 획득 완료':'첫 보상 가능')]),i=>launch33('raid',[titans[i][0]],titans[i][1],false,null,i),renderHome);
+}
+function launch33(kind,team,arena,road,x,titan){
+ boss=null;gymIndex=arena;teamPick=[];
+ const raid=kind==='raid',elite=kind==='elite';
+ encounter={kind,team,road,x,titan,raid,elite,leader:raid?'거대 '+SPECIES[team[0]].name:places[kind][1],cols:[0,3],gimmick:raid?'16×20 전용 · 4×4 고정 보스. 4칸 이상 맞히면 최대 피해. 매 라운드 두 번 공격하며 HP 절반부터 범위가 커져.':elite?'강한 상대가 지닌물건과 추가 PP를 사용해.':'두 명을 쓰러뜨려 경로 강화 도구를 골라.'};
+ renderTeamSelect();
+}
+function storyResult(){
+ const w=save.world,e=encounter,r=w.route,win=result.win;
+ if(!result.awarded&&win){
+  result.awarded=true;
+  const id=e.team[0],first=!w.solo[id],reward=e.raid?(e.road||first?200:0):e.elite?150:90;
+  w.money+=reward;
+  if(e.raid){if(!e.road)w.solo[id]=true;w.wins[id]=(w.wins[id]||0)+1;if(reward){save.egg=rollEgg(save.roster);save.extraEgg=false;save.roadEgg=!!save.egg&&e.road;save.raidEgg=!!save.egg}}
+  if(e.road){
+   for(const m of mons.filter(m=>m.team==='player'))r.hp[m.species]=Math.max(.25,m.hp/m.maxHp);
+   r.lock=e.x;
+   if(e.raid){r.path.push(e.x);delete r.lock;if(r.path.length===3){w.route=null;w.loops++}}
+   else r.pending=e.kind;
+  }
+  result.reward=reward;persist();
+ }
+ screen='result';
+ app.innerHTML='<div class="leagueHead"><small>'+round+' ROUND</small><h1>'+e.leader+'전 '+(win?'승리':'패배')+'</h1><p>'+(win?(result.reward?'+'+result.reward+'₽ · '+(e.raid?'보스 격파':'도구 선택'):'재도전 성공'):'전투 전 HP로 다시 도전할 수 있어.')+'</p></div><div class="btn-col"><button class="big-btn" id="result33">'+(!win?'다시 도전':save.egg?'알 깨기':e.road?'월드맵으로':'레이드 목록')+'</button>'+replayButton()+(!win?'<button class="ghost-btn" id="leave33">돌아가기</button>':'')+'</div><div id="logBox" class="log-box"><div id="logLines"></div></div>';
+ const back=()=>e.road?worldMap():raids33();
+ byId('result33').onclick=()=>!win?renderTeamSelect():save.egg?showEgg():back();
+ if(!win)byId('leave33').onclick=back;bindReplay();renderLog();
+}
+function setup33(){
+ for(const m of mons){
+  if(m.team==='player'&&travel33()){
+   m.hp=roadHP(m.species);m.pack=save.world.route.buffs.slice();
+   m.mana=Math.min(100,m.mana+(m.pack.includes('pp')?30:0)+(m.pack.includes('star')?20:0));
+  }
+  if(m.team!=='enemy')continue;
+  if(encounter?.elite){m.item=m===mons[2]?'orb':'sash';m.mana=60}
+  if(encounter?.raid){
+   m.giant=true;m.x=6;m.y=2;m.hp=m.maxHp=m.stats.hp=Math.ceil(m.maxHp*4);
+   m.mana=100;m.skills=titans[encounter.titan][2].slice();
+  }
+ }
+}
+function planTitan(m){
+ const targets=mons.filter(p=>p.team==='player'&&alive(p)),angry=m.hp<=m.maxHp/2;
+ const shot=i=>{
+  const t=targets[(round+i)%targets.length],cx=t.x+.5,cy=t.y+.5,shape=(round+i+encounter.titan)%3;
+  const area=new Set(),extra=angry?1:0;
+  for(let n=0;n<320;n++){
+   const x=n%16,y=Math.floor(n/16),dx=Math.abs(x-cx),dy=Math.abs(y-cy);
+   const hit=shape===0?dx<=2+extra||dy<=1+extra:shape===1?Math.hypot(dx,dy)<=4+extra||Math.hypot(x-(15-cx),y-cy)<=2+extra:Math.abs(dx-dy)<=1.5+extra||Math.hypot(x-7.5,y-3.5)<5+extra;
+   if(hit)area.add(n)
+  }
+  const skillId=m.skills[shape];
+  if(SKILLS[skillId].type==='Electric')connectWater(area,16,20);
+  return {kind:'skill',skillId,area,angle:4,tx:t.x+1,ty:t.y+1}
+ };
+ m.mana=100;m.angry=angry;watch33=1;
+ plans[m.id]=[{kind:'charge'},shot(0),shot(1)];
+}
+function threat33(){
+ const m=mons.find(m=>m.giant);
+ if(!m||phase!=='plan')return '';
+ return '<div class="forecast"><b>'+(m.angry?'격노 · 위력 및 범위 증가':'1슬롯 충전')+'</b>'+[1,2].map(i=>'<button class="tool-btn '+(i===watch33?'on':'')+'" data-watch="'+i+'" aria-pressed="'+(watch33===i)+'">'+(i+1)+' · '+SKILLS[plans[m.id][i].skillId].name+'</button>').join('')+'<small>붉은 사선이 선택한 슬롯의 공격 범위야.</small></div>';
+}
+
 function renderHome(){
+  encounter=null;
   boss=null;
   if(save.offer)return rewardView();
   if(save.egg)return showEgg();
@@ -2539,7 +2741,7 @@ function renderHome(){
   const g=gymLineup(save.gym);
   app.innerHTML=
     "<h1>포켓몬 <span class=\"accent\">그리드 카드 배틀</span></h1>"
-    +'<div class="lengths"><b>v3.0</b><button class="tool-btn '+(fineMode()?'on':'')+'" data-mode="fine">16×20 전술</button><button class="tool-btn '+(!fineMode()?'on':'')+'" data-mode="classic">4×5 클래식</button></div>'
+    +'<div class="lengths"><b>v3.3</b><button class="tool-btn '+(fineMode()?'on':'')+'" data-mode="fine">16×20 전술</button><button class="tool-btn '+(!fineMode()?'on':'')+'" data-mode="classic">4×5 클래식</button></div>'
     +toolbarHTML()+gymStripHTML()+giftStrip()
     +(has
       ?'<div class="home-hero"><p class="big">'+(save.cleared?(save.hall?.length?"전당등록 트레이너":"리그 진출!"):"다음 체육관 — "+g.leader+" ("+TYPE_KO[g.type]+")")+"</p>"
@@ -2549,7 +2751,9 @@ function renderHome(){
         +'<div class="roster-strip">'+save.roster.map(id=>spriteHTML(id,false,"sprite-chip")).join("")+"</div></div>"
         +'<div class="btn-col">'+(save.cleared?'<button class="big-btn" id="league30">'+(save.league?stages30[save.league.stage].leader+'전 이어하기':'사천왕 도전')+'</button>':'')
         +'<button type="button" class="'+(save.cleared?'ghost-btn':'big-btn')+'" id="continueBtn" style="margin-top:0">'
-        +(save.cleared?"비주기와 재대결":"이어서 도전하기")+"</button>"
+        +(save.cleared?"비주기와 재대결":save.gym?"월드맵 이어가기":"웅에게 도전")+"</button>"
+        +(save.cleared?'<button class="ghost-btn" id="map33">월드맵 · 챔피언 원정</button>':'')
+        +'<button class="ghost-btn" id="raids33">거대 보스 레이드</button>'
         +'<button class="ghost-btn" id="gear30">지닌물건 장착</button><button type="button" class="ghost-btn" id="maintBtn">기술 정비 (기술 4개 교체)</button>'
         +'<button type="button" class="ghost-btn" id="pokedexBtn">도감 보기</button>'
         +'<button type="button" class="ghost-btn" id="newGameBtn">새 게임 (진행 초기화)</button></div>'
@@ -2557,13 +2761,15 @@ function renderHome(){
         +badgeCaseHTML(46)
         +'<div class="btn-col"><button type="button" class="big-btn" id="newGameBtn" style="margin-top:0">새 게임 시작</button><button type="button" class="ghost-btn" id="pokedexBtn">전체 도감 · 265종</button></div>')
     +'<button class="ghost-btn" style="display:block;margin:14px auto" id="goLab">기술 실험실 · 407종 범위 비교</button>'+(save.hall?.length?'<details class="kit"><summary>전당 기록 · '+save.hall.length+'회</summary>'+hallHTML()+'</details>':'')+rulesHTML();
+  if(has)byId('raids33').onclick=raids33;
+  if(has&&save.cleared)byId('map33').onclick=()=>worldMap();
   if(has)byId('gear30').onclick=()=>equipView(renderHome);
   if(has&&save.cleared)byId('league30').onclick=()=>{selection=[];teamPick=[];lobby()};
   document.getElementById("goLab").onclick=openLab;
   bindToolbar();
   app.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{save.mode=b.dataset.mode;persist();renderHome()});
   const cont=document.getElementById("continueBtn");
-  if(cont)cont.addEventListener("click",()=>{gymIndex=save.gym;teamPick=save.roster.slice(0,2);renderTeamSelect();});
+  if(cont)cont.addEventListener("click",()=>{if(save.gym&&!save.cleared)return worldMap();gymIndex=save.gym;teamPick=save.roster.slice(0,2);renderTeamSelect();});
   const dex=document.getElementById("pokedexBtn");
   if(dex)dex.addEventListener("click",()=>{pokedexBack="home";renderPokedex();});
   const maint=document.getElementById("maintBtn");
@@ -2574,6 +2780,7 @@ function renderHome(){
   });
 }
 function startNewGame(){
+  encounter=null;save.world=newWorld();save.roadEgg=false;save.raidEgg=false;
   save.gear={};save.league=null;boss=null;selection=[];
   save.perks=[];save.offer=null;save.extraEgg=false;save.lineups=squadRoll();save.egg=null;save.roster=[];save.gym=0;save.badges=[];save.cleared=false;save.movesets={};persist();
   pool="기본";pickedStarters=[];gymIndex=0;result=null;stolenId=null;
@@ -2708,6 +2915,7 @@ function fallback30(a,b){
 function scarfBlock(m,s){return held(m,'scarf')&&damaging(s)&&plans[m.id]?.some(c=>c.kind==='skill'&&damaging(SKILLS[c.skillId]))}
 
 function gymLineup(i){
+ if(encounter)return encounter;
  if(boss)return boss;
  const g=GYMS[i],v=(save.lineups||[])[i]||0;
  if(!v)return g;
@@ -2766,7 +2974,12 @@ function renderStarter(){
  screen='starter';gymIndex=0;
  app.innerHTML='<h1>첫 파트너 <span class="accent">선택</span></h1>'+toolbarHTML()+
  '<p class="lead">카드의 ◆ 특성을 확인하고 한 마리를 고르면 알 2개를 받을 수 있어. 부화한 동료와 함께 첫 체육관에 도전해 봐.</p>'+
- starterView();
+ '<button class="ghost-btn roadLink" id="random33">⚄ 랜덤 스타팅 · 현재 목록에서 한 마리</button>'+starterView();
+ byId('random33').onclick=()=>{
+  const choices=[...app.querySelectorAll('[data-starter]')].filter(el=>el.style.display!=='none');
+  const chosen=choices[Math.floor(Math.random()*choices.length)];
+  if(chosen)chosen.click();
+ };
  app.querySelectorAll('[data-group]').forEach(btn=>btn.onclick=()=>{
   const group=+btn.dataset.group;
   app.querySelectorAll('[data-group]').forEach(x=>x.classList.toggle('on',x===btn));
@@ -2779,30 +2992,32 @@ function renderStarter(){
 }
 function showEgg(){
  if(save.offer)return rewardView();screen='egg';const id=save.egg;
- const first=save.roster.length===1;
- app.innerHTML='<section class="nursery"><small>'+(first?'첫 만남 · 1/2':!save.badges.length?'첫 만남 · 2/2':save.badges.length+'번째 배지 · 승리 보상')+'</small><h1>알이 움직이고 있어!</h1>'+
+ const fromRaid=save.raidEgg,fromRoad=save.roadEgg,first=save.roster.length===1;
+ app.innerHTML='<section class="nursery"><small>'+(fromRaid?'거대 레이드 보상':first?'첫 만남 · 1/2':!save.badges.length?'첫 만남 · 2/2':save.badges.length+'번째 배지 · 승리 보상')+'</small><h1>알이 움직이고 있어!</h1>'+
  '<button id="hatch" aria-label="알 깨기"><span class="shell"></span></button><p>알을 눌러 새 동료를 만나 봐.</p><p>미보유 최종진화형 '+(Object.keys(SPECIES).length-save.roster.length)+'종 · 각 1/'+(Object.keys(SPECIES).length-save.roster.length)+'</p>'+
  '<div class="tierline">'+tiers.map(([n,c],i)=>'<span style="color:'+c+'">'+n+' '+['~449','450–499','500–539','540–599','600+'][i]+'</span>').join('')+'</div><small>색상은 종족값 합계만 표시해. 종별 확률은 같아.</small></section>';
  const btn=document.getElementById('hatch');
  btn.onclick=async()=>{
    if(save.egg!==id||btn.disabled)return;
    btn.disabled=true;sfx('select');btn.classList.add('breaking');if(!fxReduced())await wait(630);
+   save.raidEgg=save.roadEgg=false;
+   if(save.world?.route?.eggs.includes(id)){const eggs=save.world.route.eggs;const next=sample33(allDex.filter(k=>!save.roster.includes(k)&&!eggs.includes(k)),1);eggs.splice(eggs.indexOf(id),1,...next);if(eggs.length<3)save.world.route.rows[1]=save.world.route.rows[1].map(k=>k==='egg'?'event':k)}
    save.roster.push(id);save.egg=save.extraEgg?rollEgg(save.roster):null;save.extraEgg=false;persist();sfx('win');
    if(!save.badges.length&&!save.egg)teamPick=[];else if(first)teamPick=save.roster.slice();else teamPick=teamPick.filter(k=>save.roster.includes(k));
    app.innerHTML='<section class="nursery reveal"><small>'+rankTag(id)+'</small><h1>'+esc(SPECIES[id].name)+' 합류!</h1>'+spriteHTML(id,false,'newborn')+
-     '<div class="eggcard">'+monCardHTML(id,false,'','data-hatched')+'</div><button id="advance" class="big-btn">'+(save.egg?'추가 알 깨기':save.cleared?'리그 로비로':!save.badges.length?'첫 대결 준비':'다음 체육관으로')+'</button></section>';
-   document.getElementById('advance').onclick=()=>{if(save.egg)return showEgg();result=null;gymIndex=save.gym;if(save.cleared)renderHome();else renderTeamSelect()};
+     '<div class="eggcard">'+monCardHTML(id,false,'','data-hatched')+'</div><button id="advance" class="big-btn">'+(save.egg?'추가 알 깨기':fromRaid?(fromRoad?'월드맵으로':'레이드 목록'):save.cleared?'리그 로비로':!save.badges.length?'첫 대결 준비':'월드맵으로')+'</button></section>';
+   document.getElementById('advance').onclick=()=>{if(save.egg)return showEgg();result=null;gymIndex=save.gym;if(fromRaid)return fromRoad?worldMap():raids33();if(save.cleared)renderHome();else if(save.gym)worldMap();else renderTeamSelect()};
  };
 }
 function victory(){
  if(!result.awarded){
    result.awarded=true;
    const fresh=!save.badges.includes(gymIndex);
-   if(fresh)save.badges.push(gymIndex);
+   if(fresh){save.badges.push(gymIndex);result.coin33=60;if(save.world){save.world.money+=60;save.world.route=null}}
    if(gymIndex===7){save.cleared=true;if(save.lineups)save.lineups[7]=(save.lineups[7]+1)%3;}
    save.gym=Math.max(save.gym,Math.min(7,gymIndex+1));save.egg=rollEgg(save.roster);save.offer=fresh?drawGifts():null;persist();
  }
- app.innerHTML='<div class="result-hero">'+badgeIconHTML(gymIndex,true,100)+'<h1>'+(gymIndex===7?'리그 진출!':GYMS[gymIndex].leader+'전 승리!')+'</h1><p>'+GYMS[gymIndex].badge+' 획득 · '+round+'라운드</p></div><div class="btn-col"><button class="big-btn" id="reward">'+(save.offer?'성장 보상 3개 중 선택':save.egg?'승리의 알 깨기':'홈으로')+'</button>'+replayButton()+'</div><div class="log-box" id="logBox"><div id="logLines"></div></div>';
+ app.innerHTML='<div class="result-hero">'+badgeIconHTML(gymIndex,true,100)+'<h1>'+(gymIndex===7?'리그 진출!':GYMS[gymIndex].leader+'전 승리!')+'</h1><p>'+GYMS[gymIndex].badge+' 획득 · '+round+'라운드'+(result.coin33?' · +60₽':'')+'</p></div><div class="btn-col"><button class="big-btn" id="reward">'+(save.offer?'성장 보상 3개 중 선택':save.egg?'승리의 알 깨기':'홈으로')+'</button>'+replayButton()+'</div><div class="log-box" id="logBox"><div id="logLines"></div></div>';
  document.getElementById('reward').onclick=()=>save.offer?rewardView():save.egg?showEgg():renderHome();bindReplay();renderLog();
 }
 
@@ -2812,11 +3027,13 @@ function renderTeamSelect(){
   const g=gymLineup(gymIndex);
   teamPick=teamPick.filter(id=>save.roster.includes(id)).slice(0,2);
   app.innerHTML=
-    "<h1>"+(gymIndex+1)+"번째 체육관 <span class=\"accent\">— "+g.leader+" ("+TYPE_KO[g.type]+")</span></h1>"
-    +toolbarHTML()+gymStripHTML()+giftStrip()
-    +'<div class="preview-box" style="margin-top:0"><h3>관장 팀</h3>'
+    (encounter?'<h1>'+g.leader+' 도전</h1>':"<h1>"+(gymIndex+1)+"번째 체육관 <span class=\"accent\">— "+g.leader+" ("+TYPE_KO[g.type]+")</span></h1>")
+    +toolbarHTML()+(encounter?'':gymStripHTML())+giftStrip()
+    +(travel33()?routePanel(save.world.route):'')
+    +((encounter||travel33())?'<button class="ghost-btn roadLink" id="goBack33">'+(encounter&&!encounter.road?'레이드 목록':'월드맵')+'</button>':'')
+    +'<div class="preview-box" style="margin-top:0"><h3>상대 팀</h3>'
     +(fineMode()?'<p class="mapNote">'+ARENAS[gymIndex][0]+' · '+ARENAS[gymIndex][1]+'</p>':'')
-    +"<p>"+esc(g.gimmick)+". 초기 배치는 배틀 시작 시 공개돼. 이기면 "+g.badge+"와 알 하나를 받아.</p>"
+    +"<p>"+esc(g.gimmick)+(encounter?"":". 초기 배치는 배틀 시작 시 공개돼. 이기면 "+g.badge+"와 알 하나를 받아.")+"</p>"
     +'<div class="starter-grid" style="margin-top:10px">'+g.team.map(id=>monCardHTML(id,false,"","data-foe")).join("")+"</div></div>"
     +'<button class="ghost-btn" id="gearTeam">지닌물건 장착</button><div class="section-title">출전 포켓몬 2마리 선택 <small>'+teamPick.length+" / 2 · 로스터 "+save.roster.length+"마리</small></div>"
     +'<div class="starter-grid">'+save.roster.map(id=>{
@@ -2836,6 +3053,7 @@ function renderTeamSelect(){
       sfx("select");renderTeamSelect();
     });
   });
+  if(encounter||travel33())byId('goBack33').onclick=()=>encounter&&!encounter.road?raids33():worldMap();
   byId('gearTeam').onclick=()=>equipView(renderTeamSelect,teamPick[0]||save.roster[0]);
   const go=document.getElementById("toPlacement");
   if(go)go.addEventListener("click",()=>{placementCols=[1,2];placementSel=0;renderPlacement();});
@@ -2900,7 +3118,7 @@ function maintMoveRowHTML(id){
 }
 function maintFilteredMoves(){
   const q=maintQuery.trim().toLowerCase();
-  return (LEARNSETS[maintSpecies]||[]).filter(id=>{
+  return learn33(maintSpecies).filter(id=>{
     const s=SKILLS[id];
     if(maintType&&s.type!==maintType)return false;
     if(!q)return true;
@@ -2927,7 +3145,7 @@ function renderMaintSlots(){
     }));
   }
   const count=document.getElementById("maintCount");
-  if(count)count.textContent="배울 수 있는 기술 "+(LEARNSETS[maintSpecies]||[]).length+"개 중 "+maintSel.length+" / 4 선택됨";
+  if(count)count.textContent="배울 수 있는 기술 "+learn33(maintSpecies).length+"개 중 "+maintSel.length+" / 4 선택됨";
   const saveBtn=document.getElementById("maintSave");
   if(saveBtn)saveBtn.disabled=maintSel.length!==4;
 }
@@ -2948,13 +3166,13 @@ function renderMaintList(){
 function renderMaintEdit(keepFocus){
   screen="maintEdit";
   const sp=SPECIES[maintSpecies];
-  const types=[...new Set((LEARNSETS[maintSpecies]||[]).map(id=>SKILLS[id].type))];
+  const types=[...new Set(learn33(maintSpecies).map(id=>SKILLS[id].type))];
   app.innerHTML=
     "<h1>"+esc(sp.name)+' <span class="accent">기술 정비</span></h1>'
     +toolbarHTML()
     +'<div class="maint-row">'+spriteHTML(maintSpecies,false,"sprite-card")
     +'<div class="grow"><div class="mon-name">'+esc(sp.name)+"</div>"+typeChips(sp)
-    +'<div class="mon-role" id="maintCount" style="margin-top:4px">배울 수 있는 기술 '+(LEARNSETS[maintSpecies]||[]).length+"개 중 "+maintSel.length+" / 4 선택됨</div></div></div>"
+    +'<div class="mon-role" id="maintCount" style="margin-top:4px">배울 수 있는 기술 '+learn33(maintSpecies).length+"개 중 "+maintSel.length+" / 4 선택됨</div></div></div>"
     +'<div class="maint-slots" id="maintSlots">'+maintSlotsHTML()+"</div>"
     +'<div class="maint-tools"><input class="maint-search" id="maintSearch" type="search" placeholder="기술 이름 검색 (한글·영어)" value="'+esc(maintQuery)+'" aria-label="기술 이름 검색">'
     +'<button type="button" class="ghost-btn" id="maintDefault">기본 세트로</button></div>'
@@ -3338,7 +3556,7 @@ function spawnSlotBanner(slot,roundN){
 }
 function renderPlacement(){
   screen="placement";
-  const g=boss||GYMS[gymIndex];
+  const g=encounter||boss||GYMS[gymIndex];
   /* 블라인드 배치: 상대 포켓몬은 만들지도, 표시하지도 않는다. 배틀 시작 시 공개 */
   mons=teamPick.map((id,i)=>makeMon(id,"player",placementCols[i],ROWS-1));
   weather=null;terrain={};ground={};hazards={};meteor=null;trickRoomLeft=0;flashCells=[];previewCells=[];pathCells=[];
@@ -3385,6 +3603,7 @@ function startBattle(){
    else{const i=boss.team.indexOf(m.species);m.item=boss.items[i];m.skills=boss.moves[i].slice();m.mana=55+(save.league.stage*4)}
   }
   if(tactical())for(const m of mons){m.x=m.x*4+1;m.y=m.team==="player"?18:0;}
+  setup33();
   round=1;weather=null;terrain={};ground={};hazards={};meteor=null;trickRoomLeft=0;
   screens={player:{phys:0,spec:0},enemy:{phys:0,spec:0}};
   teamCond={player:{},enemy:{}};
@@ -3402,6 +3621,7 @@ function beginRoundPlanning(first){
   const mine=mons.filter(m=>m.team==="player"&&alive(m));
   planSelId=mine.length?mine[0].id:null;
   meteor=null;
+  if(encounter?.raid&&round<16)return;
   if(tactical()&&round>=11){
     const cells=[];
     const x=Math.floor(Math.random()*16),y=Math.floor(Math.random()*20);
@@ -3479,6 +3699,7 @@ function cardPriority(c){
   return 0;
 }
 function compareActors(a,b){
+  if(a.m.giant!==b.m.giant&&(a.m.giant||b.m.giant))return a.m.giant?1:-1;
   const pa=cardPriority(a.card)+(a.bonus||0),pb=cardPriority(b.card)+(b.bonus||0);
   if(pa!==pb)return pb-pa;
   const sa=effSpeed(a.m),sb=effSpeed(b.m);
@@ -3529,7 +3750,7 @@ function statusText(m){
   if(m.curse)parts.push("저주");
   if(m.yawnLeft>0)parts.push("하품");
   if(m.guard)parts.push("방어");
-  if(tactical())parts.push("이동 "+movement(m)+"칸");else if(!m.speedUps&&moveDist(m)>1)parts.push('이동 '+moveDist(m)+'칸');else if(m.speedUps>0)parts.push("이동"+moveDist(m)+"칸·"+m.speedLeft+"라운드");
+  if(m.giant)parts.push("4×4 · 위치 고정");else if(tactical())parts.push("이동 "+movement(m)+"칸");else if(!m.speedUps&&moveDist(m)>1)parts.push('이동 '+moveDist(m)+'칸');else if(m.speedUps>0)parts.push("이동"+moveDist(m)+"칸·"+m.speedLeft+"라운드");
   for(const k of ["atk","def","spa","spd","spe"])if(m.stages[k]&&!(k==="spe"&&m.speedUps>0&&!tactical()))parts.push(STAGE_KO[k]+(m.stages[k]>0?"+":"")+m.stages[k]);
   return parts.join(" · ");
 }
@@ -3539,9 +3760,9 @@ function hudHTML(){
   return '<div class="hud" role="group" aria-label="포켓몬 상태">'+ordered.map(m=>{
     const sp=spOf(m),pct=Math.max(0,Math.round(m.hp/m.maxHp*100));
     const mine=m.team==="player";
-    const cards=mine&&phase==="plan"&&alive(m)?(plans[m.id]||[]).length+"/3":"";
+    const cards=m.giant?(m.angry?'격노':'거대'):mine&&phase==="plan"&&alive(m)?(plans[m.id]||[]).length+"/3":"";
     const done=mine&&alive(m)&&(plans[m.id]||[]).length>=3;
-    return '<button type="button" class="hud-cell'+(mine?"":" enemy")+(planSelId===m.id&&phase==="plan"?" sel":"")+(done?" done":"")+(alive(m)?"":" dead")
+    return '<button type="button" class="hud-cell'+(mine?"":m.giant?" enemy raidHP":" enemy")+(planSelId===m.id&&phase==="plan"?" sel":"")+(done?" done":"")+(alive(m)?"":" dead")
       +'" '+(mine&&phase==="plan"&&alive(m)?'data-plan-mon="'+m.id+'"':"disabled")+">"
       +'<div class="hud-name"><span>'+esc(sp.name)+'</span><span class="cards">'+cards+"</span></div>"
       +'<div class="hud-trait">◆ '+traitNames[trait(m)]+(gear[m.item]?' · '+gear[m.item][0]+(m.spent?' (사용)':''):'')+'</div>'
@@ -3641,7 +3862,7 @@ function renderBattle(){
     '<div class="battle-main"><div class="board-col">'
     +'<div class="battle-head"><span class="round-badge">ROUND '+round+"</span>"
     +envBadgesHTML()
-    +'<span class="phase-text">'+(boss||GYMS[gymIndex]).leader+"전</span>"
+    +'<span class="phase-text">'+(encounter||boss||GYMS[gymIndex]).leader+"전</span>"
     +'<button type="button" class="tool-btn" data-tool="help" style="margin-left:auto">? 도움말</button>'
     +'<button type="button" class="tool-btn'+(save.sound?" on":"")+'" data-tool="sound">소리 '+(save.sound?"켬":"끔")+"</button>"
     +'<button type="button" class="tool-btn'+(save.fx!==false?" on":"")+'" data-tool="fx">연출 '+(save.fx!==false?"켬":"끔")+"</button></div>"
@@ -3816,6 +4037,7 @@ function calcDamage(attacker,target,skill,opts){
 function applyDamage(target,amount,source,opts){
   opts=opts||{};
   if(!alive(target)||amount<=0)return 0;
+  if(target.giant&&!opts.attack)amount=Math.min(amount,Math.ceil(target.maxHp*.04));
   if(target.guard&&!opts.ignoreGuard){
     spawnShieldFX(target,true);
     floatText(target.x,target.y,"방어!","guard");
@@ -3977,6 +4199,7 @@ function moveMonTo(m,nx,ny,pathCells){
   triggerHazard(m,pathCells||[{x:m.x,y:m.y}]);
 }
 function pullTarget(user,target,dist){
+  if(target.giant)return;
   let cx=target.x,cy=target.y;const path=[];
   for(let i=0;i<dist;i++){
     if(cx===user.x&&cy===user.y)break;
@@ -3992,6 +4215,7 @@ function pullTarget(user,target,dist){
   }
 }
 function throwTarget(user,target,dist){
+  if(target.giant)return;
   let vec={x:Math.sign(target.x-user.x),y:Math.sign(target.y-user.y)};
   if(vec.x===0&&vec.y===0)vec={x:0,y:user.team==="player"?-1:1};
   if(vec.x!==0&&vec.y!==0)vec={x:vec.x,y:0};
@@ -4632,7 +4856,7 @@ async function executeSkill(m,card,confusedNow){
           const n=mask?overlap(mask,t):4;
           if(blockTrait(m,t,skill,typeEff(skill.type,spOf(t).types))){absorbHit(t);blockedTargets.add(t.id);continue;}
           res.dmg=directDamage(m,t,skill,res.dmg,n);
-          if(mask)log(spOf(t).name+" "+n+"/4칸"+(n<4&&(hasGift(m,"aim")||trait(m)===51)?" · 부분 피해 강화":""));
+          if(mask)log(spOf(t).name+" "+(t.giant?touched(mask,t)+"/16칸":n+"/4칸")+(n<4&&(hasGift(m,"aim")||trait(m)===51)?" · 부분 피해 강화":""));
         }
         if(res.protected){
           log(spOf(t).name+" 방어에 막혔다!");
@@ -4929,6 +5153,7 @@ function aiEvalMove(m,dir,sim,plannedTargets,usedSkills){
   return score;
 }
 function planAI(team){
+  if(encounter?.raid&&team==='enemy')return planTitan(mons.find(m=>m.giant));
   if(tactical())return tacticalAI(team);
 
   const plannedTargets=new Set();
@@ -4989,14 +5214,15 @@ function planAI(team){
 /* ================= 결과 / 캠페인 진행 ================= */
 function finishBattle(){
   phase="over";actingId=null;actingColor=null;flashCells=[];clearPreview();
-  shot("최종 결과");result={win:!teamAlive("enemy")};
+  shot("최종 결과");result={win:!teamAlive("enemy")&&(!encounter?.raid||teamAlive("player"))};
   sfx(result.win?"win":"lose");
   renderResult();
 }
 function renderResult(){
   screen="result";
+  if(encounter)return storyResult();
   if(boss)return result30();
-  const g=boss||GYMS[gymIndex];
+  const g=encounter||boss||GYMS[gymIndex];
   if(result.win)return victory();
   app.innerHTML=
     '<div class="result-hero"><p class="big">'+g.leader+"에게 패배했다…</p>"
