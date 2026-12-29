@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>포켓몬 그리드 카드 배틀 v3.4</title>
+<title>포켓몬 그리드 카드 배틀 v3.5</title>
 <meta name="description" content="16×20 전술 모드와 클래식 모드. 카드 3장을 예약하고 8개 체육관에 도전해 알을 부화시키자.">
 <meta property="og:title" content="포켓몬 그리드 카드 배틀">
 <meta property="og:description" content="카드 3장을 미리 골라 싸우는 그리드 배틀 팬 게임">
@@ -511,7 +511,7 @@ body:not(.no-fx) .reveal{animation:riseEgg .55s both}}
 .raidHP .hud-bar:not(.mp):after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.5%,#2c1326 49.5% 50.5%,transparent 50.5%);pointer-events:none}
 .raidHP .hud-bar{position:relative}.piece.giant:not(.active){z-index:0}.piece:not(.giant):not(.active){z-index:1}
 
-/* v3.4 — one viewport, separate planning and field tracks */
+/* v3.5 — one viewport, separate planning and field tracks */
 .mon-card.sel .pick{position:static;width:max-content;margin:0 0 5px}
 .mode34,.recap34{padding:10px;background:#312039;color:var(--gold2);border-radius:12px;margin:6px auto;line-height:1.7;text-align:center}
 .details34{max-height:85dvh;overflow:auto;line-height:1.6;font-size:14px}
@@ -2507,7 +2507,7 @@ function battleFine(){
  bind('data-watch',n=>{watch33=+n;battleFine()});
 
  if(!planning)return;
- function book(c){if(planValid(sel,c))return;if(c.kind==='skill'&&aiming(SKILLS[c.skillId])==='point'){const fixed=aimPoint(predict(sel),c);c.tx=fixed.x;c.ty=fixed.y;c=lockGuide(predict(sel),SKILLS[c.skillId],c)}list.push(c);review=-1;draft=null;sfx('select');battleFine()}
+ function book(c){if(planValid(sel,c))return;if(c.kind==='skill'&&aiming(SKILLS[c.skillId])==='point'){const fixed=aimPoint(predict(sel),c);c.tx=fixed.x;c.ty=fixed.y;c=lockGuide(predict(sel),SKILLS[c.skillId],c)}if(c.kind==='skill')VFX35.prepare(SKILLS[c.skillId]);list.push(c);review=-1;draft=null;sfx('select');battleFine()}
  bind('data-plan-mon',n=>{planSelId=+n;draft=null;review=-1;battleFine()});
  bind('data-review',i=>{draft=null;review=+i;battleFine()});
  bind('data-basic',kind=>{
@@ -2515,7 +2515,7 @@ function battleFine(){
    draft={kind,angle:0,steps:predict(sel).moveDist};battleFine();
  });
  bind('data-fine',skillId=>{
-   const s=SKILLS[skillId],c={kind:'skill',skillId};
+   const s=SKILLS[skillId],c={kind:'skill',skillId};VFX35.prepare(s);
    if(aiming(s)==='none')return book(c);
    draft=c;if(aiming(s)==='dir')c.angle=0;battleFine();
  });
@@ -2582,6 +2582,210 @@ function chainSlash(m,i,count,s){
  const a=t.animate([{scale:'0 1'},{scale:'1 1',offset:.28},{scale:'1.2 .1',opacity:0}],{duration:160/speedMode});
  a.finished.then(()=>t.remove(),()=>t.remove());
 }
+/* v3.5: sprite overlays are cosmetic. Combat never depends on asset availability. */
+const VFX35=(()=>{
+ const root='assets/vfx/', cache=new Map(), failures=new Map(), limit=18;
+ let library, retry=0;
+ const named=new Map();
+ function assign(id,names){for(const name of names.split(' '))named.set(name,id)}
+ assign('fire/flamethrower','화염방사 열풍 불사르기');
+ assign('fire/fire-tornado','회오리불꽃');
+ assign('fire/phoenix-burst','불새 오버히트 블라스트번');
+ assign('fire/fire-pillar','연옥 불꽃의맹세 불대문자');
+ assign('fire/fire-dash','플레어드라이브 화염바퀴 니트로차지');
+ assign('fire/meteor-strike','용성군');
+ assign('water/water-jet','물대포 하이드로펌프 하이드로캐논 열탕');
+ assign('water/tidal-wave','파도타기 탁류 웨이브태클');
+ assign('water/bubble-burst','거품 거품광선');
+ assign('water/whirlpool','바다회오리');
+ assign('water/water-geyser','폭포오르기 물의맹세');
+ assign('lightning/lightning-strike','번개 10만볼트 라이징볼트');
+ assign('lightning/emp-shock-ring','방전');
+ assign('lightning/lightning-dash','와일드볼트 볼트체인지');
+ assign('lightning/arc-discharge','전기쇼크 전격파 전기자석파');
+ assign('ice/blizzard','눈보라 설경 싸라기눈');
+ assign('ice/ice-spike','눈사태');
+ assign('ice/frost-breath','냉동빔 얼어붙은바람');
+ assign('nature/rockfall','스톤샤워 돌떨구기 암석봉인');
+ assign('nature/earth-spike','스톤에지 대지의힘 스텔스록 압정뿌리기');
+ assign('nature/fissure','지진 땅고르기 매그니튜드');
+ assign('nature/mud-splash','진흙폭탄 진흙뿌리기 머드샷');
+ assign('nature/vine-snare','씨뿌리기 뿌리박기 덩굴채찍 파워휩 풀묶기 실뿜기');
+ assign('nature/leaf-storm','리프스톰 꽃보라 꽃잎댄스 매지컬리프 엉겨붙기');
+ assign('nature/spore-burst','수면가루 독가루 저리가루');
+ assign('nature/poison-cloud','독가스 맹독 스모그 독압정 베놈트랩');
+ assign('wind/tornado','폭풍 회오리');
+ assign('wind/sonic-boom','하이퍼보이스 소닉붐 초음파 에코보이스 사이코노이즈');
+ assign('arcane/gravity-well','사이코키네시스 염동력 미래예지 사이코쇼크');
+ assign('arcane/arcane-beam','파괴광선 러스터캐논 시그널빔 철제광선 환상빔 용의파동 용의숨결 솔라빔 메테오빔');
+ assign('arcane/time-stop','트릭룸');
+ assign('arcane/blink-out','순간이동 사이드체인지');
+ assign('shadow/soul-drain','흡혈 흡수 꿈먹기 기가드레인 메가드레인 드레인키스');
+ assign('melee/shadow-claw','섀도클로');
+ assign('melee/x-slash','시저크로스 크로스촙 크로스포이즌 더블촙');
+ assign('melee/dual-claw-rend','드래곤클로 마구할퀴기 메탈클로');
+ assign('melee/flurry-strikes','인파이트 집단구타 연속뺨치기 더블어택');
+ assign('melee/blade-beam-slash','연속자르기 베어가르기 솔라블레이드 사이코커터 깜짝베기');
+ assign('melee/lance-charge-cone','메가혼 뿔찌르기 마구찌르기');
+ assign('wind/wind-slash-wave','에어슬래시 에어커터 칼바람 잎날가르기');
+ assign('explosions/big-explosion','대폭발 자폭 기가임팩트');
+ assign('status/reflect-barrier','리플렉터 빛의장막 배리어');
+ assign('status/haste','고속이동 록커트 순풍');
+ assign('status/sleep','잠자기 최면술 하품 노래하기');
+ assign('status/burning-aura','도깨비불');
+ assign('status/charm-hearts','유혹 애교부리기 천사의키스');
+ assign('status/fortify-armor','철벽 단단해지기 껍질에숨기 웅크리기');
+ const byType={
+   Fire:'projectiles/fireball-flight',Water:'projectiles/water-bolt-flight',Electric:'projectiles/lightning-bolt-flight',
+   Ice:'projectiles/ice-shard-flight',Grass:'projectiles/thorn-shot-flight',Poison:'projectiles/acid-glob-flight',
+   Psychic:'projectiles/arcane-bolt-flight',Dark:'shadow/shadow-burst',Ghost:'projectiles/shadow-bolt-flight',
+   Fairy:'holy/radiant-burst',Flying:'wind/air-burst',Steel:'impacts/metal-clang',Rock:'impacts/rock-shatter',
+   Ground:'impacts/ground-slam',Dragon:'explosions/arcane-burst',Bug:'nature/pollen-drift',
+   Normal:'impacts/hit-spark',Fighting:'impacts/punch-hit'
+ };
+ const impacts={Fire:'projectiles/fireball-impact',Water:'water/water-splash',Ice:'ice/ice-shatter',
+   Electric:'lightning/static-burst',Grass:'projectiles/thorn-shot-impact',Poison:'nature/acid-splash',
+   Rock:'impacts/rock-shatter',Ghost:'projectiles/shadow-bolt-impact',Dragon:'impacts/magic-hit',
+   Bug:'impacts/clash-sparks',Steel:'impacts/metal-clang',Ground:'impacts/crater-impact'};
+ const beam=new Set(['fire/flamethrower','water/water-jet','arcane/arcane-beam','ice/frost-breath','nature/fissure']);
+ function profile(s){
+   if(named.has(s.name))return named.get(s.name);
+   if(s.guardSelf||s.screen)return 'holy/shield-bubble';
+   if(s.heal||s.allyHeal||s.wish)return 'holy/holy-heal';
+   if(['self','ally'].includes(s.pattern))return 'status/power-up-aura';
+   if(s.cat==='status')return 'shadow/hex-sigil';
+   if(/킥|차기/.test(s.name))return 'melee/kick-arc';
+   if(s.type==='Normal'&&s.cat==='spec')return 'projectiles/arcane-bolt-flight';
+   return byType[s.type]||'impacts/hit-spark';
+ }
+ function impact(s){return impacts[s.type]||(s.cat==='phys'?'impacts/punch-hit':'impacts/magic-hit')}
+ function available(){return !!speedMode&&!fxReduced()&&typeof Image!=='undefined'&&typeof fetch==='function'}
+ async function manifest(){
+   if(!library&&Date.now()>=retry){
+     const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),6000);
+     library=fetch(root+'manifest.json',{signal:ctrl.signal}).then(r=>{if(!r.ok)throw Error();return r.json()})
+       .then(m=>new Map(m.effects.filter(x=>x.source==='pvfx').map(x=>[x.id.slice(5),x])))
+       .catch(()=>{library=null;retry=Date.now()+15000;return null}).finally(()=>clearTimeout(timeout));
+   }
+   return library;
+ }
+ async function load(id){
+   const meta=(await manifest())?.get(id);
+   if(!meta||meta.id!=='pvfx:'+id||!/^pvfx\/data\/[a-z0-9_-]+\.js$/.test(meta.dataPath))throw Error('Missing sprite '+id);
+   if(!window.VFX_DATA?.[meta.id])await new Promise((ok,fail)=>{
+     const script=document.createElement('script');
+     const end=fn=>{clearTimeout(timer);script.onload=script.onerror=null;script.remove();fn()};
+     const timer=setTimeout(()=>end(fail),5000);
+     script.src=root+meta.dataPath;script.onload=()=>end(ok);script.onerror=()=>end(fail);
+     document.head.append(script);
+   });
+   const data=window.VFX_DATA?.[meta.id],img=new Image();
+   if(!data)throw Error('Invalid sheet');
+   img.src=data.lit||data.strict;delete window.VFX_DATA[meta.id];
+   await img.decode();
+   if(img.naturalWidth!==meta.sheetWidth||img.naturalHeight!==meta.sheetHeight)throw Error('Invalid dimensions');
+   const ends=[];let total=0;
+   for(let i=0;i<meta.frameCount;i++)ends.push(total+=meta.frameDurations?.[i]||1000/(meta.fps||15));
+   return {meta,img,ends,total};
+ }
+ function get(id){
+   if(!available()||failures.get(id)>Date.now())return null;
+   let item=cache.get(id);
+   if(item){cache.delete(id);cache.set(id,item);return item}
+   if(cache.size>=limit){
+     const key=[...cache.keys()].find(k=>cache.get(k).sheet);
+     if(!key)return null;
+     cache.delete(key);
+   }
+   item={};cache.set(id,item);
+   item.ready=load(id).then(sheet=>item.sheet=sheet).catch(()=>{cache.delete(id);failures.set(id,Date.now()+15000);return null});
+   return item;
+ }
+ function prepare(s){
+   if(!available())return;
+   const pending=[get(profile(s))?.ready];
+   if(s.power)pending.push(get(impact(s))?.ready);
+   return Promise.all(pending);
+ }
+ function warm(){
+   if(!available())return;
+   for(const cards of Object.values(plans))for(const c of cards)if(c.kind==='skill')prepare(SKILLS[c.skillId]);
+   get('impacts/block-guard');get('impacts/crit-hit');
+ }
+ function frameAt(sheet,progress,cue){
+   const {meta:m,total,ends}=sheet,ms=m.impactMs;
+   let time=progress*total;
+   if(ms!=null&&ms>=0&&ms<total&&cue>0&&cue<1){
+     time=progress<cue?ms*progress/cue:ms+(total-ms)*(progress-cue)/(1-cue);
+   }
+   const i=ends.findIndex(t=>t>time);
+   return i<0?ends.length-1:i;
+ }
+ function stamp(ctx,sheet,i,x,y,w,h,angle=0){
+   const {meta:m,img}=sheet,fw=m.frameWidth,fh=m.frameHeight;
+   const corner=m.pivotX===0&&m.pivotY===0;
+   const px=corner?fw/2:m.pivotX??fw/2,py=corner?fh/2:m.pivotY??fh/2;
+   ctx.save();ctx.translate(Math.round(x),Math.round(y));ctx.rotate(angle);
+   ctx.imageSmoothingEnabled=false;
+   ctx.drawImage(img,i%m.columns*fw,Math.floor(i/m.columns)*fh,fw,fh,-px*w/fw,-py*h/fh,w,h);
+   ctx.restore();
+ }
+ function cast(s,ctx,start,aim,along,t,contact,unit){
+   const id=profile(s),sheet=cache.get(id)?.sheet;
+   if(!sheet||t<.14)return false;
+   const {meta:m}=sheet,dx=aim[0]-start[0],dy=aim[1]-start[1],length=Math.hypot(dx,dy);
+   const ratio=m.frameHeight/m.frameWidth,angle=Math.atan2(dy,dx);
+   const p=(t-.14)/.86,cue=(contact-.14)/.86,f=Math.min(1,p/cue);
+   const index=frameAt(sheet,p,cue);
+   const base=unit===40?164:232;
+   ctx.save();ctx.globalCompositeOperation='source-over';ctx.globalAlpha=Math.min(1,p*12,(1-p)*4);
+   if(beam.has(id)&&length>10){
+     const reach=id==='water/water-jet'||id==='nature/fissure'?1:f;
+     stamp(ctx,sheet,index,...start,Math.max(1,length*reach*m.frameWidth/(m.frameWidth-m.pivotX)),Math.min(base,base*ratio*1.5),angle);
+   }else if(id.endsWith('-flight')){
+     const pos=along(f);
+     ctx.globalAlpha*=Math.max(0,1-(p-cue)*18);
+     stamp(ctx,sheet,index,...pos,base*.79,base*.79*ratio,angle);
+   }else{
+     const ground=m.pivotY>m.frameHeight*.72;
+     const w=base*(s.power>=100?1.22:1)*Math.min(1,1.35/ratio);
+     const pos=id.endsWith('-dash')?along(f):aim;
+     stamp(ctx,sheet,index,pos[0],pos[1]+(ground?base*.22:0),w,w*ratio);
+   }
+   ctx.restore();return true;
+ }
+ function overlay(id,m,duration,size,hit=false){
+   const sheet=cache.get(id)?.sheet,layer=fxLayer();
+   if(!sheet||!layer||!available())return;
+   const canvas=document.createElement('canvas'),meta=sheet.meta;
+   canvas.className='vfx35';canvas.dataset.effect=id;
+   canvas.width=640;canvas.height=800;
+   canvas.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
+   const ctx=canvas.getContext('2d'),fine=tactical(),u=fine?40:160,d=fine?(m.giant?2:1):.5;
+   const x=(m.x+d)*u,y=(m.y+d)*u,h=size*meta.frameHeight/meta.frameWidth;
+   const start=performance.now(),rate=speedMode;
+   layer.append(canvas);
+   function draw(){
+     const p=(performance.now()-start)*rate/duration;
+     if(!canvas.isConnected||!available()||p>=1){canvas.remove();return}
+     const lead=hit?(meta.impactMs??0)/sheet.total:0;
+     ctx.clearRect(0,0,640,800);
+     ctx.globalAlpha=Math.min(1,(1-p)*4);
+     stamp(ctx,sheet,frameAt(sheet,lead+p*(1-lead),0),x,y+(meta.pivotY>meta.frameHeight*.72?size*.22:0),size,h);
+     requestAnimationFrame(draw);
+   }
+   draw();
+ }
+ function contact(s,m,p,res){
+   const id=p.block?'impacts/block-guard':res.crit||p.last?'impacts/crit-hit':impact(s);
+   const size=(tactical()?120:185)*(.7+p.weight*.63)*(m.giant?1.5:1);
+   overlay(cache.get(id)?.sheet?id:impact(s),m,p.freeze+p.motion,size,true);
+ }
+ return {profile,impact,prepare,warm,cast,contact,frameAt,
+   aura:(s,m)=>overlay(profile(s),m,510,tactical()?136:212),
+   guard:m=>overlay('impacts/block-guard',m,290,tactical()?116:178,true)};
+})();
+
 function showCast(m,s,cells,mask){
  const layer=fxLayer();if(!layer||!speedMode||fxReduced()||!cells.length)return;
  const fine=!!mask,unit=fine?40:160,center=fine?1:.5,style=styleFor(s),col=TYPE_COLOR[s.type];
@@ -2647,7 +2851,8 @@ function showCast(m,s,cells,mask){
    for(let j=0;j<12;j++){const a=j*tau/12+t*7,r=92*(1-q)+14;glow([start[0]+Math.cos(a)*r,start[1]+Math.sin(a)*r],9)}
    ring(start,Math.max(2,82-q*78),col,3);
   }
-  if(t>.2){
+  const pixel=!bend&&VFX35.cast(s,ctx,start,aim,along,t,(fine?425/740:470/805),unit);
+  if(!pixel&&t>.2){
    if(style==='집속 광선'||style==='전류'||style==='낙뢰'){
     const line=[];
     for(let i=0;i<=36;i++){
@@ -2694,7 +2899,7 @@ function showCast(m,s,cells,mask){
     }
    }
   }
-  if(t>.55){
+  if(!pixel&&t>.55){
    const q=(t-.55)/.45;ctx.globalCompositeOperation='lighter';ctx.globalAlpha=1-q;
    const dest=roundPatterns.has(s.pattern)?origin:aim;
    ring(dest,10+q*94,col,6*(1-q)+1);
@@ -2706,6 +2911,7 @@ function showCast(m,s,cells,mask){
 }
 function auraCast(m,s){
  if(fxReduced()||!speedMode)return;
+ VFX35.aura(s,m);
  const token=document.querySelector('[data-tok="'+m.id+'"]');if(!token)return;
  const c=TYPE_COLOR[s.type];
  for(let i=0;i<2;i++){
@@ -2930,7 +3136,7 @@ function renderHome(){
   const g=gymLineup(save.gym);
   app.innerHTML=
     "<h1>포켓몬 <span class=\"accent\">그리드 카드 배틀</span></h1>"
-    +'<div class="lengths"><b>v3.4</b><button class="tool-btn '+(fineMode()?'on':'')+'" data-mode="fine">16×20 전술</button><button class="tool-btn '+(!fineMode()?'on':'')+'" data-mode="classic">4×5 클래식</button></div>'
+    +'<div class="lengths"><b>v3.5</b><button class="tool-btn '+(fineMode()?'on':'')+'" data-mode="fine">16×20 전술</button><button class="tool-btn '+(!fineMode()?'on':'')+'" data-mode="classic">4×5 클래식</button></div>'
     +toolbarHTML()+gymStripHTML()+giftStrip()
     +(has
       ?'<div class="home-hero"><p class="big">'+(save.cleared?(save.hall?.length?"전당등록 트레이너":"리그 진출!"):"다음 체육관 — "+g.leader+" ("+TYPE_KO[g.type]+")")+"</p>"
@@ -3579,19 +3785,20 @@ function spawnTypeFX(cells,type,opts){
 let impactPauseAt=null, impactPausedMs=0;
 function impactClock(){return (impactPauseAt??performance.now())-impactPausedMs}
 function hitProfile(a,b,res,multi){
-  const out=res.dmg>=b.hp&&!sturdy(b)&&!(b.endure&&b.hp>1);
+  const out=res.dmg>=b.hp,block=!!b.block34&&!out,graze=res.coverage===1&&!out&&!res.crit;
   const last=out&&a.team!==b.team&&!mons.some(m=>m.team===b.team&&m.id!==b.id&&alive(m));
   const weight=Math.min(1,Math.min(res.dmg,b.hp)/b.maxHp*1.8+(res.crit?.38:0)+(out?.28:0));
-  const hard=weight>=.61||res.crit||out;
+  const hard=out||(!block&&!graze&&(weight>=.61||res.crit));
   const dx=b.x-a.x,dy=b.y-a.y||(!dx?(a.team==='player'?-1:1):0),length=Math.hypot(dx,dy);
-  return {out,last,weight,hard,dx:dx/length,dy:dy/length,
-    freeze:last?106:hard?69:multi?29:42,
-    motion:last?720:out?395:hard?288:multi?124:191};
+  return {out,last,weight,hard,block,graze,dx:dx/length,dy:dy/length,
+    freeze:last?133:block?32:graze?17:multi&&!out?21:res.crit?96:hard?75:42,
+    motion:last?670:out?395:multi||graze?112:block?145:hard?288:191};
 }
 function impactAudio(p,s,crit){
   if(!save.sound||!speedMode)return;
   ensureAudio();if(!audioCtx)return;
   const gain=(.55+p.weight*.55)/Math.sqrt(speedMode);
+  if(p.block){tone(880,.09,'triangle',.11*gain,420);tone(470,.18,'sine',.09*gain,290);return}
   tone(148,.27,'sine',.17*gain,43);
   tone(s.cat==='phys'?335:610,.087,'triangle',.11*gain,95);
   if(p.hard)tone(83,.39,'sine',.105*gain,32);
@@ -3637,7 +3844,8 @@ async function contactBeat(a,b,s,res,multi){
   if(fxReduced())return;
   const layer=fxLayer(),board=document.querySelector('.board-wrap'),sprite=document.querySelector('[data-tok="'+b.id+'"] .sprite-wrap');
   if(!board?.animate||!sprite?.animate||!layer)return;
-  const color=p.last||res.crit?'#ffbf35':TYPE_COLOR[s.type]||'#fff';
+  VFX35.contact(s,b,p,res);
+  const color=p.block?'#a1edff':p.last||res.crit?'#ffbf35':TYPE_COLOR[s.type]||'#fff';
   const bounds=layer.getBoundingClientRect(),box=sprite.getBoundingClientRect();
   const x=box.left-bounds.left+box.width/2,y=box.top-bounds.top+box.height/2;
   const rate=speedMode,hold=p.freeze/rate,duration=p.motion/rate;
@@ -3655,7 +3863,7 @@ async function contactBeat(a,b,s,res,multi){
     blink?.cancel();
   }
   if(!speedMode||fxReduced()||!sprite.isConnected)return;
-  const push=box.width*(.13+.34*p.weight),sign=p.dx<0?-1:1;
+  const push=box.width*(p.block?.07:p.graze?.09:.13+.34*p.weight),sign=p.dx<0?-1:1;
   const move=(f,y=0)=>(p.dx*push*f)+'px '+(p.dy*push*f+y*box.height)+'px';
   const angle=sign*(6+13*p.weight);
   sprite.animate([
@@ -3665,10 +3873,10 @@ async function contactBeat(a,b,s,res,multi){
     {offset:.8,scale:p.out?'1.08 .69':'.96 1.05',translate:move(p.out?.4:-.13,p.out?.21:0),rotate:(p.out?angle:3*sign)+'deg'},
     {scale:p.out?'1.14 .48':'1',translate:p.out?move(.5,.3):'0 0',rotate:p.out?(angle*1.5)+'deg':'0deg',opacity:p.out?0:1}
   ],{duration,easing:'ease-out'});
-  contactShards(layer,x,y,p,color,duration);
+  if(!p.graze&&!p.block)contactShards(layer,x,y,p,color,duration);
   if(p.hard){
     const kick=Math.min(7,bounds.width*.014);
-    board.animate([0,1,-.8,.57,-.36,.2,0].map((n,i)=>({translate:(kick*n*sign)+'px '+(kick*n*(i%2?.65:-.55))+'px'})),{duration:Math.min(duration,230/rate)});
+    board.animate([0,1,-.8,.57,-.36,.2,0].map((n,i)=>({translate:(kick*n*(p.dx+.15*p.dy))+'px '+(kick*n*(p.dy-.15*p.dx))+'px'})),{duration:Math.min(duration,230/rate)});
   }
   if(p.last){
     board.animate([{scale:'1'},{scale:'1.06',offset:.36},{scale:'1.045',offset:.73},{scale:'1'}],{duration,easing:'ease-in-out'});
@@ -3677,6 +3885,7 @@ async function contactBeat(a,b,s,res,multi){
 }
 /* 방어: 회색 육각 실드 돔 */
 function spawnShieldFX(m,blocked){
+  if(blocked)VFX35.guard(m);
   if(tactical())return fineImpact(m,"#d4f5ff");
 
   const layer=fxLayer();
@@ -4125,6 +4334,7 @@ function bindBattleEvents(){
       else card={kind:spec};
       const err=planValid(sel,card);
       if(err){log(err,"bad");return;}
+      if(card.kind==='skill')VFX35.prepare(SKILLS[card.skillId]);
       plans[sel.id].push(card);
       setPreviewForCard(sel,card);
       sfx("select");
@@ -4224,27 +4434,33 @@ function calcDamage(attacker,target,skill,opts){
   if(opts.mult)dmg=pokeRound(dmg*opts.mult);
   return {dmg:Math.max(1,dmg),crit,eff,boosted,factor};
 }
+function resolveHP35(target,amount,opts){
+  if(target.giant&&!opts.attack)amount=Math.min(amount,Math.ceil(target.maxHp*.04));
+  if(target.block34&&!opts.ignoreGuard)amount=Math.max(1,Math.round(amount*(100-target.block34)/100));
+  const sturdyHit=opts.attack&&sturdy(target)&&amount>=target.hp;
+  const endured=!sturdyHit&&target.endure&&target.hp>1&&amount>=target.hp;
+  if(sturdyHit||endured)amount=target.hp-1;
+  return {amount,sturdyHit,endured,dealt:Math.min(target.hp,amount)};
+}
 function applyDamage(target,amount,source,opts){
   opts=opts||{};
   if(!alive(target)||amount<=0)return 0;
-  if(target.giant&&!opts.attack)amount=Math.min(amount,Math.ceil(target.maxHp*.04));
   if(target.guard&&!opts.ignoreGuard){
     spawnShieldFX(target,true);
     floatText(target.x,target.y,"방어!","guard");
     return 0;
   }
-  if(target.block34&&!opts.ignoreGuard)amount=Math.max(1,Math.round(amount*(100-target.block34)/100));
+  const resolved=opts.resolved||resolveHP35(target,amount,opts);amount=resolved.amount;
   if(opts.attack&&hasGift(target,'guard')&&!target.shieldUsed){
     target.shieldUsed=true;log(gifts.guard[0]+' · '+spOf(target).name+"의 첫 피해 −30%");
   }
-  if(opts.attack&&sturdy(target)&&amount>=target.hp){
-    amount=target.hp-1;if(held(target,'sash')&&trait(target)!==5){target.spent=true;log(spOf(target).name+' · 기합의띠로 버텼다!')}else proc(target,"HP 1로 버텼다!");
-  }else if(target.endure&&target.hp>1&&amount>=target.hp){
-    amount=target.hp-1;
+  if(resolved.sturdyHit){
+    if(held(target,'sash')&&trait(target)!==5){target.spent=true;log(spOf(target).name+' · 기합의띠로 버텼다!')}else proc(target,"HP 1로 버텼다!");
+  }else if(resolved.endured){
     log(spOf(target).name+" 버티기로 체력 1을 남기고 버텼다!");
     floatText(target.x,target.y,"버텼다!","guard");
   }
-  const dealt=Math.min(target.hp,amount);
+  const dealt=resolved.dealt;
   if(tally34){
     if(target.team==='player')tally34.incoming+=dealt;
     else if((opts.origin||source?.team)==='player')tally34.out+=dealt;
@@ -4479,6 +4695,7 @@ async function runActionStep(m,card,gen){
 async function executeRound(){
   if(phase!=="plan")return;
   commitEnemy();
+  VFX35.warm();
   tally34={before:{},notes:new Set(),out:0,incoming:0};track34();
   const gen=++resolveGen;
   phase="resolve";clearPreview();touchResolve();
@@ -4789,6 +5006,8 @@ async function executeSkill(m,card,confusedNow){
     await wait(460);
     return;
   }
+  const ready35=VFX35.prepare(skill);
+  if(ready35)await Promise.race([ready35,wait(160)]);
   const castMana=m.mana;
   m.mana-=cost;
   if(skill.refund)m.mana+=skill.refund;
@@ -5077,8 +5296,10 @@ async function executeSkill(m,card,confusedNow){
 
         if(hit===0&&res.factor&&res.factor!==1)log("◆ "+sp.name+" · 위력 ×"+Number(res.factor.toFixed(2))+(hasGift(m,"type"+skill.type)?" · "+gifts["type"+skill.type][0]:""));
         if(hitCount>1&&speedMode&&!fxReduced())chainSlash(t,hit,hitCount,skill);
-        try{await contactBeat(m,t,skill,res,hitCount>1)}catch(e){console.warn("피격 연출 생략",e)}
-        const dealt=applyDamage(t,res.dmg,m,{attack:true,ally:isAlly,crit:res.crit});
+        const resolved=resolveHP35(t,res.dmg,{attack:true});
+        const visual={...res,dmg:resolved.dealt,coverage:mask?overlap(mask,t):4};
+        try{await contactBeat(m,t,skill,visual,hitCount>1)}catch(e){console.warn("피격 연출 생략",e)}
+        const dealt=applyDamage(t,res.dmg,m,{attack:true,ally:isAlly,crit:res.crit,resolved});
         log(spOf(t).name+" "+dealt+" 피해"+(isAlly?" (아군 오사)":"")
           +(res.boosted?" 조건 강화!":"")+(res.crit?" 급소에 맞았다!":"")
           +(res.eff>=2?" 효과가 굉장했다!":res.eff<1&&res.eff>0?" 효과가 별로인 듯하다.":""),
